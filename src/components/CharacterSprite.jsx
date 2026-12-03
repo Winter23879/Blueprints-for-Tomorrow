@@ -168,6 +168,7 @@ export function CharacterSprite({
   expression = 'warm',
   isSpeaking = false,
   position = 'center',
+  stageCount = 1,
   customImageUrl = '',
 }) {
   const wrapRef = useRef(null);
@@ -198,10 +199,17 @@ export function CharacterSprite({
 
   const posClass =
     position === 'left'
-      ? 'left-[4%] sm:left-[9%]'
+      ? 'left-[2.5%] sm:left-[9%]'
       : position === 'right'
-      ? 'right-[4%] sm:right-[9%]'
+      ? 'right-[2.5%] sm:right-[9%]'
       : 'left-1/2 -translate-x-1/2';
+
+  const mobileWidthClass =
+    stageCount >= 3
+      ? 'w-[29vw] max-w-[126px] sm:max-w-none sm:w-64'
+      : stageCount === 2
+      ? 'w-[42vw] max-w-[168px] sm:max-w-none sm:w-64'
+      : 'w-44 sm:w-64';
 
   const isInjured = expression === 'injured_icu';
   const isCrying = expression === 'crying' || expression === 'worried';
@@ -211,10 +219,10 @@ export function CharacterSprite({
   return (
     <div
       ref={wrapRef}
-      className={`absolute bottom-[132px] sm:bottom-[150px] z-10 w-44 sm:w-64 pointer-events-none select-none ${posClass}`}
+      className={`absolute bottom-[198px] sm:bottom-[150px] z-10 pointer-events-none select-none ${mobileWidthClass} ${posClass}`}
     >
       <div
-        className="relative aspect-[3/4] w-full overflow-hidden rounded-[26px] border bg-[#101622] shadow-[0_22px_50px_rgba(0,0,0,0.68)]"
+        className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl sm:rounded-[26px] border bg-[#101622] shadow-[0_22px_50px_rgba(0,0,0,0.68)]"
         style={{
           borderColor: isSpeaking ? `${charMeta.color}88` : 'rgba(255,255,255,0.12)',
         }}
@@ -236,9 +244,9 @@ export function CharacterSprite({
           />
         )}
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090d16]/90 to-transparent" />
-        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
-          <span className="truncate font-mono text-[10px] font-bold tracking-wider uppercase" style={{ color: charMeta.color }}>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 sm:h-16 bg-gradient-to-t from-[#090d16]/90 to-transparent" />
+        <div className="absolute bottom-1.5 sm:bottom-2.5 left-2 sm:left-3 right-2 sm:right-3 flex items-center justify-between gap-1">
+          <span className="truncate font-mono text-[8.5px] sm:text-[10px] font-bold tracking-wider uppercase" style={{ color: charMeta.color }}>
             {charMeta.name}
           </span>
         </div>

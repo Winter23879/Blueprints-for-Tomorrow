@@ -22,9 +22,14 @@ import { PhoneOverlay } from './components/PhoneOverlay';
 import { StoryStudio } from './components/StoryStudio';
 
 const STORAGE_KEY = 'verma_story_vn_v1';
+const IS_AUTHOR_MODE =
+  import.meta.env.DEV &&
+  typeof window !== 'undefined' &&
+  new URLSearchParams(window.location.search).get('studio') === '1';
 
 export default function App() {
   const [chapters, setChapters] = useState(() => {
+    if (!IS_AUTHOR_MODE) return INITIAL_CHAPTERS;
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) return JSON.parse(saved);
@@ -50,8 +55,9 @@ export default function App() {
   const isLastLine = lineIdx >= chapter.lines.length - 1;
   const resolvedMoodId = detectLineMood(currentLine);
 
-  // Persist user edits from Story Studio
+  // Persist user edits only in author studio mode
   useEffect(() => {
+    if (!IS_AUTHOR_MODE) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(chapters));
     } catch {
@@ -139,7 +145,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  if (mode === 'studio') {
+  if (IS_AUTHOR_MODE && mode === 'studio') {
     return (
       <StoryStudio
         chapters={chapters}
@@ -170,7 +176,7 @@ export default function App() {
   return (
     <div
       onClick={advance}
-      className="relative h-screen w-screen overflow-hidden select-none bg-[#0b0d12] cursor-pointer"
+      className="relative h-[100dvh] w-screen overflow-hidden select-none touch-manipulation bg-[#0b0d12] cursor-pointer"
     >
       {/* Background & Atmospheric Effects */}
       <SceneBackdrop bgId={currentLine?.bg} weather={currentLine?.weather} />
@@ -182,6 +188,7 @@ export default function App() {
           charId={sc.charId}
           expression={sc.expression}
           position={sc.position}
+          stageCount={currentLine.stageChars.length}
           isSpeaking={!currentLine.speaker || currentLine.speaker === sc.charId}
         />
       ))}
@@ -192,10 +199,10 @@ export default function App() {
       {/* Top Gacha VN HUD */}
       <header
         onClick={(e) => e.stopPropagation()}
-        className="relative z-30 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 bg-gradient-to-b from-black/75 to-transparent cursor-default"
+        className="relative z-30 flex items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-b from-black/75 to-transparent cursor-default"
       >
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/15 bg-black/55 px-2.5 sm:px-3 py-1 sm:py-1.5 backdrop-blur-md">
             <BookOpen className="w-3.5 h-3.5 text-amber-300" />
             <select
               value={chapterIdx}
@@ -214,8 +221,8 @@ export default function App() {
               ))}
             </select>
           </div>
-          <span className="hidden sm:inline font-mono text-[11px] text-slate-300/80">
-            {lineIdx + 1} / {chapter.lines.length}
+          <span className="font-mono text-[10px] sm:text-[11px] text-slate-300/80">
+            {lineIdx + 1}/{chapter.lines.length}
           </span>
         </div>
 
@@ -223,7 +230,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setAutoPlay((a) => !a)}
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer transition ${
+            className={`inline-flex items-center gap-1 rounded-full border px-2 sm:px-2.5 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer transition ${
               autoPlay
                 ? 'border-amber-400/60 bg-amber-400/20 text-amber-200'
                 : 'border-white/15 bg-black/50 text-slate-200 hover:bg-white/10'
@@ -236,7 +243,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setLogOpen(true)}
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2.5 py-1.5 font-mono text-[11px] text-slate-200 hover:bg-white/10 backdrop-blur-md cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2 sm:px-2.5 py-1.5 font-mono text-[11px] text-slate-200 hover:bg-white/10 backdrop-blur-md cursor-pointer"
           >
             <History className="w-3 h-3" />
             <span className="hidden sm:inline">Log</span>
@@ -255,26 +262,28 @@ export default function App() {
             {muted ? <VolumeX className="w-4 h-4 text-rose-300" /> : <Volume2 className="w-4 h-4 text-sky-300" />}
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              soundEngine.stopAll();
-              setMode('studio');
-            }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/45 bg-sky-500/20 px-3 py-1.5 font-mono text-[11px] font-semibold text-sky-200 hover:bg-sky-500/30 backdrop-blur-md cursor-pointer"
-          >
-            <Edit3 className="w-3 h-3" />
-            <span>Story Studio</span>
-          </button>
+          {IS_AUTHOR_MODE && (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.stopAll();
+                setMode('studio');
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/45 bg-sky-500/20 px-3 py-1.5 font-mono text-[11px] font-semibold text-sky-200 hover:bg-sky-500/30 backdrop-blur-md cursor-pointer"
+            >
+              <Edit3 className="w-3 h-3" />
+              <span>Story Studio</span>
+            </button>
+          )}
         </div>
       </header>
 
       {/* Bottom Gacha Visual Novel Dialogue Box */}
       {started && (
-        <div className="absolute inset-x-0 bottom-4 sm:bottom-6 z-30 mx-auto w-[calc(100%-1.5rem)] max-w-4xl">
+        <div className="absolute inset-x-0 bottom-3 sm:bottom-6 pb-[env(safe-area-inset-bottom)] z-30 mx-auto w-[calc(100%-1.25rem)] sm:w-[calc(100%-2rem)] max-w-4xl">
           {/* Speaker Nameplate */}
           {speakerMeta && (
-            <div className="mb-[-1px] ml-4 inline-flex items-center gap-2 rounded-t-xl border border-b-0 border-white/15 bg-[#121723]/95 px-4 py-1.5 backdrop-blur-md">
+            <div className="mb-[-1px] ml-3 sm:ml-4 inline-flex items-center gap-2 rounded-t-xl border border-b-0 border-white/15 bg-[#121723]/95 px-3 sm:px-4 py-1 sm:py-1.5 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: speakerMeta.color }} />
               <span className="text-xs sm:text-sm font-bold tracking-wide text-white">
                 {speakerMeta.name}
@@ -282,14 +291,14 @@ export default function App() {
             </div>
           )}
 
-          <div className="vn-dialogue-box rounded-2xl p-5 sm:p-6">
-            <p className="font-story text-base sm:text-xl text-slate-100 leading-relaxed min-h-[4.5rem]">
+          <div className="vn-dialogue-box rounded-2xl p-3.5 sm:p-6">
+            <p className="font-story text-[15px] sm:text-xl text-slate-100 leading-relaxed min-h-[3.75rem] sm:min-h-[4.5rem] max-h-[26dvh] sm:max-h-none overflow-y-auto">
               {visibleText}
-              {isTyping && <span className="inline-block w-1.5 h-5 ml-1 bg-amber-300 animate-pulse align-middle" />}
+              {isTyping && <span className="inline-block w-1.5 h-4 sm:h-5 ml-1 bg-amber-300 animate-pulse align-middle" />}
             </p>
 
             {/* Footer Controls */}
-            <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <div className="mt-2.5 sm:mt-3 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-slate-400">
               <button
                 type="button"
                 onClick={goBack}
@@ -302,7 +311,7 @@ export default function App() {
 
               {!isLastLine ? (
                 <span className="inline-flex items-center gap-1 text-amber-300/90 animate-pulse">
-                  <span>{isTyping ? 'Click to finish line' : 'Click or Space to continue'}</span>
+                  <span>{isTyping ? 'Tap to finish' : 'Tap or Space to continue'}</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </span>
               ) : (
@@ -330,16 +339,18 @@ export default function App() {
                   >
                     <RotateCcw className="w-3 h-3" /> Replay
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundEngine.stopAll();
-                      setMode('studio');
-                    }}
-                    className="rounded-lg border border-sky-400/40 bg-sky-500/20 px-2.5 py-1 text-xs text-sky-200 hover:bg-sky-500/30 cursor-pointer"
-                  >
-                    Edit / Write Next
-                  </button>
+                  {IS_AUTHOR_MODE && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundEngine.stopAll();
+                        setMode('studio');
+                      }}
+                      className="rounded-lg border border-sky-400/40 bg-sky-500/20 px-2.5 py-1 text-xs text-sky-200 hover:bg-sky-500/30 cursor-pointer"
+                    >
+                      Edit / Write Next
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -349,16 +360,16 @@ export default function App() {
 
       {/* Opening Cover Overlay (unlocks BGM & sets mood) */}
       {!started && (
-        <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/65 backdrop-blur-md p-6">
-          <div className="max-w-lg w-full rounded-3xl border border-white/15 bg-[#0e131d]/90 p-8 text-center shadow-2xl space-y-5">
+        <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/65 backdrop-blur-md p-4 sm:p-6">
+          <div className="max-w-lg w-full rounded-3xl border border-white/15 bg-[#0e131d]/90 p-6 sm:p-8 text-center shadow-2xl space-y-4 sm:space-y-5">
             <span className="inline-block rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 font-mono text-[11px] text-amber-200">
               INTERACTIVE WEB NOVEL · CHAPTER {chapter.number}
             </span>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">{chapter.title}</h1>
-            <p className="font-story italic text-lg text-slate-300">{chapter.subtitle}</p>
+            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">{chapter.title}</h1>
+            <p className="font-story italic text-base sm:text-lg text-slate-300">{chapter.subtitle}</p>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Click anywhere or press <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono">Space</kbd> to
-              advance dialogue. Includes ambient background music, animated characters, and a built-in Story Studio.
+              Tap anywhere or press <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono">Space</kbd> to
+              advance dialogue, with ambient background music and animated anime characters.
             </p>
             <button
               type="button"

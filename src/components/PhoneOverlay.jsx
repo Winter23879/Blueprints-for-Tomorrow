@@ -22,7 +22,7 @@ export function PhoneOverlay({ overlay }) {
   return (
     <div
       ref={phoneRef}
-      className="pointer-events-none absolute right-[5%] sm:right-[10%] top-[13%] z-20 w-72 sm:w-80 rounded-[28px] border-2 border-slate-700 bg-[#0d131d]/95 p-3 shadow-[0_25px_70px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+      className="pointer-events-none absolute right-3 sm:right-[10%] top-[58px] sm:top-[12%] z-20 w-[225px] sm:w-80 rounded-2xl sm:rounded-[28px] border-2 border-slate-700 bg-[#0d131d]/95 p-2.5 sm:p-3 shadow-[0_25px_70px_rgba(0,0,0,0.75)] backdrop-blur-xl"
     >
       {/* Phone Notch & Group Title */}
       <div className="mx-auto mb-2 h-1.5 w-14 rounded-full bg-slate-700" />
@@ -32,8 +32,8 @@ export function PhoneOverlay({ overlay }) {
       </div>
 
       {/* Shaky Sedan Photo Thumbnail */}
-      <div className="mb-2.5 rounded-xl border border-white/10 bg-slate-900 p-2">
-        <svg viewBox="0 0 240 85" className="w-full h-16 rounded bg-slate-800">
+      <div className="mb-2 rounded-xl border border-white/10 bg-slate-900 p-1.5 sm:p-2">
+        <svg viewBox="0 0 240 85" className="w-full h-11 sm:h-16 rounded bg-slate-800">
           <rect width="240" height="85" fill="#334155" />
           <rect x="0" y="58" width="240" height="27" fill="#1e293b" />
           {/* Curb */}
@@ -50,11 +50,11 @@ export function PhoneOverlay({ overlay }) {
       </div>
 
       {/* Chat Messages */}
-      <div className="space-y-1.5">
+      <div className="space-y-1 sm:space-y-1.5">
         {overlay.messages.map((m, idx) => (
           <div
             key={idx}
-            className={`rounded-xl px-2.5 py-1.5 text-[11px] leading-snug ${
+            className={`rounded-xl px-2 py-1 sm:px-2.5 sm:py-1.5 text-[10px] sm:text-[11px] leading-snug ${
               m.isSelf
                 ? 'ml-6 bg-sky-600/85 text-white'
                 : 'mr-4 bg-white/10 text-slate-100'

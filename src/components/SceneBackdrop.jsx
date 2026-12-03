@@ -24,6 +24,7 @@ export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImag
 
   return (
     <div className="absolute inset-0 overflow-hidden transition-all duration-700">
+      <div className="h-full w-full scale-[1.03] blur-[1.4px] brightness-[0.84] contrast-[1.04]">
       {bgId === 'bedroom' && (
         <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
           <defs>
@@ -276,6 +277,7 @@ export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImag
           <rect x="896" y="395" width="22" height="225" rx="4" fill="#475569" />
         </svg>
       )}
+      </div>
 
       {/* Animated Rain Overlay when weather === 'rain' */}
       {weather === 'rain' && (
@@ -295,8 +297,8 @@ export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImag
         </div>
       )}
 
-      {/* Atmospheric vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090c13]/90 via-transparent to-[#090c13]/50" />
+      {/* Atmospheric depth fog & vignette */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070d] via-[#080c14]/25 to-[#060910]/55" />
     </div>
   );
 }

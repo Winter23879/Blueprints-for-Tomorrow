@@ -277,41 +277,55 @@ export default function App() {
         </div>
       </header>
 
-      {/* Bottom Gacha Visual Novel Dialogue Box */}
+      {/* Bottom PGR / Wuthering Waves Style Cinematic Dialogue Overlay */}
       {started && (
-        <div className="absolute inset-x-0 bottom-3 sm:bottom-6 pb-[env(safe-area-inset-bottom)] z-30 mx-auto w-[calc(100%-1.25rem)] sm:w-[calc(100%-2rem)] max-w-4xl">
-          {/* Speaker Nameplate */}
-          {speakerMeta && (
-            <div className="mb-[-1px] ml-3 sm:ml-4 inline-flex items-center gap-2 rounded-t-xl border border-b-0 border-white/15 bg-[#121723]/95 px-3 sm:px-4 py-1 sm:py-1.5 backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: speakerMeta.color }} />
-              <span className="text-xs sm:text-sm font-bold tracking-wide text-white">
-                {speakerMeta.name}
-              </span>
-            </div>
-          )}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#04060b] via-[#060911]/88 to-transparent pt-20 sm:pt-28 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="pointer-events-auto mx-auto w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-4xl">
+            {/* Speaker Name + Subtle Equalizer Bars + Hairline Divider */}
+            {speakerMeta && (
+              <div className="mb-2.5">
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="text-sm sm:text-base font-bold tracking-wide text-white drop-shadow">
+                    {speakerMeta.name}
+                  </span>
+                  <div className="flex items-end gap-[2px] h-3 opacity-80" aria-hidden="true">
+                    {[4, 9, 6, 11, 7, 10, 5, 8, 4, 6].map((h, i) => (
+                      <span
+                        key={i}
+                        className={`w-[2px] rounded-full bg-slate-200 transition-all ${
+                          isTyping ? 'animate-pulse' : 'opacity-45'
+                        }`}
+                        style={{ height: `${isTyping ? h : Math.max(2, Math.floor(h * 0.45))}px` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div className="h-px w-full bg-gradient-to-r from-white/40 via-white/20 to-transparent" />
+              </div>
+            )}
 
-          <div className="vn-dialogue-box rounded-2xl p-3.5 sm:p-6">
-            <p className="font-story text-[15px] sm:text-xl text-slate-100 leading-relaxed min-h-[3.75rem] sm:min-h-[4.5rem] max-h-[26dvh] sm:max-h-none overflow-y-auto">
+            {/* Open Dialogue / Narration Text */}
+            <p className="font-sans text-[15px] sm:text-lg font-medium text-slate-100 leading-relaxed min-h-[3.6rem] sm:min-h-[4.2rem] max-h-[25dvh] sm:max-h-none overflow-y-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
               {visibleText}
-              {isTyping && <span className="inline-block w-1.5 h-4 sm:h-5 ml-1 bg-amber-300 animate-pulse align-middle" />}
+              {isTyping && <span className="inline-block w-1.5 h-4 sm:h-5 ml-1 bg-white/90 animate-pulse align-middle" />}
             </p>
 
-            {/* Footer Controls */}
-            <div className="mt-2.5 sm:mt-3 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-slate-400">
+            {/* Subtle Edge Controls */}
+            <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
               <button
                 type="button"
                 onClick={goBack}
                 disabled={lineIdx === 0}
-                className="inline-flex items-center gap-1 text-slate-300 hover:text-white disabled:opacity-30 cursor-pointer"
+                className="inline-flex items-center gap-1 text-slate-300/80 hover:text-white disabled:opacity-25 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Prev</span>
               </button>
 
               {!isLastLine ? (
-                <span className="inline-flex items-center gap-1 text-amber-300/90 animate-pulse">
-                  <span>{isTyping ? 'Tap to finish' : 'Tap or Space to continue'}</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] text-slate-300">
+                  <span>{isTyping ? 'Tap to finish' : 'Tap / Space'}</span>
+                  <ChevronRight className="w-3 h-3" />
                 </span>
               ) : (
                 <div onClick={(e) => e.stopPropagation()} className="flex flex-wrap items-center gap-2">
@@ -334,7 +348,7 @@ export default function App() {
                       setLineIdx(0);
                       setTypedChars(0);
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-xs text-white hover:bg-white/20 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 text-xs text-white hover:bg-white/20 cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" /> Replay
                   </button>

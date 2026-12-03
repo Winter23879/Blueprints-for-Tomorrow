@@ -230,11 +230,10 @@ export default function App() {
           <button
             type="button"
             onClick={() => setAutoPlay((a) => !a)}
-            className={`inline-flex items-center gap-1 rounded-full border px-2 sm:px-2.5 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer transition ${
-              autoPlay
-                ? 'border-amber-400/60 bg-amber-400/20 text-amber-200'
-                : 'border-white/15 bg-black/50 text-slate-200 hover:bg-white/10'
-            }`}
+            className={`inline-flex items-center gap-1 rounded-full border px-2 sm:px-2.5 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer transition ${autoPlay
+              ? 'border-amber-400/60 bg-amber-400/20 text-amber-200'
+              : 'border-white/15 bg-black/50 text-slate-200 hover:bg-white/10'
+              }`}
           >
             {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
             <span>Auto</span>

@@ -67,7 +67,7 @@ export const INITIAL_CHAPTERS = [
         sfx: 'thunder',
         speaker: null,
         stageChars: [],
-        text: 'Before Sameeksha even opened her eyes, she could tell it was going to rain.',
+        text: 'Sameeksha knew it was going to rain before she even opened her eyes.',
       },
       {
         id: 'b2',
@@ -76,7 +76,7 @@ export const INITIAL_CHAPTERS = [
         bgm: 'auto',
         speaker: null,
         stageChars: [{ charId: 'maya', expression: 'tired', position: 'center' }],
-        text: "The air in her bedroom felt cooler than usual, carrying that faint, unmistakable scent of wet earth and distant thunder that always crept in through the balcony louvers just before a monsoon-season downpour. For a long moment, she didn't move, cocooned inside her quilt while the ceiling fan turned lazily overhead, watching pale silver-blue dawn light filter across the posters and pinned-up floor plans taped to her walls.",
+        text: 'Her bedroom air was cooler than usual, with the faint unmistakable smell of wet earth and far-off thunder that always crept in through the balcony louvers just before a monsoon-season downpour. For a long time she sat unmoving, wrapped in her quilt, while the ceiling fan turned lazily overhead and pale silver-blue dawn light filtered across the posters and pinned-up floor plans taped to her walls.',
       },
       {
         id: 'b3',
@@ -85,7 +85,7 @@ export const INITIAL_CHAPTERS = [
         bgm: 'auto',
         speaker: null,
         stageChars: [{ charId: 'maya', expression: 'tired', position: 'center' }],
-        text: "On the floor beside her bed, her drafting board lay surrounded by crumpled tracing paper, three different mechanical pencils, and a mug of cold coffee she had forgotten to drink around two in the morning. Her neck ached slightly from hunching over elevations all night, and her alarm hadn't even gone off yet—which meant she had at least twenty precious minutes of silence left before the chaos of the day started.",
+        text: 'Her drafting board lay on the floor beside her bed, surrounded by crumpled tracing paper, three different mechanical pencils, and a mug of cold coffee she had forgotten to drink around two in the morning. Hunching over the elevations all night had made her neck a little sore, and her alarm hadn’t gone off yet—which meant she had at least twenty precious minutes of silence left before the chaos of the day began.',
       },
       {
         id: 'b4',
@@ -95,7 +95,7 @@ export const INITIAL_CHAPTERS = [
         sfx: 'saucepan',
         speaker: null,
         stageChars: [{ charId: 'maya', expression: 'warm', position: 'center' }],
-        text: 'Then, drifting up through the floorboards from downstairs, came the familiar, muffled clatter of a steel saucepan hitting the stove, followed immediately by her father’s terrible, off-key humming.',
+        text: 'Then, rising through the floorboards from downstairs, came the familiar, muffled clatter of a steel saucepan on the stove, followed instantly by her father’s dreadful, off-key humming.',
       },
       {
         id: 'b5',
@@ -104,7 +104,7 @@ export const INITIAL_CHAPTERS = [
         bgm: 'auto',
         speaker: null,
         stageChars: [{ charId: 'maya', expression: 'smiling', position: 'center' }],
-        text: 'Sameeksha smiled into her pillow, burying her face for five more seconds before finally kicking off the blanket.',
+        text: 'Sameeksha smiled into her pillow, hiding her face for five more seconds, then threw off the blanket.',
       },
 
       // --- SCENE 1: MORNING KITCHEN ---
@@ -116,7 +116,7 @@ export const INITIAL_CHAPTERS = [
         sfx: 'whoosh',
         speaker: null,
         stageChars: [{ charId: 'raj', expression: 'scraping', position: 'right' }],
-        text: 'By the time she padded down the wooden stairs in an oversized sweatshirt, hair knotted loosely at the crown of her head, the smell of over-steeped cardamom tea had already overtaken the house—along with the faint, sharp tang of something burning.',
+        text: 'By the time she shuffled down the wooden stairs in an oversized sweatshirt, her hair tied up in a loose knot at the crown of her head, the smell of over-steeped cardamom tea had already filled the house—and the faint, sharp tang of something burning.',
       },
       {
         id: 'l2',
@@ -128,7 +128,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'tired', position: 'left' },
           { charId: 'raj', expression: 'scraping', position: 'right' },
         ],
-        text: "She paused in the kitchen doorway, leaning against the frame with her arms crossed, watching her father furiously scrape a blackened slice of bread over the sink with a butter knife. He was still wearing his reading glasses halfway down his nose, his button-down shirt half-tucked like he'd dressed in the dark.",
+        text: "She stood in the kitchen doorframe with her arms crossed, leaning against it, watching her father furiously scrape a burned slice of bread over the sink with a butter knife. His button-down shirt was half-tucked as if he’d gotten dressed in the dark and he wore his reading glasses halfway down his nose.",
       },
       {
         id: 'l3',
@@ -140,7 +140,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'teasing', position: 'left' },
           { charId: 'raj', expression: 'scraping', position: 'right' },
         ],
-        text: '"You know," Sameeksha said softly, her voice still rough with sleep, "when normal people burn toast, they just throw it away and put a new slice in."',
+        text: '"You know," said Sameeksha, her voice still rough with sleep. "When normal people burn toast, they just throw it out and put a new slice in."',
       },
       {
         id: 'l4',
@@ -152,7 +152,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'teasing', position: 'left' },
           { charId: 'raj', expression: 'proud', position: 'right' },
         ],
-        text: '"That’s wasteful, Sameeksha. That’s the problem with your generation. Zero resilience. You scrape off the carbon, add a little extra butter, and suddenly it’s rustic."',
+        text: 'Her father didn\'t even look round. "That’s a waste, Sameeksha. That’s a problem of your generation. No resilience. You scrape the carbon off, add a little bit more butter, and suddenly it’s rustic."',
       },
       {
         id: 'l5',
@@ -164,7 +164,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'teasing', position: 'left' },
           { charId: 'raj', expression: 'proud', position: 'right' },
         ],
-        text: '"Dad, it’s literally smoking."',
+        text: '"Dad, it\'s actually smoking."',
       },
       {
         id: 'l6',
@@ -176,7 +176,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'tired', position: 'left' },
           { charId: 'raj', expression: 'warm', position: 'right' },
         ],
-        text: '"It’s steaming." He finally turned, sliding the plate onto the counter with the practiced flourish of a five-star chef before catching sight of her face. His expression softened immediately. "Morning, sweetheart. Sleep okay? Your desk lamp was still on when I walked past at two."',
+        text: '"The steam is coming out of it." Finally he turned, set the plate on the counter with the practiced flourish of a five-star chef, and saw her expression. His face softened immediately. "Morning, honey. You sleep good? I went by at two and your desk lamp was still on."',
       },
       {
         id: 'l7',
@@ -188,7 +188,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'tired', position: 'left' },
           { charId: 'raj', expression: 'warm', position: 'right' },
         ],
-        text: 'Sameeksha sighed, rubbing the heel of her palm against her eye as she walked over and stole a piece of sliced apple straight from the cutting board. "Final jury reviews are next week. My elevation drawings still look like a toddler drew them with a ruler."',
+        text: 'Sameeksha sighed, rubbing the heel of her palm against her eye as she walked over and took a piece of sliced apple from the cutting board. "Final jury reviews are next week. My elevation drawings still look like they were drawn by a toddler with a ruler."',
       },
       {
         id: 'l8',
@@ -200,7 +200,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'smiling', position: 'left' },
           { charId: 'raj', expression: 'smiling', position: 'right' },
         ],
-        text: '"Give yourself some credit. At least a very talented toddler."',
+        text: '"Give yourself some credit. Well, at least a very talented toddler."',
       },
       {
         id: 'l9',
@@ -214,7 +214,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'leo', expression: 'rushing', position: 'center' },
           { charId: 'raj', expression: 'warm', position: 'right' },
         ],
-        text: 'Before she could reply, footsteps thundered down the stairs, followed by her eighteen-year-old brother, Siddharth, skidding into the kitchen with one sneaker untied and his backpack slung over a single shoulder. He took one look at the plate on the counter, looked at Sameeksha, and subtly shook his head.',
+        text: 'She opened her mouth to respond, but before a word could escape, footsteps echoed down the stairs and her eighteen-year-old brother, Siddharth, skidded into the kitchen, one sneaker untied and his backpack slung over one shoulder. He glanced at the plate on the counter, looked at Sameeksha, and shook his head slightly.',
       },
       {
         id: 'l10',
@@ -227,7 +227,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'leo', expression: 'teasing', position: 'center' },
           { charId: 'raj', expression: 'warm', position: 'right' },
         ],
-        text: '"Morning, Dad," Sid said smoothly, grabbing an apple whole from the fruit bowl. "Can\'t stay, early lab."',
+        text: '"Morning, Dad," said Sid easily, taking a whole apple from the fruit bowl. "Can’t, early lab."',
       },
       {
         id: 'l11',
@@ -240,7 +240,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'leo', expression: 'rushing', position: 'center' },
           { charId: 'raj', expression: 'warm', position: 'right' },
         ],
-        text: '"Hold on, sit down for five minutes—"',
+        text: '"Wait, just sit for five minutes—"',
       },
       {
         id: 'l12',
@@ -254,7 +254,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'leo', expression: 'teasing', position: 'center' },
           { charId: 'raj', expression: 'smiling', position: 'right' },
         ],
-        text: '"Love you, bye!" Sid bolted toward the front door, pausing just long enough to stick his tongue out at Sameeksha before vanishing onto the porch.',
+        text: '"I love you, byee!" Sid ran for the front door—just long enough to stick his tongue out at Sameeksha before disappearing onto the porch.',
       },
       {
         id: 'l13',
@@ -266,7 +266,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'warm', position: 'left' },
           { charId: 'raj', expression: 'smiling', position: 'right' },
         ],
-        text: '"Traitors, both of you," their father muttered, though he was smiling as he poured tea into two chipped ceramic mugs.',
+        text: '"Traitors, both of you," her father murmured, smiling as he poured tea into two chipped ceramic mugs.',
       },
       {
         id: 'l14',
@@ -279,7 +279,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'mom', expression: 'calm', position: 'center' },
           { charId: 'raj', expression: 'smiling', position: 'right' },
         ],
-        text: '"Ignore him, Deepak," Sameeksha’s mother said, walking into the kitchen with a folded cardigan draped over her arm and the calm, unhurried grace that always seemed to anchor the whole house. She pressed a brief, warm kiss to the top of Sameeksha’s head as she passed, then fixed the crooked collar of her husband’s shirt. "If you didn\'t insist on turning the toaster dial to maximum every morning, your children wouldn\'t flee the house like it\'s on fire."',
+        text: '"Don’t mind him, Deepak," said Sameeksha’s mother, entering the kitchen with a cardigan draped over her arm and the serene, unhurried grace that seemed to steady the entire house. She passed Sameeksha with a quick, warm kiss on the top of her head and straightened the crooked collar of her husband’s shirt. "If you didn\'t insist on turning the toaster dial to the max every morning, your children wouldn\'t run out of the house like it\'s on fire."',
       },
       {
         id: 'l15',
@@ -292,7 +292,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'mom', expression: 'smiling', position: 'center' },
           { charId: 'raj', expression: 'proud', position: 'right' },
         ],
-        text: '"I like it crispy!"',
+        text: '"I like it crunchy!"',
       },
       {
         id: 'l16',
@@ -306,7 +306,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'mom', expression: 'smiling', position: 'center' },
           { charId: 'raj', expression: 'smiling', position: 'right' },
         ],
-        text: '"You like charcoal," Sameeksha teased, wrapping both hands around the warm mug her father pushed toward her.',
+        text: '"You like charcoal," said Sameeksha, as her father pushed the warm mug at her with both hands.',
       },
       {
         id: 'l17',
@@ -319,7 +319,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'mom', expression: 'warm', position: 'center' },
           { charId: 'raj', expression: 'warm', position: 'right' },
         ],
-        text: 'She took a slow sip. The tea was slightly too sweet, heavy on the ginger—exactly the way she liked it when she was tired. For a quiet second, watching her mother pack a tiffin box while her father complained about the morning newspaper headlines, Sameeksha felt that familiar, effortless certainty that everything in her life was right where it belonged.',
+        text: 'She sipped slowly. The tea was a little too sweet, heavy on the ginger—just the way she liked it when she was tired. Sameeksha watched her mother silently packing a tiffin box, her father grumbling about the morning newspaper headlines, and knew, with that familiar, effortless certainty, that everything in her life was exactly where it should be.',
       },
       {
         id: 'l18',
@@ -331,7 +331,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'warm', position: 'left' },
           { charId: 'mom', expression: 'warm', position: 'right' },
         ],
-        text: '"Don\'t forget your umbrella," her mother said, glancing toward the living room window where heavy gray clouds were gathering low over the rooftops. "The forecast said rain by noon."',
+        text: '"Don’t forget your umbrella," her mother said, looking out the living room window where heavy gray clouds were gathering low over the rooftops. "Rain by noon, the forecast said."',
       },
       {
         id: 'l19',
@@ -343,7 +343,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'smiling', position: 'left' },
           { charId: 'mom', expression: 'warm', position: 'right' },
         ],
-        text: '"I’ll be fine, Mom. I\'m taking the bus straight to the studio."',
+        text: '"I’ll be fine, Mom. Off the bus and straight to the studio."',
       },
       {
         id: 'l20',
@@ -355,7 +355,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'smiling', position: 'left' },
           { charId: 'mom', expression: 'calm', position: 'right' },
         ],
-        text: '"Take it anyway. You always say that, and then you come home shivering."',
+        text: '"Take it. You always say that and then you come home shaking."',
       },
       {
         id: 'l21',
@@ -367,7 +367,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'warm', position: 'left' },
           { charId: 'mom', expression: 'smiling', position: 'right' },
         ],
-        text: 'Sameeksha rolled her eyes fondly, grabbed the compact blue umbrella from the stand by the door, and slung her heavy black portfolio tube over her shoulder. "Okay, okay, I have it. Save me some curry for tonight?"',
+        text: 'Sameeksha rolled her eyes affectionately and took the compact blue umbrella from the stand by the door, slinging her heavy black portfolio tube over her shoulder. "Okay, okay, I get it. Keep me some curry tonight, will you?"',
       },
       {
         id: 'l22',
@@ -380,7 +380,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'smiling', position: 'left' },
           { charId: 'mom', expression: 'warm', position: 'right' },
         ],
-        text: '"Always," her mother smiled. "Have a good day, Sameeksha."',
+        text: 'Her mother smiled. "Always. Have a good day, Sameeksha."',
       },
 
       // --- SCENE 2: 3RD-FLOOR ARCHITECTURE STUDIO ---
@@ -392,7 +392,7 @@ export const INITIAL_CHAPTERS = [
         sfx: 'whoosh',
         speaker: null,
         stageChars: [{ charId: 'maya', expression: 'tired', position: 'center' }],
-        text: 'By the time Sameeksha reached the architecture block on campus, the sky had turned the color of wet slate, and the air smelled sharply of impending rain. The third-floor drafting studio was already loud—a chaotic mix of clicking mechanical pencils, lo-fi leaking from headphones, and stressed twenty-two-year-olds hunched over massive wooden tables.',
+        text: 'When Sameeksha got to the architecture block on campus, the sky was the color of wet slate and the air had the sharp smell of rain to come. The drafting studio on the third floor was already loud—mechanical pencils clicking, someone’s lo-fi playlist leaking low from their headphones, twenty-two-year-olds hunched over massive wooden tables in stress.',
       },
       {
         id: 'l24',
@@ -404,7 +404,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'priya', expression: 'waving', position: 'left' },
           { charId: 'aarav', expression: 'tired', position: 'right' },
         ],
-        text: '"Sameeksha! Over here!" Priya was waving wildly from the corner table near the tall windows, two paper cups of iced coffee already sweating next to a mountain of tracing paper. Beside her sat Aarav, hoodie pulled up and dark circles under his eyes that rivaled Sameeksha’s.',
+        text: '"Sameeksha! Over here!" Priya was waving madly from the corner table by the tall windows. Beside a mountain of tracing paper sat two paper cups of iced coffee already sweating. Next to her was Aarav, slouched in his plastic chair, hoodie pulled over his head and dark bags under his eyes to rival Sameeksha\'s.',
       },
       {
         id: 'l25',
@@ -417,7 +417,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'smiling', position: 'center' },
           { charId: 'aarav', expression: 'tired', position: 'right' },
         ],
-        text: '"Tell me you brought the revised floor plans," Priya said the second Sameeksha dropped her bag onto the floor. "Because if you didn\'t, I’m genuinely considering faking a sudden illness and moving to the mountains."',
+        text: '"Tell me you brought the floor plans," Priya said the moment Sameeksha dropped her bag to the floor. "Because if you didn\'t, I might have a serious talk with the receptionist and then leave for the mountains."',
       },
       {
         id: 'l26',
@@ -430,7 +430,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'laughing', position: 'center' },
           { charId: 'aarav', expression: 'tired', position: 'right' },
         ],
-        text: '"Good morning to you too," Sameeksha laughed, pulling out the stool beside her. "Yes, I brought them. Though if Professor Verma asks why the east stairwell looks slightly crooked, we’re blaming structural settling."',
+        text: '"Good morning to you too," Sameeksha replied with a laugh, taking a seat on the stool beside her. "I brought them—although I have no idea what we\'re going to do if Professor Verma asks about the east stairwell being slightly off. That\'s due to \'structural settling\' according to my architect colleague."',
       },
       {
         id: 'l27',
@@ -444,7 +444,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'frozen', position: 'center' },
           { charId: 'aarav', expression: 'dry', position: 'right' },
         ],
-        text: 'Aarav snorted, rubbing his face with both hands. "Verma is in a terrible mood today. I saw him in the hallway ten minutes ago. He made one of the second-years cry because their scale model used the wrong shade of balsa wood."',
+        text: 'Aarav snorted and rubbed his face with both hands. "Verma looks like a grumpy bear today. I walked by him just ten minutes ago and saw him make a second-year student cry because of the shade of balsa wood used for their scale model."',
       },
       {
         id: 'l28',
@@ -457,7 +457,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'frozen', position: 'center' },
           { charId: 'aarav', expression: 'dry', position: 'right' },
         ],
-        text: '"You\'re lying," Sameeksha said, freezing halfway through unrolling her drafting sheet. "I swear on my GPA," Aarav replied. "He’s out for blood."',
+        text: '"You\'re lying," Sameeksha said, frozen halfway through unfurling her draft. "I swear on my GPA," Aarav replied. "He\'s out for blood."',
       },
       {
         id: 'l29',
@@ -470,7 +470,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'warm', position: 'center' },
           { charId: 'aarav', expression: 'dry', position: 'right' },
         ],
-        text: 'Priya groaned, burying her face straight into her arms on the table. "I hate architecture. Why didn\'t I study literature? Literature students just sit under trees and talk about feelings. Nobody yells at them about load-bearing walls."',
+        text: 'Priya groaned, laying her head into the crook of her arms on the table. "I despise architecture. Why did I study architecture and not literature? Literature students just sit under the trees and cry about poetry. They\'re never yelling about structural elements."',
       },
       {
         id: 'l30',
@@ -483,7 +483,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'laughing', position: 'center' },
           { charId: 'aarav', expression: 'dry', position: 'right' },
         ],
-        text: '"Because if a poem collapses, nobody dies," Aarav pointed out dryly.',
+        text: '"A poem collapsing doesn\'t kill anyone," Aarav said, unimpressed.',
       },
       {
         id: 'l31',
@@ -496,7 +496,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'warm', position: 'center' },
           { charId: 'aarav', expression: 'tired', position: 'right' },
         ],
-        text: 'Sameeksha reached over and nudged Priya’s shoulder with her own, sliding one of the iced coffees closer to her. "Hey. Breathe. Our concept is solid, the elevations are clean, and even if Verma tears apart the terrace layout, we still have four days before the external jury. Worst-case scenario, we pull an all-nighter at my place on Friday. Mom already said she’d make pakoras if we stay over."',
+        text: 'Sameeksha leaned over and gently nudged Priya\'s shoulder while placing the iced coffee in front of her. "Look, breathe. Our idea is still solid, the elevations are great, and even if Verma ruins the rooftop plan, we still have four days before the external jury. Worst-case scenario, we stay with me on Friday, and my mom makes pakoras if we do."',
       },
       {
         id: 'l32',
@@ -509,7 +509,7 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'smiling', position: 'center' },
           { charId: 'aarav', expression: 'tired', position: 'right' },
         ],
-        text: 'Priya lifted one eye from her sleeve, looking suspiciously hopeful. "With the green chutney?"',
+        text: 'Priya lifted up one eyelid from her sleeve, looking skeptically hopeful. "With green chutney?"',
       },
       {
         id: 'l33',
@@ -523,10 +523,23 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'smiling', position: 'center' },
           { charId: 'aarav', expression: 'relieved', position: 'right' },
         ],
-        text: '"With the green chutney." "Okay, fine, I won\'t drop out today." Priya sat up straight, grabbing her pen with renewed determination. "Show me what you changed on the ground floor."',
+        text: '"Definitely, with green chutney." "Fine, I won\'t quit today," said Priya, sitting up straight and grabbing her pen. "Show me what you edited on the ground floor."',
       },
       {
         id: 'l34',
+        bg: 'studio',
+        weather: 'rain',
+        bgm: 'auto',
+        speaker: null,
+        stageChars: [
+          { charId: 'priya', expression: 'hopeful', position: 'left' },
+          { charId: 'maya', expression: 'warm', position: 'center' },
+          { charId: 'aarav', expression: 'tired', position: 'right' },
+        ],
+        text: 'For the next two hours they fell into a comfortable, familiar cadence together, quietly debating over units, swapping pens, groaning about the tight space of the studio stools, and at times stopping to watch the rain come down hard like thick silver sheets onto the glass.',
+      },
+      {
+        id: 'l35',
         bg: 'studio',
         weather: 'rain',
         bgm: 'auto',
@@ -537,10 +550,10 @@ export const INITIAL_CHAPTERS = [
           { charId: 'verma', expression: 'stern', position: 'center' },
           { charId: 'aarav', expression: 'tired', position: 'right' },
         ],
-        text: 'For the next two hours, the three of them fell into an easy rhythm—arguing softly over measurements and watching the rain break against the glass in thick, silver sheets. When Professor Verma stopped by around eleven, he frowned for an agonizingly long minute before giving a single, grudging nod and telling them to "fix the shadow rendering before Friday."',
+        text: 'It took Professor Verma just over an hour to finally stop at their table, but it felt like an eternity. He stood staring at them for what seemed like forever, then with a grimace gave them one reluctant nod and said, "Fix the shadow rendering before Friday."',
       },
       {
-        id: 'l35',
+        id: 'l36',
         bg: 'studio',
         weather: 'rain',
         bgm: 'auto',
@@ -551,12 +564,12 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'laughing', position: 'center' },
           { charId: 'aarav', expression: 'relieved', position: 'right' },
         ],
-        text: 'The second he walked out of earshot, Aarav let out a breath he looked like he’d been holding for five minutes, and Priya kicked Sameeksha’s shin under the table, beaming so hard Sameeksha had to bite her lip to keep from laughing out loud.',
+        text: 'Once Professor Verma walked away, Aarav visibly exhaled the breath he looked like he’d been holding all along; Priya gave Sameeksha a kick under the table, beaming with glee, while Sameeksha could barely hold herself back from cracking up.',
       },
 
       // --- SCENE 3: CAMPUS CAFETERIA ---
       {
-        id: 'l36',
+        id: 'l37',
         bg: 'cafeteria',
         weather: 'cloudy',
         bgm: 'auto',
@@ -567,10 +580,10 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'warm', position: 'center' },
           { charId: 'aarav', expression: 'tired', position: 'right' },
         ],
-        text: 'At lunch, the campus cafeteria was packed to the brim, noisy with clattering trays and overlapping conversations. Sameeksha squeezed onto the end of a long wooden bench between Priya and Aarav, unwrapping the foil-packed lunch her mother had slipped into her tote bag before she left.',
+        text: 'By lunchtime the entire campus cafeteria was full, noisy with clattering trays and many conversations. Sameeksha managed to slide in next to Priya and Aarav on a long bench, unwrapping her packed lunch, which had been put into her bag by her mother before she left for campus.',
       },
       {
-        id: 'l37',
+        id: 'l38',
         bg: 'cafeteria',
         weather: 'cloudy',
         bgm: 'auto',
@@ -580,10 +593,10 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'teasing', position: 'center' },
           { charId: 'aarav', expression: 'relieved', position: 'right' },
         ],
-        text: '"Wait," Aarav said, eyeing the container as Sameeksha popped the lid open. "Is that stuffed paratha?" "Hands off," Sameeksha warned, though she immediately broke one in half and pushed it toward his tray. "You eat instant noodles five nights a week, I’m legally obligated to keep you alive."',
+        text: '"Wait," Aarav said, looking at the container while Sameeksha opened the lid. "Is that stuffed paratha?" "Hands off," Sameeksha said warningly—though she still broke one open and passed it to him.',
       },
       {
-        id: 'l38',
+        id: 'l39',
         bg: 'cafeteria',
         weather: 'cloudy',
         bgm: 'auto',
@@ -592,22 +605,22 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'sympathetic', position: 'left' },
           { charId: 'aarav', expression: 'nostalgic', position: 'right' },
         ],
-        text: '"Sameeksha Verma, patron saint of broke college students," Aarav said solemnly, taking a bite and closing his eyes in pure relief. "Seriously, though, your parents are the best. My dad called me yesterday just to ask if I’d applied for that summer internship yet, and then hung up when I said I was still updating my portfolio."',
+        text: '"Sameeksha Verma, patron saint for broke college students," Aarav said seriously. "You know, it\'s kind of nice to have your parents like this. Yesterday my father just called up to ask whether or not I applied for an internship this summer, and then he hung up after I told him I was working on my portfolio."',
       },
       {
-        id: 'l39',
+        id: 'l40',
         bg: 'cafeteria',
         weather: 'cloudy',
         bgm: 'auto',
-        speaker: 'maya',
+        speaker: null,
         stageChars: [
           { charId: 'maya', expression: 'sympathetic', position: 'left' },
           { charId: 'aarav', expression: 'nostalgic', position: 'right' },
         ],
-        text: 'Sameeksha paused, her fork halfway to her mouth. She glanced at Aarav—at the slight, casual shrug he tried to pass off as a joke—and felt a quiet pang of sympathy.',
+        text: 'Sameeksha froze, her fork poised in mid-air. She looked at Aarav—at his tiny, almost dismissive shoulder shrug—and something like a twinge of sympathy stirred in her.',
       },
       {
-        id: 'l40',
+        id: 'l41',
         bg: 'cafeteria',
         weather: 'cloudy',
         bgm: 'auto',
@@ -616,10 +629,10 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'warm', position: 'left' },
           { charId: 'aarav', expression: 'relieved', position: 'right' },
         ],
-        text: '"You can come over for dinner this weekend if you want. Both of you. Dad’s been talking about trying some new paneer recipe he saw on YouTube, which means he’ll make twice as much food as four people can actually eat."',
+        text: '"You both are welcome over this weekend. Dad mentioned something about trying a new paneer recipe he found on YouTube, and I know he will end up making a huge amount of food, which won\'t even be enough for four people."',
       },
       {
-        id: 'l41',
+        id: 'l42',
         bg: 'cafeteria',
         weather: 'cloudy',
         bgm: 'auto',
@@ -630,10 +643,10 @@ export const INITIAL_CHAPTERS = [
           { charId: 'maya', expression: 'smiling', position: 'center' },
           { charId: 'aarav', expression: 'relieved', position: 'right' },
         ],
-        text: '"Count me in," Priya said immediately, scrolling through her phone with one hand while stealing a piece of pickle from Sameeksha’s box with the other. "Also, Sameeksha, your phone has been buzzing nonstop for like two minutes."',
+        text: 'Priya immediately said, "I\'ll join you," while simultaneously texting on her phone with one hand and grabbing some pickle from Sameeksha\'s lunchbox with the other. "Also, Sameeksha, the sound from your phone has been going off for the last two minutes."',
       },
       {
-        id: 'l42',
+        id: 'l43',
         bg: 'cafeteria',
         weather: 'cloudy',
         bgm: 'auto',
@@ -642,18 +655,18 @@ export const INITIAL_CHAPTERS = [
         stageChars: [{ charId: 'maya', expression: 'laughing', position: 'left' }],
         phoneOverlay: {
           groupName: 'Verma Household 🏠',
-          photoCaption: 'Day 47 of Dad refusing to use the reverse camera because "mirrors build character."',
+          photoCaption: 'Day 47 of our father not wanting to use the reverse camera because "mirrors make characters."',
           messages: [
-            { sender: 'Sid', text: 'Day 47 of Dad refusing to use the reverse camera because "mirrors build character."' },
-            { sender: 'Mom', text: 'Tell your sister to pick up fresh coriander on her way home if the rain stops. And don’t tease your father, he’s doing fine.' },
-            { sender: 'Dad', text: 'I heard that. And for the record, I nailed it on the second try.' },
+            { sender: 'Sid', text: 'Day 47 of our father not wanting to use the reverse camera because "mirrors make characters."' },
+            { sender: 'Mom', text: 'Make sure you pick up some fresh coriander when the rain stops. And don\'t make fun of dad because he did a great job on his second try.' },
+            { sender: 'Dad', text: 'I heard that. And I want it on the record that I pulled it off on the second attempt.' },
             { sender: 'Sid', text: 'You hit the curb, Dad.' },
           ],
         },
-        text: 'Sameeksha wiped her fingers on a napkin and picked up her phone from the table. The family group chat had twelve unread messages. She opened it, smiling almost instantly at Sid’s shaky photo from the backseat of their old silver sedan—showing their father squinting intently at the side mirror while trying to parallel park outside the hardware store, and their mother sitting in the passenger seat with one hand covering her eyes.',
+        text: 'Sameeksha wiped her fingers on a napkin before picking up her phone from the table. The family group chat had twelve unread messages. She opened the chat and a smile spread across her face straight away—Sid had sent a lousy, shaky, badly framed photo from the back seat showing their father squinting intently at the side mirror outside the hardware store while their mother covered her eyes.',
       },
       {
-        id: 'l43',
+        id: 'l44',
         bg: 'cafeteria',
         weather: 'sunbreak',
         bgm: 'auto',
@@ -662,23 +675,23 @@ export const INITIAL_CHAPTERS = [
         stageChars: [{ charId: 'maya', expression: 'laughing', position: 'left' }],
         phoneOverlay: {
           groupName: 'Verma Household 🏠',
-          photoCaption: 'Day 47 of Dad refusing to use the reverse camera',
+          photoCaption: 'Day 47 of our father refusing to use the reverse camera',
           messages: [
             { sender: 'Sid', text: 'You hit the curb, Dad.' },
-            { sender: 'Sameeksha', text: 'Praying for the bumper. Grabbing coriander after my last class—see you guys by six!', isSelf: true },
+            { sender: 'Sameeksha', text: 'Praying for the bumper. Grabbing coriander after my last class—see you guys at six!', isSelf: true },
           ],
         },
-        text: 'Sameeksha laughed softly under her breath, her thumbs flying across the screen as she typed back: "Praying for the bumper. Grabbing coriander after my last class—see you guys by six!"',
+        text: 'Sameeksha quietly giggled at the same time as she hit the keys quickly on her phone: "Praying for the bumper. Grabbing coriander after my last class—see you guys at six!"',
       },
       {
-        id: 'l44',
+        id: 'l45',
         bg: 'cafeteria',
         weather: 'sunbreak',
         bgm: 'auto',
         sfx: 'chime',
         speaker: null,
         stageChars: [{ charId: 'maya', expression: 'warm', position: 'center' }],
-        text: 'She locked the phone and set it face-up beside her tray, feeling light, warm, and completely unhurried. Outside the cafeteria windows, the heavy gray clouds were already beginning to thin, pale afternoon sunlight breaking through the edges of the rain.',
+        text: 'She locked up her phone and placed it face-up on the tray feeling extremely light, warm, and unhurried. The clouds outside the windows had started to disperse, and there was pale afternoon sunlight peeping in through the edges of the rain.',
       },
     ],
   },

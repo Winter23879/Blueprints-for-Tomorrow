@@ -201,15 +201,15 @@ export function CharacterSprite({
     position === 'left'
       ? 'left-[2.5%] sm:left-[9%]'
       : position === 'right'
-      ? 'right-[2.5%] sm:right-[9%]'
-      : 'left-1/2 -translate-x-1/2';
+        ? 'right-[2.5%] sm:right-[9%]'
+        : 'left-1/2 -translate-x-1/2';
 
   const mobileWidthClass =
     stageCount >= 3
       ? 'w-[29vw] max-w-[126px] sm:max-w-none sm:w-64'
       : stageCount === 2
-      ? 'w-[42vw] max-w-[168px] sm:max-w-none sm:w-64'
-      : 'w-44 sm:w-64';
+        ? 'w-[42vw] max-w-[168px] sm:max-w-none sm:w-64'
+        : 'w-44 sm:w-64';
 
   const isInjured = expression === 'injured_icu';
   const isCrying = expression === 'crying' || expression === 'worried';

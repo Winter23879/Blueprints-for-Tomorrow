@@ -133,12 +133,12 @@ const LEGACY_TRACK_MAP = {
 
 const KEYWORDS = {
   icu: /\b(icu|hospital|ventilator|ecg|beeping|bruise|bruises|bandage|accident|crash|ambulance|pulse|oxygen|unconscious|wake up|please don't|crying|sobbing)\b/i,
-  tension: /\b(verma|out for blood|collapses|dies|agonizing|frowned|terrible mood|freezing halfway|drop out|crooked|holding a breath|stressed|panic)\b/i,
-  relief: /\b(pakoras|chutney|beaming|kicked sameeksha|laughing out loud|grudging nod|breathe|won't drop out|renewed determination|solid|easy, familiar rhythm)\b/i,
-  empathy: /\b(hung up|sympathy|pang|shrug|broke college|patron saint|instant noodles|updating my portfolio|silence|quiet)\b/i,
-  warmHome: /\b(tea|cardamom|ginger|tiffin|kiss|umbrella|shivering|right where it belonged|curry|calm|unhurried grace|softened immediately|sweetheart|sleep okay)\b/i,
-  playfulBanter: /\b(burnt toast|charcoal|rustic|traitors|tongue out|bolted|sneaker untied|smoking|steaming|resilience|toddler|hilarious|tease|reverse camera|nailed it)\b/i,
-  joy: /\b(paratha|dinner|paneer|count me in|smiling almost instantly|group chat|buzzing|sun|warm)\b/i,
+  tension: /\b(verma|out for blood|collapses|dies|agonizing|grimace|eternity|grumpy bear|terrible mood|freezing halfway|quit today|crooked|holding a breath|stressed|panic)\b/i,
+  relief: /\b(pakoras|chutney|beaming|with glee|cracking up|kicked sameeksha|laughing out loud|reluctant nod|grudging nod|breathe|won't quit|won't drop out|renewed determination|solid|cadence|familiar)\b/i,
+  empathy: /\b(hung up|sympathy|twinge|pang|shrug|broke college|working on my portfolio|silence|quiet)\b/i,
+  warmHome: /\b(tea|cardamom|ginger|tiffin|kiss|umbrella|shaking|shivering|exactly where it should be|curry|serene|unhurried grace|softened immediately|honey|sweetheart|sleep good|sleep okay)\b/i,
+  playfulBanter: /\b(burn toast|charcoal|rustic|traitors|tongue out|ran for|sneaker untied|smoking|steam|resilience|toddler|crunchy|hilarious|tease|reverse camera|second attempt)\b/i,
+  joy: /\b(paratha|weekend|paneer|join you|smile spread|group chat|going off|sunlight|warm)\b/i,
 };
 
 /**

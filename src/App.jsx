@@ -1,0 +1,431 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Edit3,
+  History,
+  Pause,
+  Play,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
+
+import { CHARACTER_ROSTER, INITIAL_CHAPTERS } from './data/storyChapters';
+import { soundEngine } from './audio/soundEngine';
+import { detectLineMood } from './audio/moodDetector';
+import { SceneBackdrop } from './components/SceneBackdrop';
+import { CharacterSprite } from './components/CharacterSprite';
+import { PhoneOverlay } from './components/PhoneOverlay';
+import { StoryStudio } from './components/StoryStudio';
+
+const STORAGE_KEY = 'verma_story_vn_v1';
+
+export default function App() {
+  const [chapters, setChapters] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch {
+      // ignore storage errors
+    }
+    return INITIAL_CHAPTERS;
+  });
+
+  const [mode, setMode] = useState('player'); // 'player' | 'studio'
+  const [started, setStarted] = useState(false); // Title overlay unlocks Web Audio cleanly
+  const [chapterIdx, setChapterIdx] = useState(0);
+  const [lineIdx, setLineIdx] = useState(0);
+  const [typedChars, setTypedChars] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [logOpen, setLogOpen] = useState(false);
+
+  const chapter = chapters[chapterIdx] || chapters[0];
+  const currentLine = chapter.lines[lineIdx] || chapter.lines[0];
+  const fullText = currentLine?.text || '';
+  const isTyping = typedChars < fullText.length;
+  const isLastLine = lineIdx >= chapter.lines.length - 1;
+  const resolvedMoodId = detectLineMood(currentLine);
+
+  // Persist user edits from Story Studio
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(chapters));
+    } catch {
+      // ignore
+    }
+  }, [chapters]);
+
+  // Sync adaptive BGM mood & one-shot SFX when line advances after story start
+  const lastSfxKeyRef = useRef('');
+  useEffect(() => {
+    if (!started || mode !== 'player' || !currentLine) return;
+    soundEngine.playBgm(resolvedMoodId);
+    const sfxKey = `${chapter.id}-${currentLine.id}`;
+    if (currentLine.sfx && lastSfxKeyRef.current !== sfxKey) {
+      lastSfxKeyRef.current = sfxKey;
+      soundEngine.playSfx(currentLine.sfx);
+    }
+  }, [started, mode, chapter.id, currentLine, resolvedMoodId]);
+
+  // Typewriter progression
+  useEffect(() => {
+    if (!started || mode !== 'player') return undefined;
+    if (typedChars >= fullText.length) return undefined;
+    const timer = setTimeout(() => {
+      setTypedChars((c) => Math.min(fullText.length, c + 2));
+    }, 18);
+    return () => clearTimeout(timer);
+  }, [started, mode, typedChars, fullText]);
+
+  // Auto-play progression
+  useEffect(() => {
+    if (!started || !autoPlay || mode !== 'player' || isTyping || isLastLine) return undefined;
+    const timer = setTimeout(() => {
+      setLineIdx((i) => i + 1);
+      setTypedChars(0);
+    }, 2400);
+    return () => clearTimeout(timer);
+  }, [started, autoPlay, mode, isTyping, isLastLine]);
+
+  const advance = () => {
+    if (!started) {
+      soundEngine.ensureContext();
+      setStarted(true);
+      setTypedChars(0);
+      return;
+    }
+    if (logOpen) return;
+
+    if (isTyping) {
+      setTypedChars(fullText.length);
+      return;
+    }
+    if (!isLastLine) {
+      soundEngine.playSfx('advance');
+      setLineIdx((i) => i + 1);
+      setTypedChars(0);
+    }
+  };
+
+  const goBack = (e) => {
+    if (e) e.stopPropagation();
+    if (lineIdx > 0) {
+      setLineIdx((i) => i - 1);
+      setTypedChars(9999);
+    }
+  };
+
+  // Keyboard shortcuts (Space / Enter / RightArrow to advance, LeftArrow to go back)
+  useEffect(() => {
+    if (mode !== 'player') return undefined;
+    const onKey = (e) => {
+      if (logOpen) {
+        if (e.key === 'Escape') setLogOpen(false);
+        return;
+      }
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        advance();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goBack();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  if (mode === 'studio') {
+    return (
+      <StoryStudio
+        chapters={chapters}
+        setChapters={setChapters}
+        activeChapterIdx={chapterIdx}
+        setActiveChapterIdx={setChapterIdx}
+        onPlayFromLine={(cIdx, lIdx) => {
+          setChapterIdx(cIdx);
+          setLineIdx(lIdx);
+          setTypedChars(0);
+          setStarted(true);
+          soundEngine.ensureContext();
+          setMode('player');
+        }}
+        onResetStory={() => {
+          setChapters(INITIAL_CHAPTERS);
+          setChapterIdx(0);
+          setLineIdx(0);
+          localStorage.removeItem(STORAGE_KEY);
+        }}
+      />
+    );
+  }
+
+  const speakerMeta = currentLine?.speaker ? CHARACTER_ROSTER[currentLine.speaker] : null;
+  const visibleText = fullText.slice(0, typedChars);
+
+  return (
+    <div
+      onClick={advance}
+      className="relative h-screen w-screen overflow-hidden select-none bg-[#0b0d12] cursor-pointer"
+    >
+      {/* Background & Atmospheric Effects */}
+      <SceneBackdrop bgId={currentLine?.bg} weather={currentLine?.weather} />
+
+      {/* Animated Character Sprites */}
+      {(currentLine?.stageChars || []).map((sc) => (
+        <CharacterSprite
+          key={`${sc.charId}-${sc.position}`}
+          charId={sc.charId}
+          expression={sc.expression}
+          position={sc.position}
+          isSpeaking={!currentLine.speaker || currentLine.speaker === sc.charId}
+        />
+      ))}
+
+      {/* Optional Interactive Phone Group Chat Overlay */}
+      <PhoneOverlay overlay={currentLine?.phoneOverlay} />
+
+      {/* Top Gacha VN HUD */}
+      <header
+        onClick={(e) => e.stopPropagation()}
+        className="relative z-30 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 bg-gradient-to-b from-black/75 to-transparent cursor-default"
+      >
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md">
+            <BookOpen className="w-3.5 h-3.5 text-amber-300" />
+            <select
+              value={chapterIdx}
+              onChange={(e) => {
+                setChapterIdx(Number(e.target.value));
+                setLineIdx(0);
+                setTypedChars(0);
+              }}
+              aria-label="Select Chapter"
+              className="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer"
+            >
+              {chapters.map((ch, idx) => (
+                <option key={ch.id} value={idx} className="bg-[#0d1117] text-white">
+                  Ch {ch.number}: {ch.title}
+                </option>
+              ))}
+            </select>
+          </div>
+          <span className="hidden sm:inline font-mono text-[11px] text-slate-300/80">
+            {lineIdx + 1} / {chapter.lines.length}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => setAutoPlay((a) => !a)}
+            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer transition ${
+              autoPlay
+                ? 'border-amber-400/60 bg-amber-400/20 text-amber-200'
+                : 'border-white/15 bg-black/50 text-slate-200 hover:bg-white/10'
+            }`}
+          >
+            {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span>Auto</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setLogOpen(true)}
+            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2.5 py-1.5 font-mono text-[11px] text-slate-200 hover:bg-white/10 backdrop-blur-md cursor-pointer"
+          >
+            <History className="w-3 h-3" />
+            <span className="hidden sm:inline">Log</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const nextMuted = !muted;
+              setMuted(nextMuted);
+              soundEngine.setMuted(nextMuted);
+            }}
+            aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+            className="inline-flex items-center justify-center rounded-full border border-white/15 bg-black/50 p-1.5 text-slate-200 hover:bg-white/10 backdrop-blur-md cursor-pointer"
+          >
+            {muted ? <VolumeX className="w-4 h-4 text-rose-300" /> : <Volume2 className="w-4 h-4 text-sky-300" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.stopAll();
+              setMode('studio');
+            }}
+            className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/45 bg-sky-500/20 px-3 py-1.5 font-mono text-[11px] font-semibold text-sky-200 hover:bg-sky-500/30 backdrop-blur-md cursor-pointer"
+          >
+            <Edit3 className="w-3 h-3" />
+            <span>Story Studio</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Bottom Gacha Visual Novel Dialogue Box */}
+      {started && (
+        <div className="absolute inset-x-0 bottom-4 sm:bottom-6 z-30 mx-auto w-[calc(100%-1.5rem)] max-w-4xl">
+          {/* Speaker Nameplate */}
+          {speakerMeta && (
+            <div className="mb-[-1px] ml-4 inline-flex items-center gap-2 rounded-t-xl border border-b-0 border-white/15 bg-[#121723]/95 px-4 py-1.5 backdrop-blur-md">
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: speakerMeta.color }} />
+              <span className="text-xs sm:text-sm font-bold tracking-wide text-white">
+                {speakerMeta.name}
+              </span>
+            </div>
+          )}
+
+          <div className="vn-dialogue-box rounded-2xl p-5 sm:p-6">
+            <p className="font-story text-base sm:text-xl text-slate-100 leading-relaxed min-h-[4.5rem]">
+              {visibleText}
+              {isTyping && <span className="inline-block w-1.5 h-5 ml-1 bg-amber-300 animate-pulse align-middle" />}
+            </p>
+
+            {/* Footer Controls */}
+            <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <button
+                type="button"
+                onClick={goBack}
+                disabled={lineIdx === 0}
+                className="inline-flex items-center gap-1 text-slate-300 hover:text-white disabled:opacity-30 cursor-pointer"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                <span>Prev</span>
+              </button>
+
+              {!isLastLine ? (
+                <span className="inline-flex items-center gap-1 text-amber-300/90 animate-pulse">
+                  <span>{isTyping ? 'Click to finish line' : 'Click or Space to continue'}</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </span>
+              ) : (
+                <div onClick={(e) => e.stopPropagation()} className="flex flex-wrap items-center gap-2">
+                  {chapterIdx < chapters.length - 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setChapterIdx(chapterIdx + 1);
+                        setLineIdx(0);
+                        setTypedChars(0);
+                      }}
+                      className="rounded-lg bg-amber-400 px-3 py-1 text-xs font-bold text-slate-950 hover:bg-amber-300 cursor-pointer"
+                    >
+                      Next: Chapter {chapters[chapterIdx + 1].number} →
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLineIdx(0);
+                      setTypedChars(0);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-xs text-white hover:bg-white/20 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" /> Replay
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.stopAll();
+                      setMode('studio');
+                    }}
+                    className="rounded-lg border border-sky-400/40 bg-sky-500/20 px-2.5 py-1 text-xs text-sky-200 hover:bg-sky-500/30 cursor-pointer"
+                  >
+                    Edit / Write Next
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Opening Cover Overlay (unlocks BGM & sets mood) */}
+      {!started && (
+        <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/65 backdrop-blur-md p-6">
+          <div className="max-w-lg w-full rounded-3xl border border-white/15 bg-[#0e131d]/90 p-8 text-center shadow-2xl space-y-5">
+            <span className="inline-block rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 font-mono text-[11px] text-amber-200">
+              INTERACTIVE WEB NOVEL · CHAPTER {chapter.number}
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">{chapter.title}</h1>
+            <p className="font-story italic text-lg text-slate-300">{chapter.subtitle}</p>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Click anywhere or press <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono">Space</kbd> to
+              advance dialogue. Includes ambient background music, animated characters, and a built-in Story Studio.
+            </p>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                advance();
+              }}
+              className="mt-2 inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300 transition cursor-pointer shadow-lg"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              <span>Begin Reading (With Music)</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Dialogue Backlog Modal */}
+      {logOpen && (
+        <div
+          onClick={(e) => {
+            e.stopPropagation();
+            setLogOpen(false);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl max-h-[80vh] flex flex-col rounded-2xl border border-white/15 bg-[#0e131d] p-5 shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+              <h2 className="font-bold text-white">Dialogue Log — Chapter {chapter.number}</h2>
+              <button
+                type="button"
+                onClick={() => setLogOpen(false)}
+                className="p-1 text-slate-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto space-y-3 pr-2">
+              {chapter.lines.slice(0, lineIdx + 1).map((l, idx) => {
+                const sp = l.speaker ? CHARACTER_ROSTER[l.speaker] : null;
+                return (
+                  <button
+                    key={l.id}
+                    type="button"
+                    onClick={() => {
+                      setLineIdx(idx);
+                      setTypedChars(9999);
+                      setLogOpen(false);
+                    }}
+                    className="w-full text-left rounded-xl border border-white/10 bg-white/[0.03] p-3 hover:border-sky-400/40 cursor-pointer"
+                  >
+                    <span
+                      className="block font-mono text-[10px] font-semibold uppercase mb-1"
+                      style={{ color: sp ? sp.color : '#94a3b8' }}
+                    >
+                      {sp ? sp.name : 'Narration'}
+                    </span>
+                    <p className="font-story text-sm text-slate-200">{l.text}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -29,7 +29,7 @@ function AnimeCutoutSvg({ charId, expression, isInjured, isCrying, isHappy, isTi
   const eyeColor = charId === 'verma' ? '#334155' : '#4a2c1d';
 
   return (
-    <svg viewBox="0 0 320 440" className="h-full w-auto max-w-none drop-shadow-[0_14px_32px_rgba(0,0,0,0.65)]">
+    <svg viewBox="20 55 280 385" className="h-full w-auto max-w-none drop-shadow-[0_14px_32px_rgba(0,0,0,0.65)]">
       {/* Back Hair Layer */}
       {(charId === 'maya' || charId === 'mom' || charId === 'priya') && (
         <path d="M98 134 Q82 222 102 288 L218 288 Q238 222 222 134 Z" fill={pal.hair} />
@@ -237,15 +237,21 @@ export function CharacterSprite({
 
   const posClass =
     position === 'left'
-      ? 'left-[-4%] sm:left-[6%] md:left-[10%]'
+      ? 'left-[-4%] sm:left-[3%] lg:left-[7%]'
       : position === 'right'
-      ? 'right-[-4%] sm:right-[6%] md:right-[10%]'
+      ? 'right-[-4%] sm:right-[3%] lg:right-[7%]'
       : 'left-1/2 -translate-x-1/2';
 
+  // Character-matched heights: taller proportions fill laptop & desktop viewports cleanly like PGR/WuWa
+  const isMaleTall = ['raj', 'leo', 'aarav', 'verma'].includes(charId);
   const heightClass =
     stageCount >= 3
-      ? 'h-[62dvh] sm:h-[78dvh] max-h-[640px]'
-      : 'h-[68dvh] sm:h-[84dvh] max-h-[680px]';
+      ? isMaleTall
+        ? 'h-[64dvh] sm:h-[88dvh] lg:h-[92dvh]'
+        : 'h-[60dvh] sm:h-[84dvh] lg:h-[88dvh]'
+      : isMaleTall
+      ? 'h-[70dvh] sm:h-[90dvh] lg:h-[94dvh]'
+      : 'h-[68dvh] sm:h-[86dvh] lg:h-[90dvh]';
 
   const isInjured = expression === 'injured_icu';
   const isCrying = expression === 'crying' || expression === 'worried';
@@ -254,28 +260,29 @@ export function CharacterSprite({
 
   return (
     <div
-      ref={wrapRef}
       className={`absolute bottom-0 pointer-events-none select-none ${heightClass} ${posClass} ${
         isSpeaking ? 'z-20' : 'z-10'
       }`}
     >
-      <div ref={breathRef} className="relative h-full flex items-end justify-center">
-        {cutoutSrc ? (
-          <img
-            src={cutoutSrc}
-            alt={charMeta.name}
-            className="h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_18px_38px_rgba(0,0,0,0.72)]"
-          />
-        ) : (
-          <AnimeCutoutSvg
-            charId={charId}
-            expression={expression}
-            isInjured={isInjured}
-            isCrying={isCrying}
-            isHappy={isHappy}
-            isTired={isTired}
-          />
-        )}
+      <div ref={wrapRef} className="h-full">
+        <div ref={breathRef} className="relative h-full flex items-end justify-center">
+          {cutoutSrc ? (
+            <img
+              src={cutoutSrc}
+              alt={charMeta.name}
+              className="h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_18px_38px_rgba(0,0,0,0.72)]"
+            />
+          ) : (
+            <AnimeCutoutSvg
+              charId={charId}
+              expression={expression}
+              isInjured={isInjured}
+              isCrying={isCrying}
+              isHappy={isHappy}
+              isTired={isTired}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

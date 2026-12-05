@@ -9,6 +9,7 @@ const AI_ANIME_CUTOUTS = {
   leo: '/assets/chars/leo.png',
   mom: '/assets/chars/mom.png',
   priya: '/assets/chars/priya.png',
+  verma: '/assets/chars/verma.png',
 };
 
 /**

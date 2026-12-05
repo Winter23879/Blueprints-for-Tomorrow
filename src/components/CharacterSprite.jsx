@@ -5,6 +5,8 @@ import { CHARACTER_ROSTER } from '../data/storyChapters';
 
 const AI_ANIME_CUTOUTS = {
   maya: '/assets/chars/maya.png',
+  raj: '/assets/chars/raj.png',
+  leo: '/assets/chars/leo.png',
   mom: '/assets/chars/mom.png',
   priya: '/assets/chars/priya.png',
 };

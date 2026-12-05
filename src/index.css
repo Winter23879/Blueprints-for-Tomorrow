@@ -125,13 +125,33 @@
   animation: sparkle-float 1.8s ease-in-out infinite;
 }
 
+@keyframes dust-drift {
+  0% {
+    transform: translateY(12px) translateX(-6px) scale(0.8);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-22px) translateX(8px) scale(1.15);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateY(-56px) translateX(-4px) scale(0.75);
+    opacity: 0.1;
+  }
+}
+
+.dust-mote {
+  animation: dust-drift linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rain-streak,
   .ecg-line,
   .ceiling-fan-blades,
   .steam-wisp,
   .anime-tear,
-  .anime-sparkle {
+  .anime-sparkle,
+  .dust-mote {
     animation: none !important;
   }
 }

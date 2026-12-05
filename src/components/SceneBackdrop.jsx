@@ -1,30 +1,66 @@
 import React, { useMemo } from 'react';
 
+const AI_SCENE_BACKGROUNDS = {};
+
+const SCENE_LIGHTING = {
+  bedroom: {
+    beam: 'radial-gradient(ellipse at 82% 24%, rgba(147, 197, 253, 0.24), transparent 64%)',
+    dustColor: '#bfdbfe',
+  },
+  kitchen: {
+    beam: 'radial-gradient(ellipse at 64% 28%, rgba(251, 191, 36, 0.24), transparent 62%)',
+    dustColor: '#fde68a',
+  },
+  studio: {
+    beam: 'radial-gradient(ellipse at 50% 18%, rgba(148, 163, 184, 0.18), transparent 64%)',
+    dustColor: '#cbd5e1',
+  },
+  cafeteria: {
+    beam: 'radial-gradient(ellipse at 52% 22%, rgba(253, 224, 71, 0.28), transparent 66%)',
+    dustColor: '#fef08a',
+  },
+  icu: {
+    beam: 'radial-gradient(ellipse at 72% 26%, rgba(56, 189, 248, 0.14), transparent 62%)',
+    dustColor: '#bae6fd',
+  },
+};
+
 export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImageUrl = '' }) {
   const rainDrops = useMemo(
     () =>
-      Array.from({ length: 38 }, (_, i) => ({
+      Array.from({ length: 40 }, (_, i) => ({
         id: i,
         left: `${(i * 29) % 100}%`,
-        duration: `${0.62 + (i % 5) * 0.13}s`,
+        duration: `${0.6 + (i % 5) * 0.13}s`,
         delay: `${-(i % 7) * 0.22}s`,
-        opacity: 0.18 + (i % 4) * 0.08,
+        opacity: 0.2 + (i % 4) * 0.08,
       })),
     []
   );
 
-  if (customImageUrl) {
-    return (
-      <div className="absolute inset-0 overflow-hidden">
-        <img src={customImageUrl} alt={bgId} className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090c13]/85 via-transparent to-[#090c13]/45" />
-      </div>
-    );
-  }
+  const dustMotes = useMemo(
+    () =>
+      Array.from({ length: 24 }, (_, i) => ({
+        id: i,
+        left: `${(i * 41 + 9) % 96}%`,
+        top: `${(i * 37 + 14) % 76}%`,
+        size: 2 + (i % 3),
+        duration: `${5.5 + (i % 6) * 1.1}s`,
+        delay: `${-(i % 8) * 0.7}s`,
+      })),
+    []
+  );
+
+  const bgImageSrc = customImageUrl || AI_SCENE_BACKGROUNDS[bgId] || '';
+  const lighting = SCENE_LIGHTING[bgId] || SCENE_LIGHTING.bedroom;
 
   return (
     <div className="absolute inset-0 overflow-hidden transition-all duration-700">
-      <div className="h-full w-full scale-[1.03] blur-[1.4px] brightness-[0.84] contrast-[1.04]">
+      <div className="h-full w-full scale-[1.03] blur-[1.6px] brightness-[0.84] contrast-[1.04]">
+      {bgImageSrc ? (
+        <img src={bgImageSrc} alt={bgId} className="h-full w-full object-cover" />
+      ) : (
+        <>
       {bgId === 'bedroom' && (
         <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
           <defs>
@@ -277,7 +313,48 @@ export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImag
           <rect x="896" y="395" width="22" height="225" rx="4" fill="#475569" />
         </svg>
       )}
+        </>
+      )}
       </div>
+
+      {/* Volumetric Sun / Dawn / Window Light Glow */}
+      <div
+        className="pointer-events-none absolute inset-0 mix-blend-screen transition-opacity duration-700"
+        style={{ background: lighting.beam }}
+      />
+
+      {/* Sunbreak Diagonal Rays (Cafeteria afternoon sunbreak) */}
+      {weather === 'sunbreak' && (
+        <div
+          className="pointer-events-none absolute inset-0 opacity-45"
+          style={{
+            background:
+              'linear-gradient(125deg, transparent 22%, rgba(254, 240, 138, 0.22) 44%, rgba(253, 224, 71, 0.08) 60%, transparent 78%)',
+          }}
+        />
+      )}
+
+      {/* Drifting Light Dust Particles (Wuthering Waves style ambient motes) */}
+      {bgId !== 'icu' && (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          {dustMotes.map((m) => (
+            <span
+              key={m.id}
+              className="dust-mote absolute rounded-full blur-[0.5px]"
+              style={{
+                left: m.left,
+                top: m.top,
+                width: `${m.size}px`,
+                height: `${m.size}px`,
+                backgroundColor: lighting.dustColor,
+                boxShadow: `0 0 ${m.size * 3}px ${lighting.dustColor}`,
+                animationDuration: m.duration,
+                animationDelay: m.delay,
+              }}
+            />
+          ))}
+        </div>
+      )}
 
       {/* Animated Rain Overlay when weather === 'rain' */}
       {weather === 'rain' && (

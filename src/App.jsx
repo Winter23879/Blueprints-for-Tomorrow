@@ -21,7 +21,7 @@ import { CharacterSprite } from './components/CharacterSprite';
 import { PhoneOverlay } from './components/PhoneOverlay';
 import { StoryStudio } from './components/StoryStudio';
 
-const STORAGE_KEY = 'verma_story_vn_v1';
+const STORAGE_KEY = 'xyz_vn_v1';
 const IS_AUTHOR_MODE =
   import.meta.env.DEV &&
   typeof window !== 'undefined' &&
@@ -172,6 +172,7 @@ export default function App() {
 
   const speakerMeta = currentLine?.speaker ? CHARACTER_ROSTER[currentLine.speaker] : null;
   const visibleText = fullText.slice(0, typedChars);
+  const hasStageChars = (currentLine?.stageChars || []).length > 0;
 
   return (
     <div
@@ -277,8 +278,75 @@ export default function App() {
         </div>
       </header>
 
-      {/* Bottom PGR / Wuthering Waves Style Cinematic Dialogue Overlay */}
-      {started && (
+      {/* Interactive Text Reader (centered when no character sprites, bottom VN overlay when staged) */}
+      {started && !hasStageChars && (
+        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-8 pt-14 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <div className="pointer-events-auto w-full max-w-3xl rounded-2xl border border-white/10 bg-[#0c111b]/75 p-5 sm:p-9 backdrop-blur-md shadow-[0_24px_64px_rgba(0,0,0,0.55)]">
+            {speakerMeta && (
+              <div className="mb-3">
+                <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-200">
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: speakerMeta.color }} />
+                  {speakerMeta.name}
+                </span>
+                <div className="mt-2 h-px w-full bg-gradient-to-r from-white/25 via-white/10 to-transparent" />
+              </div>
+            )}
+
+            <p className="whitespace-pre-line font-story text-[16px] sm:text-xl text-slate-100 leading-relaxed min-h-[5rem] max-h-[55dvh] overflow-y-auto">
+              {visibleText}
+              {isTyping && <span className="inline-block w-1.5 h-4 sm:h-5 ml-1 bg-amber-300/80 animate-pulse align-middle" />}
+            </p>
+
+            <div className="mt-5 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <button
+                type="button"
+                onClick={goBack}
+                disabled={lineIdx === 0}
+                className="inline-flex items-center gap-1 text-slate-300/80 hover:text-white disabled:opacity-25 cursor-pointer"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                <span>Prev</span>
+              </button>
+
+              {!isLastLine ? (
+                <span className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] text-slate-300">
+                  <span>{isTyping ? 'Tap to finish' : 'Tap / Space'}</span>
+                  <ChevronRight className="w-3 h-3" />
+                </span>
+              ) : (
+                <div onClick={(e) => e.stopPropagation()} className="flex flex-wrap items-center gap-2">
+                  {chapterIdx < chapters.length - 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setChapterIdx(chapterIdx + 1);
+                        setLineIdx(0);
+                        setTypedChars(0);
+                      }}
+                      className="rounded-lg bg-amber-400 px-3 py-1 text-xs font-bold text-slate-950 hover:bg-amber-300 cursor-pointer"
+                    >
+                      Next: Chapter {chapters[chapterIdx + 1].number} →
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLineIdx(0);
+                      setTypedChars(0);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 text-xs text-white hover:bg-white/20 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" /> Replay
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Cinematic Dialogue Overlay (when character sprites are on stage) */}
+      {started && hasStageChars && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#04060b] via-[#060911]/88 to-transparent pt-20 sm:pt-28 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <div className="pointer-events-auto mx-auto w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-4xl">
             {/* Speaker Name + Subtle Equalizer Bars + Hairline Divider */}
@@ -376,13 +444,13 @@ export default function App() {
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/65 backdrop-blur-md p-4 sm:p-6">
           <div className="max-w-lg w-full rounded-3xl border border-white/15 bg-[#0e131d]/90 p-6 sm:p-8 text-center shadow-2xl space-y-4 sm:space-y-5">
             <span className="inline-block rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 font-mono text-[11px] text-amber-200">
-              INTERACTIVE WEB NOVEL · CHAPTER {chapter.number}
+              XYZ · CHAPTER {chapter.number}
             </span>
-            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">{chapter.title}</h1>
-            <p className="font-story italic text-base sm:text-lg text-slate-300">{chapter.subtitle}</p>
+            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">XYZ</h1>
+            <p className="font-story italic text-base sm:text-lg text-slate-300">{chapter.title}</p>
             <p className="text-xs text-slate-400 leading-relaxed">
               Tap anywhere or press <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono">Space</kbd> to
-              advance dialogue, with ambient background music and animated anime characters.
+              read the story line by line.
             </p>
             <button
               type="button"

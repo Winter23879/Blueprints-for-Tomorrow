@@ -54,6 +54,18 @@ export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImag
   const bgImageSrc = customImageUrl || AI_SCENE_BACKGROUNDS[bgId] || '';
   const lighting = SCENE_LIGHTING[bgId] || SCENE_LIGHTING.bedroom;
 
+  if (bgId === 'farewell_night') {
+    return (
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 20%, #1a2234 0%, #0d121c 58%, #07090f 100%)',
+        }}
+      />
+    );
+  }
+
   return (
     <div className="absolute inset-0 overflow-hidden transition-all duration-700">
       <div className="h-full w-full scale-[1.03] blur-[1.6px] brightness-[0.84] contrast-[1.04]">

@@ -169,5 +169,73 @@ export const XYZ_NOVEL = {
         },
       ],
     },
+    {
+      id: 'xyz-ch3',
+      number: '03',
+      title: 'A Midnight Call',
+      authorNote:
+        'Chapter 3 of XYZ is up. Thank you for reading—Chapter 4 is coming soon.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'One calendar on the kitchen wall gave way to the next, and before Dev realized it, twenty-two months had slipped by.',
+        },
+        {
+          text: 'In the offices of Chennai and Bengaluru, a fresh engineering graduate with no campus job and a growing gap on his resume wasn’t turned down out of spite—he simply never showed up. Automated software filtered Dev’s profile out long before a real person ever saw his GitHub projects or his system-design work. On the rare days he reached a third-round interview, the panel praised how fast he solved problems, paused at his graduation year, and asked politely, “So, what were you doing for the last year and a half?” Saying he had skipped placements to sit outside an ICU, and had spent the months after cooking, mopping, and keeping a house running, didn’t fit into an HR form.',
+        },
+        {
+          text: 'So Dev adjusted without saying anything. By day, he ran the house—waking at 5:30, making sugar-free tea and oats, sweeping the floors, washing clothes by hand because the washing machine motor had burned out and Harish Mama refused to pay for repairs, giving Dadi ji her afternoon insulin, and washing the dinner dishes at ten at night. Between eleven and two-thirty in the morning, he sat hunched over his old, hot laptop doing small freelance bug-fix and API jobs for overseas clients—just enough to pay for mobile data, his share of power, and basic things for himself.',
+        },
+        {
+          text: 'His only real link to the world outside that flat was late-night calls with Swetha, who now worked as a junior developer in Bengaluru, and weekend visits from Rakesh.',
+        },
+        { type: 'break' },
+        {
+          text: 'On a warm Tuesday past midnight, Dev sat on the edge of his bed with one earphone in, fixing a broken payment webhook while Swetha’s voice came softly through the speaker.',
+        },
+        {
+          text: '“…aur phir mere team lead ne mujhse poochha ki deployment fail kyun hua,” Swetha was saying, the rustle of a chips packet loud in the background. “Maine seedha bol diya, ‘Sir, agar aap Friday shaam ko bina testing ke code merge karoge toh Bhagwan bhi server nahi bacha sakta.’ Bechara muh bana ke chala gaya.”',
+        },
+        {
+          text: 'Dev let out a quiet laugh, the first real sound he had made all day. “Tujhe HR waale kabhi bhi pink slip pakda denge, Swetha. Thoda filter lagaya kar zubaan pe.”',
+        },
+        {
+          text: '“Arey, filter lagane ke liye salary thodi milti hai, Dev. Waise bhi main akeli nahi hoon jo tang aa chuki hai,” Swetha paused, the crunching stopping as her tone turned light and teasing. “Suna hai aajkal tere ghar mein naya room-mate aaya hai? Rakesh ne mujhe photo bheji thi.”',
+        },
+        {
+          text: 'Dev sighed, glancing toward the closed bedroom door. “Room-mate nahi, full-time boss bol. Pichhle hafte Harish Mama ek cardboard box mein golden Labrador puppy utha laaye. Bole ghar ki rakhwali karega.”',
+        },
+        {
+          text: '“Labrador aur rakhwali? Bhai, woh breed chor ko dekh ke bhi poonch hilayegi aur biscuit maangegi!” Swetha burst out laughing. “Ruk, main guess karti hoon—tera 48 saal ka ‘busy’ Mama ab usko walk pe le jaane ke bajaye sofa pe baith ke TV dekh raha hai, aur subah 5 baje tujhe uski potty saaf karni pad rahi hai?”',
+        },
+        {
+          text: '“Ek number bhi kam nahi milega tujhe is answer pe,” Dev muttered, rubbing the bridge of his nose. “Subah uske liye alag se dahi-chawal ubalna padta hai, phir walk, phir pocha. Aur upar se Dadi ji bolti hain ki main din bhar laptop mein ghus ke time waste karta hoon.”',
+        },
+        {
+          text: 'On the other end of the line, Swetha’s laughter faded into something quieter and firmer. “Dev, mazaak apni jagah hai, par tu kab tak yeh sab jhelega? Kal maine tujhe ek open bug-bounty aur backend challenge ka link bheja tha. Khol ke dekha bhi tune?”',
+        },
+        {
+          text: '“Time nahi mila, Swetha. Kal dopahar ko Dadaji ko clinic le jaana tha BP checkup ke liye.”',
+        },
+        {
+          text: '“Dadaji ka khayal rakhna samajh aata hai, Dev. Unhone tujhe paala hai,” Swetha said softly, not letting him brush it aside. “Par Harish Mama ke kapde dhona aur unke kutte ki seva karna tera farz nahi hai. Tu woh banda hai jisne third year mein poori college network lab ka server crash hone se bachaya tha. Apne aap ko is ghar ke sink mein mat baha, please. Kal raat jab sab so jayein, woh link kholna. Mere liye nahi, apne liye.”',
+        },
+        {
+          text: '“Theek hai,” Dev said quietly, staring at the faint blue light of his terminal screen. “Kal dekhta hoon.”',
+        },
+        {
+          text: '“Promise kar, warna main Saturday subah Chennai ki train pakad ke tere Mama ke saamne khadi ho jaungi aur poori colony ke saamne unki bezatti karungi.”',
+        },
+        {
+          text: 'A small smile touched the corner of Dev’s mouth. “Kar liya promise. Ab so ja, subah tera standup meeting hoga.”',
+        },
+        {
+          text: '“Goodnight, majdoor,” Swetha teased before hanging up.',
+        },
+        {
+          text: 'Dev set his phone down on the mattress. The quiet of the house closed back in right away, broken only by the soft whimper of the puppy scratching at the hall door and the steady tick of the wall clock.',
+        },
+      ],
+    },
   ],
 };

@@ -625,5 +625,118 @@ export const XYZ_NOVEL = {
         },
       ],
     },
+    {
+      id: 'xyz-ch9',
+      number: '09',
+      title: 'The Unopened Envelope and the Video Call',
+      authorNote:
+        'Chapter 9 of XYZ is up. Thank you for reading—Chapter 10 is coming soon.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'The Vanguard Cloud offer letter stayed quietly inside Dev’s inbox, and nobody else in the house knew a thing about it.',
+        },
+        {
+          text: 'For the first two weeks after signing it online, Dev changed nothing on the outside. He still got up at 5:45, still made sugar-free ginger tea for Dadi ji, still cooked simple meals and set out Ramana Dadaji’s blood-pressure pills on time. Inside the flat, though, the air had grown cool and stiff. Rattled by Dev’s hospital fainting and his flat refusal to clean up after the puppy or wash anyone else’s laundry, Harish Mama had stopped yelling to his face. Instead, he muttered sour remarks whenever he walked past the kitchen.',
+        },
+        {
+          text: 'Dev let it pass. Every afternoon, while Harish slept after lunch and Dadi ji rested in her room, Dev spent two quiet hours getting ready for onboarding—setting up his tools, reading Vanguard Cloud’s system docs, and finishing his background check forms.',
+        },
+        {
+          text: 'On a warm Wednesday afternoon, while digging through the wooden cupboard in the hall for his original tenth-standard marksheet, Dev’s hand hit a thick brown envelope tucked behind Ramana Dadaji’s old woollen shawl.',
+        },
+        {
+          text: 'Thinking it might be his late father’s insurance papers, Dev pulled it halfway out. A bundle of folded bank notices and a stamped lender book slid onto the floor.',
+        },
+        {
+          text: 'Dev knelt to pick them up. His chest went cold as he read the dates and numbers.',
+        },
+        {
+          text: 'Three notices from a local finance co-op, along with two handwritten promissory notes signed in shaky ink by Ramana Dadaji—₹3,40,000 in all, with overdue interest piling up every month. Written across the margin of the newest sheet in red ballpoint pen were six words: Final grace period before property-lien attachment.',
+        },
+        {
+          text: 'Dev turned the paper over and saw what the loan application listed under purpose: Small-scale wholesale trading advance — Harish.',
+        },
+        {
+          text: 'Harish had never opened a wholesale shop. Every rupee had gone over the past year and a half into liquor, race-betting slips, and late-night card games, all borrowed against Ramana Dadaji’s pension and the papers of the house Dev’s parents had once helped repair.',
+        },
+        {
+          text: 'Soft footsteps shuffled down the hall behind him. Dev slipped the sheets back inside just as Ramana Dadaji came around the corner leaning on his stick. Seeing the brown envelope in Dev’s hand, the old man stopped short, a look of quiet shame crossing his face.',
+        },
+        {
+          text: '“Dadaji,” Dev said softly, keeping his voice low so Dadi ji wouldn’t hear from her room. “Yeh saare notices… pichhle ek saal se aa rahe hain?”',
+        },
+        {
+          text: 'Ramana Dadaji let out a tired breath, walked over, and gently took the envelope back. “Tujhe batane ka kya fayda tha, beta? Pehle hi tu itne dabav mein tha. Harish ne kasam khayi thi ki woh chhah mahine mein paisa lauta dega… par ab bank waale har hafte phone karte hain. Pension ka aadha hissa toh byaj mein hi chala jaata hai.”',
+        },
+        {
+          text: 'Dev looked at the frail man who had never once shouted at him, who used to slip hundred-rupee notes into his shirt pocket during college, and who was now carrying a three-and-a-half-lakh debt at eighty-four without a single complaint.',
+        },
+        {
+          text: '“Aap chinta mat kijiye, Dadaji,” Dev said evenly, his jaw firm. “Is ghar pe koi notice nahi aayega. Bas mujhe ek mahine ka waqt dijiye.”',
+        },
+        {
+          text: 'Ramana Dadaji looked up, surprised by how steady his grandson sounded, then nodded slowly and rested two warm fingers for a second against Dev’s wrist.',
+        },
+        { type: 'break' },
+        {
+          text: 'That night, after finishing in the kitchen and shutting his bedroom door at 9:30, Dev sat on the edge of his bed and video-called Swetha.',
+        },
+        {
+          text: 'In Bengaluru, Swetha lived in a three-sharing girls’ PG in Koramangala. When the call picked up, the camera shook for a moment before settling on her sitting cross-legged on her bed with a face pack smeared unevenly over her cheeks and a steel bowl of Maggi on her lap.',
+        },
+        {
+          text: '“Oye! Dekho kaun yaad kar raha hai!” Swetha mumbled carefully so the pack wouldn’t crack, squinting at the screen. “Kya baat hai, Dev? Aaj bina bole video call? Kahin tu phir se toh beemar nahi pad gaya?”',
+        },
+        {
+          text: '“Nahi, bilkul fit hoon,” Dev said, leaning back against the wall with a real, easy smile that took some of the tiredness out of his face. “Bas ek update dena tha. Aaj Vanguard Cloud ka final joining letter aur relocation advance confirmation aa gaya. Next month ki 14th ko joining hai—Chennai ke hi OMR campus mein.”',
+        },
+        {
+          text: 'Swetha’s eyes went wide behind her glasses, nearly tipping her bowl of Maggi. “Kya?! 14th ko?! Arey wah, mere bhai! Finally is jail se azaadi mil rahi hai tujhe!”',
+        },
+        {
+          text: 'On the bed two feet away, one of Swetha’s roommates—Ananya, a twenty-four-year-old UI/UX designer in the same product team at Swetha’s office—looked up from her phone. At the small desk by the window, their third roommate, Meera, laughed softly without looking up from her sketchbook.',
+        },
+        {
+          text: '“Swetha, kaun hai yeh?” Ananya asked in a light, teasing voice, leaning slightly over her bed to peek at the phone. “Tera woh mysterious Chennai genius dost jiske baare mein tu har Friday rant karti rehti hai?”',
+        },
+        {
+          text: '“Haan yaar, wahi hai,” Swetha grinned, angling the screen toward Ananya before pulling it back. “Dev, yeh meri roommate Ananya hai—aur yeh jo kone mein baith ke painting bana rahi hai, yeh Meera. Dono mere hi department mein hain office mein. Aur Ananya, yeh hai Dev—jisne college mein akela baith ke poora network server bachaya tha aur ab seedha Vanguard Cloud mein Senior Systems Engineer join kar raha hai.”',
+        },
+        {
+          text: '“Hi Dev,” Ananya said, resting her chin in her hand as she looked at the screen.',
+        },
+        {
+          text: 'In the dim yellow light of his room, Dev didn’t look anything like the worn-out boy who had collapsed in a park weeks ago. His messy dark hair fell slightly over his forehead, and his eyes looked calm and unhurried above his plain cotton t-shirt. When he gave a small, crooked smile and said, “Hi Ananya, hi Meera—Swetha ne aap logon ke baare mein kaafi kuch bataya hai, especially ki aap dono iske jale hue parathe roz jhel leti ho,” Ananya’s eyebrows went up in amusement.',
+        },
+        {
+          text: '“Oh, toh aap mazaak bhi kar lete hain?” Ananya laughed, tucking a strand of hair behind her ear while her eyes stayed on him a moment longer than usual. “Swetha toh aise baat karti thi jaise aap koi serious Himalayan monk hain.”',
+        },
+        {
+          text: '“Bas jab tak Swetha call na kare, tab tak monk hi rehta hoon,” Dev replied lightly.',
+        },
+        {
+          text: '“Oye! Zyada hero mat ban inke saamne!” Swetha protested, pointing at the camera while Meera laughed from her desk. “Waise Dev, ek baat bata—relocation advance kitna mil raha hai tujhe? Kyunki mujhe yaad hai tune pichhle hafte kuch—”',
+        },
+        {
+          text: '“₹1.5 lakh joining bonus aur pehle mahine ki salary milake kaafi hoga,” Dev said, glancing once toward his locked door as his face turned serious again. “Aur mujhe us paise ka pehla kaam pata hai kya karna hai, Swetha. Ghar pe ek purana loan hai jo Dadaji ke naam pe liya gaya tha. Pehle woh khatam karunga, unke liye ek medical FD banaunga, aur uske baad 14th se pehle apna naya flat shift karunga.”',
+        },
+        {
+          text: 'Ananya went quiet on the next bed. Most twenty-four-year-old engineers she knew spent their first bonus on phones, bikes, or trips to Goa. Hearing someone talk so calmly about clearing his grandfather’s debt before buying a single thing for himself made her look at him twice.',
+        },
+        {
+          text: '“Sahi hai, Dev,” Swetha said softly, all the teasing gone from her voice. “Bas ek baar woh hisaab chukta kar de, phir koi tujhe ek rupaye ka ehsaan nahi jata payega. Aur haan—agar shift hone mein Rakesh ke alawa aur help chahiye ho toh bolna, main weekend pe Chennai aa jaungi.”',
+        },
+        {
+          text: '“Done,” Dev smiled. “Ab jaao, tera face pack cement ban chuka hai. Goodnight Swetha, goodnight Ananya, Meera.”',
+        },
+        {
+          text: '“Goodnight, Dev,” Ananya said right away, a small smile still on her face even after the call ended.',
+        },
+        {
+          text: 'Dev put his phone down on the bed and looked up at the slow ceiling fan. For the first time in more than two years, the quiet room didn’t feel small. It felt like the last night before stepping out of a long tunnel.',
+        },
+      ],
+    },
   ],
 };

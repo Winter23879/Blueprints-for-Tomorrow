@@ -536,7 +536,7 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Card 2: XYZ */}
+              {/* Card 2: Cold Filter Coffee */}
               <div className="flex flex-col justify-between rounded-2xl border border-white/15 bg-[#0e131d]/95 p-5 sm:p-6 shadow-2xl">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -550,7 +550,7 @@ export default function App() {
                   </div>
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-white">
-                      XYZ
+                      Cold Filter Coffee
                     </h2>
                     <p className="mt-1 font-story italic text-sm text-slate-300">
                       Quiet, uninterrupted long-form reading

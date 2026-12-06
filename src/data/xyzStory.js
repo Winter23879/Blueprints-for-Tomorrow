@@ -1,6 +1,6 @@
 export const XYZ_NOVEL = {
   id: 'xyz',
-  title: 'XYZ',
+  title: 'Cold Filter Coffee',
   status: 'Ongoing',
   language: 'English · Hinglish Dialogue',
   tags: ['Campus Drama', 'Slice of Life', 'Emotional'],
@@ -12,7 +12,7 @@ export const XYZ_NOVEL = {
       number: '01',
       title: 'Chapter 1',
       authorNote:
-        'Thank you for reading the first chapter of XYZ. Chapter 2 is on the way.',
+        'Thank you for reading the first chapter of Cold Filter Coffee. Chapter 2 is on the way.',
       paragraphs: [
         {
           type: 'lyric',
@@ -97,7 +97,7 @@ export const XYZ_NOVEL = {
       number: '02',
       title: 'Chapter 2',
       authorNote:
-        'Chapter 2 of XYZ is up. Thank you for reading—Chapter 3 is coming next.',
+        'Chapter 2 of Cold Filter Coffee is up. Thank you for reading—Chapter 3 is coming next.',
       paragraphs: [
         {
           type: 'opening',
@@ -175,7 +175,7 @@ export const XYZ_NOVEL = {
       number: '03',
       title: 'A Midnight Call',
       authorNote:
-        'Chapter 3 of XYZ is up. Thank you for reading—Chapter 4 is coming soon.',
+        'Chapter 3 of Cold Filter Coffee is up. Thank you for reading—Chapter 4 is coming soon.',
       paragraphs: [
         {
           type: 'opening',
@@ -243,7 +243,7 @@ export const XYZ_NOVEL = {
       number: '04',
       title: 'Idly and Sambar',
       authorNote:
-        'Chapter 4 of XYZ is up. Thank you for reading—Chapter 5 is coming soon.',
+        'Chapter 4 of Cold Filter Coffee is up. Thank you for reading—Chapter 5 is coming soon.',
       paragraphs: [
         {
           type: 'opening',
@@ -335,7 +335,7 @@ export const XYZ_NOVEL = {
       number: '05',
       title: 'Chapter 5',
       authorNote:
-        'Chapter 5 of XYZ is up. Thank you for reading.',
+        'Chapter 5 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
         {
           type: 'opening',
@@ -406,7 +406,7 @@ export const XYZ_NOVEL = {
       number: '06',
       title: 'Chapter 6',
       authorNote:
-        'Chapter 6 of XYZ is up. Thank you for reading—Chapter 7 is coming soon.',
+        'Chapter 6 of Cold Filter Coffee is up. Thank you for reading—Chapter 7 is coming soon.',
       paragraphs: [
         {
           type: 'opening',
@@ -498,7 +498,7 @@ export const XYZ_NOVEL = {
       number: '07',
       title: 'Chapter 7',
       authorNote:
-        'Chapter 7 of XYZ is up. Thank you for reading.',
+        'Chapter 7 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
         {
           type: 'opening',
@@ -560,7 +560,7 @@ export const XYZ_NOVEL = {
       number: '08',
       title: 'Chapter 8',
       authorNote:
-        'Chapter 8 of XYZ is up. Thank you for reading—Chapter 9 is coming soon.',
+        'Chapter 8 of Cold Filter Coffee is up. Thank you for reading—Chapter 9 is coming soon.',
       paragraphs: [
         {
           type: 'opening',
@@ -630,7 +630,7 @@ export const XYZ_NOVEL = {
       number: '09',
       title: 'Chapter 9',
       authorNote:
-        'Chapter 9 of XYZ is up. Thank you for reading—Chapter 10 is coming soon.',
+        'Chapter 9 of Cold Filter Coffee is up. Thank you for reading—Chapter 10 is coming soon.',
       paragraphs: [
         {
           type: 'opening',
@@ -743,7 +743,7 @@ export const XYZ_NOVEL = {
       number: '10',
       title: 'Chapter 10',
       authorNote:
-        'Chapter 10 of XYZ is up. Thank you for reading.',
+        'Chapter 10 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
         {
           type: 'opening',
@@ -830,7 +830,7 @@ export const XYZ_NOVEL = {
       number: '11',
       title: 'Chapter 11',
       authorNote:
-        'Chapter 11 of XYZ is up. Thank you for reading—Chapter 12 is coming soon.',
+        'Chapter 11 of Cold Filter Coffee is up. Thank you for reading—Chapter 12 is coming soon.',
       paragraphs: [
         {
           type: 'opening',
@@ -891,7 +891,7 @@ export const XYZ_NOVEL = {
       number: '12',
       title: 'Chapter 12',
       authorNote:
-        'Chapter 12 of XYZ is up. Thank you for reading.',
+        'Chapter 12 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
         {
           type: 'opening',
@@ -971,7 +971,7 @@ export const XYZ_NOVEL = {
       number: '13',
       title: 'Chapter 13',
       authorNote:
-        'Chapter 13 of XYZ is up. Thank you for reading—Chapter 14 is coming soon.',
+        'Chapter 13 of Cold Filter Coffee is up. Thank you for reading—Chapter 14 is coming soon.',
       paragraphs: [
         {
           type: 'opening',

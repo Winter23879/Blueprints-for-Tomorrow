@@ -237,5 +237,97 @@ export const XYZ_NOVEL = {
         },
       ],
     },
+    {
+      id: 'xyz-ch4',
+      number: '04',
+      title: 'Idly and Sambar',
+      authorNote:
+        'Chapter 4 of XYZ is up. Thank you for reading—Chapter 5 is coming soon.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'If Tuesday night felt a little warm, Wednesday morning washed it right away.',
+        },
+        {
+          text: 'By 7:30, the house was back to its usual morning noise. Dev stood in the damp bathroom, his knuckles red from scrubbing Harish Mama’s sweat-stained shirts on the stone slab. His lower back ached from bending over the bucket, and his head throbbed behind his eyes from barely three hours of sleep.',
+        },
+        {
+          text: 'Out in the hall, the puppy let out a sharp bark, followed by the clang of its steel bowl hitting the floor.',
+        },
+        {
+          text: '“Dev! Oye Dev!” Harish Mama’s voice boomed from the sofa, where he lay watching a morning news debate at full volume. “Yeh kutta subah se bhookha chilla raha hai, kaan mein dard ho raha hai mere! Kaamchor kahin ka, bathroom mein ghus ke kya sone laga hai?”',
+        },
+        {
+          text: 'Dev rinsed the soap off his hands, wiped them on his old t-shirt, and walked out into the hall. His face didn’t show a thing.',
+        },
+        {
+          text: '“Abhi khana de raha hoon, Mama,” Dev said, keeping his voice flat and even.',
+        },
+        {
+          text: 'Harish turned the TV down just enough to glare at him. “Dekho iske tevar dekho! Dadi ji, dekh rahi ho apne laadle pote ko? Ek toh muft ki roti todta hai, upar se aise jawab deta hai jaise hum iske naukar hon. Baaki ladkon ki tarah seedhe muh, izzat se baat kyun nahi kar sakta tu?”',
+        },
+        {
+          text: 'Dadi ji came slowly out of her room, leaning hard on her walking stick, her eyes narrow with the same steady anger she had carried for two years. Every time a neighbor asked why Dev still hadn’t moved to Bengaluru or Hyderabad, she felt embarrassed—and that embarrassment always came straight back at him.',
+        },
+        {
+          text: '“Jab se college khatam hua hai, iski zubaan ko tala hi lag gaya hai,” Dadi ji muttered, shaking her head as she lowered herself onto a dining chair. “Na naukri dhoondhta hai, na ghar mein khush rehta hai. Bas din bhar murda shakal bana ke ghoomta rehta hai jaise humne ispe koi zulm kar diya ho.”',
+        },
+        {
+          text: '“Sorry, Dadaji,” Dev said quietly, walking past them into the kitchen to grab the puppy’s rice bowl. “Aage se dhyaan rakhunga.”',
+        },
+        {
+          text: 'From his corner near the balcony, Ramana Dadaji watched it all over the top of his newspaper. At eighty-four, he had grown thinner over the last year and his shoulders had begun to stoop, though his eyes were still sharp. He caught Dev’s eye as Dev walked back out with the bowl and gave a slow, sad shake of his head.',
+        },
+        {
+          text: 'Before Ramana Dadaji could say anything, the iron gate outside creaked open, followed by the familiar sputter of an old Splendor.',
+        },
+        {
+          text: '“Oye majdoor! Gate khol, tera personal Zomato delivery boy aa gaya hai!”',
+        },
+        {
+          text: 'Rakesh walked onto the verandah with a wide grin, two brown paper parcels of hot idli-sambar hanging from his hand and a faded helmet crooked on his head. The moment he stepped inside and saw Harish stretched out on the sofa while Dev stood holding a dog bowl with wet, soapy sleeves, Rakesh’s smile stiffened for a second—before he covered it up with his usual loud voice.',
+        },
+        {
+          text: '“Namaste Dadaji, namaste Dadi ji!” Rakesh called out cheerfully, bowing a little toward them while ignoring Harish’s sour look and throwing an arm around Dev’s shoulders. “Kya baat hai Dev, subah-subah sher paalne ka business shuru kar diya tune? Uncle ji, yeh Labrador toh bada smart lag raha hai—bilkul aapki tarah aaram se sofa pe baithne ke plans bana raha hai.”',
+        },
+        {
+          text: 'Harish’s jaw tightened. He muttered something under his breath and turned back to the television. Dadi ji gave a stiff, polite nod; she never argued in front of guests, careful not to let anyone outside see how broken things were inside the house.',
+        },
+        { type: 'break' },
+        {
+          text: 'Rakesh didn’t wait to be asked. He pulled Dev straight out to the front steps, pushed one of the warm parcels into his hands, and sat down beside him on the stone.',
+        },
+        {
+          text: '“Kha pehle,” Rakesh ordered, tearing open his own banana-leaf packet and popping a piece of idli into his mouth. “Teri shakal dekh ke lag raha hai agar hawa tez chali toh tu ud jayega.”',
+        },
+        {
+          text: 'Dev opened his parcel slowly. The smell of hot sambar made his stomach twist; he hadn’t eaten since eight the night before. “Tu office nahi gaya aaj? Wednesday hai.”',
+        },
+        {
+          text: '“Half-day maara hai,” Rakesh said casually, licking sambar off his thumb. “Socha apne berozgar dost ko thoda luxury breakfast kara doon, warna yeh bacha hua dog food hi kha lega. Waise kal raat Swetha ka phone aaya tha mujhe.”',
+        },
+        {
+          text: 'Dev stopped mid-bite. “Usne tujhe phone kiya?”',
+        },
+        {
+          text: '“Haan bhai, poora aadha ghanta dimaag khaya mera,” Rakesh laughed, nudging Dev’s knee. “Bol rahi thi ki agar tu is hafte woh coding challenge submit nahi karega toh woh Bengaluru se aake tera laptop tod degi. Sun Dev—mazaak se hatke—mere warehouse logistics waale dost ke office mein ek junior system admin ki jagah khali hai. Package chaar lakh ka hai. Kam hai, par kam se kam tu subah 9 baje is ghar se bahar toh niklega.”',
+        },
+        {
+          text: 'Dev looked down at the half-eaten idli in his hands. He wanted to say yes. Every tired part of him wanted to pack his bag, take that four-lakh job, and never look at the kitchen sink or Harish Mama’s face again.',
+        },
+        {
+          text: '“Nahi ho payega abhi, Rakesh,” Dev said quietly, glancing back at the open front door where Ramana Dadaji’s shadow fell across the floor. “Dadaji ki medicines aur Dadi ji ka checkup… agar main 9 se 7 bahar chala gaya toh Harish Mama ek glass paani bhi utha ke nahi denge unhe. Unka khayal kaun rakhega?”',
+        },
+        {
+          text: 'Rakesh stopped chewing. He looked at Dev’s sunken eyes, his raw, soap-chapped hands, and the quiet loyalty that was wearing his best friend down day by day. For a second it looked like he wanted to shake Dev by the shoulders. Instead, he let out a long breath, tapped Dev lightly on the back of the head, and stood up.',
+        },
+        {
+          text: '“Tera kuch nahi ho sakta, Dev. Par ek baat yaad rakh—jab teri himmat bilkul khatam ho jaaye na, toh ek call kar dena. Bike start karne mein mujhe do minute lagte hain.”',
+        },
+        {
+          text: 'Dev watched Rakesh ride down the narrow lane until the bike noise disappeared into the morning traffic. Turning back toward the house, Dev felt a tight, heavy weight settle in his chest—like something inside him was finally close to giving way.',
+        },
+      ],
+    },
   ],
 };

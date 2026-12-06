@@ -628,7 +628,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch9',
       number: '09',
-      title: 'The Unopened Envelope and the Video Call',
+      title: 'Chapter 9',
       authorNote:
         'Chapter 9 of XYZ is up. Thank you for reading—Chapter 10 is coming soon.',
       paragraphs: [

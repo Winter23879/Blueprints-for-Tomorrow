@@ -95,7 +95,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch2',
       number: '02',
-      title: 'Two Whistles Before Dawn',
+      title: 'Chapter 2',
       authorNote:
         'Chapter 2 of XYZ is up. Thank you for reading—Chapter 3 is coming next.',
       paragraphs: [
@@ -332,7 +332,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch5',
       number: '05',
-      title: 'Salt on the Corner Street',
+      title: 'Chapter 5',
       authorNote:
         'Chapter 5 of XYZ is up. Thank you for reading.',
       paragraphs: [
@@ -403,7 +403,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch6',
       number: '06',
-      title: 'Midnight on the Stone Bench',
+      title: 'Chapter 6',
       authorNote:
         'Chapter 6 of XYZ is up. Thank you for reading—Chapter 7 is coming soon.',
       paragraphs: [

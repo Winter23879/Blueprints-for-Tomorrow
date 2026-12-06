@@ -159,7 +159,15 @@ export default function App() {
   });
 
   if (activeStory === 'xyz') {
-    return <PlainNovelReader onSelectStory={selectStory} />;
+    return (
+      <PlainNovelReader
+        onBackToLibrary={() => {
+          soundEngine.stopAll();
+          setStarted(false);
+          setActiveStory('blueprints');
+        }}
+      />
+    );
   }
 
   if (IS_AUTHOR_MODE && mode === 'studio') {
@@ -220,21 +228,18 @@ export default function App() {
         className="relative z-30 flex items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-b from-black/75 to-transparent cursor-default"
       >
         <div className="flex items-center gap-1.5 sm:gap-2.5">
-          <div className="flex items-center rounded-full border border-white/15 bg-black/55 p-0.5 backdrop-blur-md">
-            <button
-              type="button"
-              className="rounded-full bg-amber-400 px-2.5 py-1 font-mono text-[10px] font-bold text-slate-950"
-            >
-              Story 1
-            </button>
-            <button
-              type="button"
-              onClick={() => selectStory('xyz')}
-              className="rounded-full px-2.5 py-1 font-mono text-[10px] font-medium text-slate-300 hover:text-white cursor-pointer"
-            >
-              XYZ
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.stopAll();
+              setStarted(false);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md hover:bg-black/75 hover:text-white transition cursor-pointer"
+            title="Back to Story Library"
+          >
+            <ChevronLeft className="w-3.5 h-3.5" />
+            <span>Stories</span>
+          </button>
 
           <div className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/15 bg-black/55 px-2.5 sm:px-3 py-1 sm:py-1.5 backdrop-blur-md">
             <BookOpen className="w-3.5 h-3.5 text-amber-300" />
@@ -472,50 +477,103 @@ export default function App() {
         </div>
       )}
 
-      {/* Opening Cover Overlay (unlocks BGM & sets mood) */}
+      {/* Story Library Landing Overlay */}
       {!started && (
-        <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/65 backdrop-blur-md p-4 sm:p-6">
-          <div className="max-w-lg w-full rounded-3xl border border-white/15 bg-[#0e131d]/90 p-6 sm:p-8 text-center shadow-2xl space-y-4 sm:space-y-5">
-            <div className="mx-auto inline-flex items-center rounded-full border border-white/15 bg-white/5 p-1">
-              <button
-                type="button"
-                className="rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-slate-950"
-              >
-                Blueprints for Tomorrow
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  selectStory('xyz');
-                }}
-                className="rounded-full px-3 py-1 text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
-              >
-                XYZ (Plain Reader)
-              </button>
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="absolute inset-0 z-40 overflow-y-auto bg-[#070a10]/85 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center cursor-default"
+        >
+          <div className="w-full max-w-3xl space-y-6 my-auto">
+            <div className="text-center space-y-2">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-300/90">
+                Story Library
+              </p>
+              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                Choose a Story to Read
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-400">
+                Pick between an interactive visual novel with music or a distraction-free text reader.
+              </p>
             </div>
-            <div>
-              <span className="inline-block rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 font-mono text-[11px] text-amber-200">
-                INTERACTIVE WEB NOVEL · CHAPTER {chapter.number}
-              </span>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              {/* Card 1: Blueprints for Tomorrow */}
+              <div className="flex flex-col justify-between rounded-2xl border border-amber-400/25 bg-[#0e131d]/95 p-5 sm:p-6 shadow-2xl">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-300/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-amber-200">
+                      <Volume2 className="w-3 h-3" />
+                      Visual Novel · Audio
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-400">
+                      CH {chapter.number}
+                    </span>
+                  </div>
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-bold text-white">
+                      Blueprints for Tomorrow
+                    </h2>
+                    <p className="mt-1 font-story italic text-sm text-slate-300">
+                      {chapter.title} — {chapter.subtitle}
+                    </p>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Tap anywhere or press <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono">Space</kbd> to
+                    advance scenes, with ambient music and character portraits.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    advance();
+                  }}
+                  className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300 transition cursor-pointer shadow-lg"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  <span>Begin Reading (With Music)</span>
+                </button>
+              </div>
+
+              {/* Card 2: XYZ */}
+              <div className="flex flex-col justify-between rounded-2xl border border-white/15 bg-[#0e131d]/95 p-5 sm:p-6 shadow-2xl">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/30 bg-sky-300/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-sky-200">
+                      <BookOpen className="w-3 h-3" />
+                      Plain Text Reader
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-400">
+                      13 Chapters
+                    </span>
+                  </div>
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-bold text-white">
+                      XYZ
+                    </h2>
+                    <p className="mt-1 font-story italic text-sm text-slate-300">
+                      Quiet, uninterrupted long-form reading
+                    </p>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Scrollable full-chapter reader with Paper, Dark, and Midnight themes, adjustable font size, and instant chapter switching.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    selectStory('xyz');
+                  }}
+                  className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-bold text-white hover:bg-white/20 transition cursor-pointer"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>Read 13 Chapters</span>
+                </button>
+              </div>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">{chapter.title}</h1>
-            <p className="font-story italic text-base sm:text-lg text-slate-300">{chapter.subtitle}</p>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Tap anywhere or press <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono">Space</kbd> to
-              advance dialogue, with ambient background music and animated anime characters.
-            </p>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                advance();
-              }}
-              className="mt-2 inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300 transition cursor-pointer shadow-lg"
-            >
-              <Play className="w-4 h-4 fill-current" />
-              <span>Begin Reading (With Music)</span>
-            </button>
           </div>
         </div>
       )}

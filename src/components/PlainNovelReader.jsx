@@ -45,10 +45,7 @@ export function PlainNovelReader({ onSelectStory }) {
   }, [chapter]);
 
   useEffect(() => {
-    if (view !== 'chapter') {
-      setScrollPct(0);
-      return undefined;
-    }
+    if (view !== 'chapter') return undefined;
     const onScroll = () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
@@ -58,7 +55,13 @@ export function PlainNovelReader({ onSelectStory }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, [view]);
 
+  const openCover = () => {
+    setScrollPct(0);
+    setView('cover');
+  };
+
   const openChapter = (idx) => {
+    setScrollPct(0);
     setChapterIdx(idx);
     setView('chapter');
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -79,7 +82,7 @@ export function PlainNovelReader({ onSelectStory }) {
             </button>
             <button
               type="button"
-              onClick={() => setView('cover')}
+              onClick={openCover}
               className="rounded-full bg-amber-400 px-3 py-1 text-[11px] font-bold text-slate-950 cursor-pointer"
             >
               {XYZ_NOVEL.title}
@@ -211,7 +214,7 @@ export function PlainNovelReader({ onSelectStory }) {
         <main className="mx-auto max-w-[65ch] px-5 py-10 sm:px-6 sm:py-14">
           <button
             type="button"
-            onClick={() => setView('cover')}
+            onClick={openCover}
             className={`mb-6 inline-flex items-center gap-1.5 font-mono text-xs hover:underline cursor-pointer ${theme.muted}`}
           >
             <ArrowLeft className="w-3.5 h-3.5" />

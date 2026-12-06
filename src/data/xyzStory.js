@@ -738,5 +738,153 @@ export const XYZ_NOVEL = {
         },
       ],
     },
+    {
+      id: 'xyz-ch10',
+      number: '10',
+      title: 'Chapter 10',
+      authorNote:
+        'Chapter 10 of XYZ is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'Six weeks after that video call, the glass buildings of Vanguard Cloud’s OMR campus in Chennai no longer felt strange or out of reach to Dev.',
+        },
+        {
+          text: 'His ₹1,50,000 joining bonus had come into his account three days after he joined, and his first full month’s salary followed soon after. His balance stood just under ₹2,45,000, with a quarterly bonus schedule ahead that gave him enough room to fix things at home without putting himself back into trouble.',
+        },
+        {
+          text: 'At work, Dev settled quickly into the distributed-systems team. His lead, Karthikeyan—a soft-spoken senior architect from Madurai with twelve years on consensus protocols—mostly stayed quiet unless something in a design was actually broken. In Dev’s third week, during a Tuesday afternoon review of a write-ahead log job that kept failing under heavy traffic, Karthikeyan leaned back and pointed his marker straight at Dev’s sketch on the whiteboard.',
+        },
+        {
+          text: '“Dev’s partition-key routing avoids the hot-shard lock completely,” Karthikeyan told the room, looking at two mid-level engineers who had spent three days tuning thread pools. “We’re going with his approach. Dev, walk Priya through the lock-free ring buffer after this.”',
+        },
+        {
+          text: 'Priya, a sharp backend engineer two desks away, grinned as they walked back to their seats. “Bhai, first month mein hi Karthik sir ne tera diagram stamp kar diya? Hum toh saal bhar se unse ‘haan’ sunne ko taras rahe hain.”',
+        },
+        {
+          text: '“Bas luck tha,” Dev said with an easy smile, pulling up his terminal logs. “Aur tera queue-metrics dashboard already clean tha, toh kaam aasan ho gaya.”',
+        },
+        { type: 'break' },
+        {
+          text: 'That afternoon, sitting at his desk with his headphones around his neck, Dev opened his banking app and sent ₹10,000 to Swetha’s UPI ID. Right below the receipt, he typed a message on WhatsApp:',
+        },
+        {
+          text: '“Yeh le ₹10,000. Pichhle do saal mein tune kitni baar mera recharge karwaya, internet bill bhara, aur jab main thak ke games khelta tha toh bina bole battle pass tak bhej deti thi. Aaj pehli baar apne haath se bhej raha hoon—yeh sirf shuruat hai, Swetha. Thank you for keeping me afloat when I didn’t even have the energy to ask.”',
+        },
+        {
+          text: 'Three minutes later, his phone buzzed. Swetha had sent a voice note, and he could hear Ananya laughing in the background.',
+        },
+        {
+          text: '“Pagal hai kya tu, Dev?! ₹10,000 kaun bhejta hai aise?!” Swetha’s voice came through, half-scolding and half-laughing. “Aur sun—woh battle pass aur recharge maine kisi ehsaan ke liye thodi kiya tha! Pure business investment tha mera! Taaki jab tera dimaag thikane aaye, toh tu mujhe aur Rakesh ko ranked matches mein carry karke upar ki rank pahunchaye! Aise emotional bank transfer karke apna business deal mat bigaad, gadhe—par haan… dil se bolun toh, acha laga dekh ke ki tu ab khud ke pairon pe khada hai.”',
+        },
+        {
+          text: 'Dev let out a quiet laugh at his desk and shook his head before locking his phone. He finished his pull requests by 2:30 and logged out early on approved half-day leave.',
+        },
+        { type: 'break' },
+        {
+          text: 'By 3:15, Dev was back home—keys in hand, standing at Ramana Dadaji’s doorway.',
+        },
+        {
+          text: '“Dadaji,” Dev said gently, knocking once on the open wood. “Chaliye, aaj bahar chalte hain. Kaafi din ho gaye aapko kahin le gaye.”',
+        },
+        {
+          text: 'Eighty-four-year-old Ramana Dadaji looked up from his chair in surprise. “Abhi? Dhoop hai bahar, beta. Aur tera office?”',
+        },
+        {
+          text: '“Aaj chhutti li hai maine,” Dev said with a warm smile that had barely been seen in that house for two years. “Pehle woh purane hotel chalenge jahan bachpan mein aap mujhe masala dosa aur filter coffee khilane le jaate the. Uske baad kapdon ki dukaan.”',
+        },
+        {
+          text: 'Ramana Dadaji’s eyes softened, and a small smile crossed his face. “Woh Saravana Bhavan waali gali ka chhota restaurant? Woh toh abhi bhi waisa hi hai.”',
+        },
+        {
+          text: 'They spent an easy hour at the old eatery. Ramana Dadaji ate half a ghee roast happily while Dev watched, feeling lighter than he had in years. Afterward, Dev took him to a large clothing showroom on the main road. He picked out a crisp cotton-silk kurta-dhoti set and a soft shawl for Ramana Dadaji, a heavy zari silk saree for Dadi ji despite every bitter thing she had said over the past two years, and, after standing quiet for a moment, two branded trousers and formal shirts for Harish.',
+        },
+        {
+          text: '“Itna mehenga kyun le raha hai, Dev?” Ramana Dadaji asked softly as the clerk packed the silk saree into a box. “Harish toh—”',
+        },
+        {
+          text: '“Rehne dijiye, Dadaji,” Dev said quietly as he paid the bill. “Aaj main kisi ka hisaab baaki nahi rakhna chahta.”',
+        },
+        {
+          text: 'They walked back through the gate at 4:45 carrying the shopping bags.',
+        },
+        {
+          text: 'In the hall, Harish was stretched across the sofa with the TV remote while Dadi ji sat by the dining table peeling groundnuts. The second they walked in, Harish’s eyes narrowed at the bags.',
+        },
+        {
+          text: '“Kya hai yeh?” Harish asked, sitting partway up. “Koi udhaar pe laya hai ya—”',
+        },
+        {
+          text: '“Nahi,” Dev said evenly, setting the bags on the side table. “Aapke liye do pant-shirt hain, Dadi ji ke liye saree, aur Dadaji ke liye kapde.”',
+        },
+        {
+          text: 'Harish looked at the bags for a second and scoffed. “Haan, ab jab do saal baad thoda paisa aaya hai toh kapde kharid ke kya bada ehsaan kar diya? Waise bhi pehle jo ghar ke asli kharche hain, unka kya?”',
+        },
+        {
+          text: 'Dev didn’t answer. He left the bags there and walked into his room to change out of his work shirt, knowing the real conversation—about the bank notices and the ₹3.4 lakh debt—was still ahead that evening.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch11',
+      number: '11',
+      title: 'Chapter 11',
+      authorNote:
+        'Chapter 11 of XYZ is up. Thank you for reading—Chapter 12 is coming soon.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'By evening, the warmth of the afternoon had turned into a heavy quiet across the flat.',
+        },
+        {
+          text: 'Dev sat at the small wooden dining table with a neat folder open in front of him: the cooperative bank’s final settlement sheet and the promissory notes stamped PAID IN FULL—cleared using his joining bonus, his salary, and a small short-term transfer to cover all ₹3,40,000 and interest—plus a ₹1,50,000 fixed-deposit receipt opened jointly in Ramana Dadaji and Dadi ji’s names for medical emergencies.',
+        },
+        {
+          text: 'Harish walked into the dining room at 7:15, already smelling faintly of a drink he had stepped out for after five. Seeing the papers spread across the table, his jaw tightened.',
+        },
+        {
+          text: '“Yeh kya kachra phaila rakha hai khane ki table pe?” Harish snapped, leaning one hand on the back of a chair. “Aur yeh jo kapde tu dopahar ko laaya tha na—mere size ke do-char aur achhe waale le aana, yeh color mujhe kuch khaas nahi jam raha.”',
+        },
+        {
+          text: 'Dev didn’t look up from the bank stamp. His voice was calm and even.',
+        },
+        {
+          text: '“Yeh kapde rakh lijiye. Iske aage main aapke liye kuch nahi loonga,” Dev said, sliding two printed receipts across the wood toward the middle of the table. “Pehle receipt dekhiye. Cooperative bank ka ₹3,40,000 ka loan—jo aapne Dadaji ki pension aur ghar ke kagaz pe liya tha—aaj poora clear ho gaya hai. Aur doosri receipt ₹1,50,000 ke medical FD ki hai, jo Dadaji aur Dadi ji ke emergency ke liye lock kar di hai.”',
+        },
+        {
+          text: 'Dadi ji came out of her room, adjusting her glasses as she looked down at the papers. “Loan? Kaunsa loan? Harish, tumne—”',
+        },
+        {
+          text: '“Chup raho tum!” Harish snapped at his mother before turning back to Dev with a sneer. “Toh bhar diya toh bhar diya! Tere maa-baap ka hissa bhi toh isi ghar mein juda tha! Aaj kamane laga hai toh kya baap ban jayega hum sabka?”',
+        },
+        {
+          text: 'Dev looked up then. His eyes weren’t angry—just clear and steady.',
+        },
+        {
+          text: '“Main baap banne nahi aaya hoon. Main apna karz utaarne aaya hoon,” Dev said evenly. “Bachpan se lekar college tak Dadaji aur Dadi ji ne mujhe paala, padhaya, aur apni jeb se kharch kiya. Unka ek-ek paisa maine aaj loan chuka ke aur FD bana ke lauta diya hai. Ab is ghar mein mera ek rupaye ka bhi ehsaan baaki nahi hai.”',
+        },
+        {
+          text: 'Harish’s face turned red. “Teri zubaan bohot chalne lagi hai aajkal, Dev! Do saal pehle toh kutte ki tarah—”',
+        },
+        {
+          text: '“Bas, Harish,” Ramana Dadaji said from the doorway. His voice wasn’t loud, yet Harish stopped mid-sentence. The old man looked at the receipts on the table, then at Dev’s calm face. “Usne jo kiya hai, woh kisi aur ne nahi kiya. Tu apni hadd mein reh.”',
+        },
+        {
+          text: 'Dadi ji opened her mouth, glanced from the saree box in the corner to the FD receipt and back to Dev, and couldn’t find anything to say—though the cold distance between them stayed right where two years of anger had left it.',
+        },
+        {
+          text: 'Dev stood up, picked up his packed duffel bag and his laptop backpack from beside the sofa, and slung the strap over his shoulder. Most of his things had already been moved earlier that week to a quiet 1BHK flat ten kilometers away near his office bus route.',
+        },
+        {
+          text: '“Main kal subah naye flat mein shift ho raha hoon,” Dev said softly, looking at Ramana Dadaji first, then at Dadi ji. “Dadaji, main har hafte aata rahunga aapse milne aur doctor ke checkup ke liye. Aap apni dawaiyan time pe lena.”',
+        },
+        {
+          text: 'Ramana Dadaji stepped over and laid a warm, trembling hand on Dev’s shoulder. “Ja, beta. Bahut sah liya tune is ghar mein. Ab apni zindagi jee—par apna khayal zaroor rakhna.”',
+        },
+        {
+          text: 'Dev gave his grandfather a quiet nod, walked past Harish without another word, and stepped out the iron gate into the cool evening air. Behind him, shouting started up again inside the house, though this time the door shut behind him and stayed shut.',
+        },
+      ],
+    },
   ],
 };

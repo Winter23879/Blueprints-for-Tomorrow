@@ -1,76 +1,324 @@
-import React, { useState } from 'react';
-import { BookOpen } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, ArrowUp, BookOpen, Clock, FileText, Moon, Sun } from 'lucide-react';
 import { XYZ_NOVEL } from '../data/xyzStory';
 
+const THEMES = {
+  dark: {
+    page: 'bg-[#0b0e14] text-slate-200',
+    header: 'border-white/10 bg-[#0b0e14]/90',
+    card: 'border-white/10 bg-white/[0.03]',
+    heading: 'text-white',
+    muted: 'text-slate-400',
+    body: 'text-slate-200',
+    lyric: 'border-amber-300/45 text-slate-300',
+    pill: 'border-white/15 bg-white/5 text-slate-300',
+  },
+  sepia: {
+    page: 'bg-[#f4ede0] text-[#2b241d]',
+    header: 'border-[#d8cbb8] bg-[#f4ede0]/95',
+    card: 'border-[#dfd3c0] bg-[#ece2d0]/70',
+    heading: 'text-[#1c1610]',
+    muted: 'text-[#6e6050]',
+    body: 'text-[#2b241d]',
+    lyric: 'border-[#b45309]/45 text-[#4a3d2f]',
+    pill: 'border-[#d3c4ae] bg-[#e7dcc9] text-[#4a3d2f]',
+  },
+};
+
 export function PlainNovelReader({ onSelectStory }) {
+  const [view, setView] = useState('cover'); // 'cover' | 'chapter'
   const [chapterIdx, setChapterIdx] = useState(0);
+  const [themeKey, setThemeKey] = useState('dark');
+  const [fontSize, setFontSize] = useState(19);
+  const [scrollPct, setScrollPct] = useState(0);
+
   const chapter = XYZ_NOVEL.chapters[chapterIdx] || XYZ_NOVEL.chapters[0];
+  const theme = THEMES[themeKey];
+
+  const stats = useMemo(() => {
+    const words = chapter.paragraphs
+      .filter((p) => p.text)
+      .map((p) => p.text.trim().split(/\s+/).length)
+      .reduce((a, b) => a + b, 0);
+    const readMins = Math.max(1, Math.ceil(words / 200));
+    return { words, readMins };
+  }, [chapter]);
+
+  useEffect(() => {
+    if (view !== 'chapter') {
+      setScrollPct(0);
+      return undefined;
+    }
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      setScrollPct(max > 0 ? Math.min(100, Math.round((doc.scrollTop / max) * 100)) : 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [view]);
+
+  const openChapter = (idx) => {
+    setChapterIdx(idx);
+    setView('chapter');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[#0b0e14] text-slate-200">
-      {/* Sticky Minimal Top Header */}
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#0b0e14]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 p-1">
+    <div className={`min-h-[100dvh] w-full transition-colors duration-200 ${theme.page}`}>
+      {/* Sticky Minimal Top Navigation + Reading Controls */}
+      <header className={`sticky top-0 z-20 border-b backdrop-blur-md ${theme.header}`}>
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+          <div className={`flex items-center gap-1 rounded-full border p-0.5 ${theme.pill}`}>
             <button
               type="button"
               onClick={() => onSelectStory('blueprints')}
-              className="rounded-full px-3 py-1 text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
+              className="rounded-full px-2.5 py-1 text-[11px] font-medium opacity-80 hover:opacity-100 cursor-pointer"
             >
               Blueprints for Tomorrow
             </button>
             <button
               type="button"
-              className="rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-slate-950"
+              onClick={() => setView('cover')}
+              className="rounded-full bg-amber-400 px-3 py-1 text-[11px] font-bold text-slate-950 cursor-pointer"
             >
               {XYZ_NOVEL.title}
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-slate-300">
-            <BookOpen className="w-3.5 h-3.5 text-amber-300" />
-            <select
-              value={chapterIdx}
-              onChange={(e) => setChapterIdx(Number(e.target.value))}
-              aria-label="Select XYZ Chapter"
-              className="bg-transparent font-medium text-white focus:outline-none cursor-pointer"
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {view === 'chapter' && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setFontSize((s) => Math.max(15, s - 1))}
+                  className={`rounded-md border px-2 py-1 font-mono text-[11px] cursor-pointer ${theme.pill}`}
+                  aria-label="Decrease font size"
+                >
+                  A-
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFontSize((s) => Math.min(24, s + 1))}
+                  className={`rounded-md border px-2 py-1 font-mono text-[11px] cursor-pointer ${theme.pill}`}
+                  aria-label="Increase font size"
+                >
+                  A+
+                </button>
+              </>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setThemeKey((t) => (t === 'dark' ? 'sepia' : 'dark'))}
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${theme.pill}`}
+              aria-label="Toggle reading theme"
             >
-              {XYZ_NOVEL.chapters.map((ch, idx) => (
-                <option key={ch.id} value={idx} className="bg-[#0d1117] text-white">
-                  {ch.title}
-                </option>
-              ))}
-            </select>
+              {themeKey === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-300" /> : <Moon className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{themeKey === 'dark' ? 'Paper' : 'Dark'}</span>
+            </button>
           </div>
         </div>
+
+        {/* Reading Progress Bar */}
+        {view === 'chapter' && (
+          <div className="h-[2px] w-full bg-black/10">
+            <div className="h-full bg-amber-400 transition-all duration-150" style={{ width: `${scrollPct}%` }} />
+          </div>
+        )}
       </header>
 
-      {/* Plain Scrollable Book Body (No music, no animations, no click-to-reveal) */}
-      <main className="mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
-        <div className="mb-10 border-b border-white/10 pb-6 text-center">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-300/80">
-            {XYZ_NOVEL.title} · Chapter {chapter.number}
-          </span>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            {chapter.title}
-          </h1>
-        </div>
+      {/* FIRST PAGE: Webnovel Cover, Synopsis, Metadata & Table of Contents */}
+      {view === 'cover' ? (
+        <main className="mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-16">
+          <div className={`rounded-2xl border p-6 sm:p-10 ${theme.card}`}>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-amber-400/20 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                {XYZ_NOVEL.status}
+              </span>
+              <span className={`font-mono text-[11px] ${theme.muted}`}>{XYZ_NOVEL.language}</span>
+            </div>
 
-        <article className="space-y-6 font-story text-[18px] leading-[1.8] text-slate-200 sm:text-[19px]">
-          {chapter.paragraphs.map((p, idx) => (
-            <p
-              key={idx}
-              className={
-                p.type === 'lyric'
-                  ? 'whitespace-pre-line border-l-2 border-amber-300/40 pl-4 italic text-slate-300'
-                  : undefined
-              }
-            >
-              {p.text}
+            <h1 className={`mt-4 text-4xl font-bold tracking-tight sm:text-5xl ${theme.heading}`}>
+              {XYZ_NOVEL.title}
+            </h1>
+
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {XYZ_NOVEL.tags.map((tag) => (
+                <span key={tag} className={`rounded-full border px-2.5 py-0.5 text-[11px] ${theme.pill}`}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className={`mt-6 border-t pt-5 ${themeKey === 'dark' ? 'border-white/10' : 'border-[#d8cbb8]'}`}>
+              <h2 className={`font-mono text-[11px] uppercase tracking-widest ${theme.muted}`}>Synopsis</h2>
+              <p className={`mt-2 font-story text-[17px] leading-relaxed ${theme.body}`}>
+                {XYZ_NOVEL.synopsis}
+              </p>
+            </div>
+
+            <div className={`mt-6 flex flex-wrap items-center gap-4 text-xs ${theme.muted}`}>
+              <span className="inline-flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5" />
+                {XYZ_NOVEL.chapters.length} Chapter Published
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FileText className="w-3.5 h-3.5" />
+                {stats.words} words
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5" />~{stats.readMins} min read
+              </span>
+            </div>
+
+            <div className="mt-7">
+              <button
+                type="button"
+                onClick={() => openChapter(0)}
+                className="w-full sm:w-auto rounded-full bg-amber-400 px-7 py-3 text-sm font-bold text-slate-950 hover:bg-amber-300 cursor-pointer"
+              >
+                Start Reading · {chapter.title}
+              </button>
+            </div>
+          </div>
+
+          {/* Table of Contents */}
+          <section className="mt-8">
+            <h2 className={`mb-3 font-mono text-xs uppercase tracking-widest ${theme.muted}`}>
+              Table of Contents
+            </h2>
+            <div className="space-y-2">
+              {XYZ_NOVEL.chapters.map((ch, idx) => (
+                <button
+                  key={ch.id}
+                  type="button"
+                  onClick={() => openChapter(idx)}
+                  className={`flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left hover:border-amber-400/50 cursor-pointer ${theme.card}`}
+                >
+                  <div>
+                    <span className="font-mono text-[11px] text-amber-400">CH {ch.number}</span>
+                    <p className={`text-sm font-semibold ${theme.heading}`}>{ch.title}</p>
+                  </div>
+                  <span className={`font-mono text-xs ${theme.muted}`}>{stats.words} words →</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </main>
+      ) : (
+        /* CHAPTER READING PAGE */
+        <main className="mx-auto max-w-[65ch] px-5 py-10 sm:px-6 sm:py-14">
+          <button
+            type="button"
+            onClick={() => setView('cover')}
+            className={`mb-6 inline-flex items-center gap-1.5 font-mono text-xs hover:underline cursor-pointer ${theme.muted}`}
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Back to {XYZ_NOVEL.title} Cover
+          </button>
+
+          <header className={`mb-10 border-b pb-6 text-center ${themeKey === 'dark' ? 'border-white/10' : 'border-[#d8cbb8]'}`}>
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-amber-400">
+              {XYZ_NOVEL.title} · Chapter {chapter.number}
+            </span>
+            <h1 className={`mt-2 text-3xl font-bold tracking-tight sm:text-4xl ${theme.heading}`}>
+              {chapter.title}
+            </h1>
+            <p className={`mt-2 font-mono text-[11px] ${theme.muted}`}>
+              {stats.words} words · ~{stats.readMins} min read
             </p>
-          ))}
-        </article>
-      </main>
+          </header>
+
+          <article
+            className={`space-y-6 font-story leading-[1.82] ${theme.body}`}
+            style={{ fontSize: `${fontSize}px` }}
+          >
+            {chapter.paragraphs.map((p, idx) => {
+              if (p.type === 'break') {
+                return (
+                  <div key={idx} className={`py-3 text-center tracking-[0.6em] select-none ${theme.muted}`}>
+                    * * *
+                  </div>
+                );
+              }
+              if (p.type === 'lyric') {
+                return (
+                  <p
+                    key={idx}
+                    className={`whitespace-pre-line border-l-2 pl-4 italic ${theme.lyric}`}
+                  >
+                    {p.text}
+                  </p>
+                );
+              }
+              if (p.type === 'opening') {
+                return (
+                  <p
+                    key={idx}
+                    className="first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:text-5xl first-letter:font-bold first-letter:leading-none first-letter:text-amber-400"
+                  >
+                    {p.text}
+                  </p>
+                );
+              }
+              return <p key={idx}>{p.text}</p>;
+            })}
+          </article>
+
+          {/* End of Chapter Section */}
+          <footer className={`mt-14 border-t pt-8 ${themeKey === 'dark' ? 'border-white/10' : 'border-[#d8cbb8]'}`}>
+            <p className={`text-center font-mono text-xs uppercase tracking-[0.25em] ${theme.muted}`}>
+              — End of {chapter.title} —
+            </p>
+
+            {chapter.authorNote && (
+              <div className={`mt-7 rounded-xl border p-4 sm:p-5 ${theme.card}`}>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                  Author’s Note
+                </span>
+                <p className={`mt-1.5 font-story text-[15px] leading-relaxed ${theme.body}`}>
+                  {chapter.authorNote}
+                </p>
+              </div>
+            )}
+
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                disabled={chapterIdx === 0}
+                onClick={() => openChapter(chapterIdx - 1)}
+                className={`rounded-full border px-4 py-2 font-mono text-xs disabled:opacity-35 ${theme.pill}`}
+              >
+                ← Prev Chapter
+              </button>
+
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className={`inline-flex items-center gap-1 rounded-full border px-3.5 py-2 font-mono text-xs cursor-pointer ${theme.pill}`}
+              >
+                <ArrowUp className="w-3.5 h-3.5" />
+                Top
+              </button>
+
+              {chapterIdx < XYZ_NOVEL.chapters.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={() => openChapter(chapterIdx + 1)}
+                  className="rounded-full bg-amber-400 px-4 py-2 font-mono text-xs font-bold text-slate-950 cursor-pointer"
+                >
+                  Next Chapter →
+                </button>
+              ) : (
+                <span className={`rounded-full border px-4 py-2 font-mono text-xs opacity-60 ${theme.pill}`}>
+                  Next Chapter Soon
+                </span>
+              )}
+            </div>
+          </footer>
+        </main>
+      )}
     </div>
   );
 }

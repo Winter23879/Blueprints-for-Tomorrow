@@ -329,5 +329,166 @@ export const XYZ_NOVEL = {
         },
       ],
     },
+    {
+      id: 'xyz-ch5',
+      number: '05',
+      title: 'Salt on the Corner Street',
+      authorNote:
+        'Chapter 5 of XYZ is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'By Friday morning, two full years had gone by since Dev walked out of the Sri Venkateswara Institute of Technology gates with his B.Tech degree rolled inside a cardboard tube. His jaw had grown thinner since then. His old cotton shirts hung loose on his shoulders, and the dark rings under his eyes never really left anymore.',
+        },
+        {
+          text: 'At 8:15, carrying an old cloth bag and a crumpled fifty-rupee note, Dev walked down the narrow lane to Murugan Anna’s corner shop for curd, ginger, and sugar-free rusks for Dadi ji. The morning sun was already bright and hot off the concrete porches and parked scooters.',
+        },
+        {
+          text: 'Standing beside the weighing scale was Padma Aunty from three houses down. She kept track of every young man’s salary in the street better than an office clerk.',
+        },
+        {
+          text: '“Arey Dev! Subah-subah sabzi-saaman?” Padma Aunty called out, pulling her saree pallu over her shoulder while looking him up and down. “Maine suna tha tumhare college ke saare ladke Bengaluru aur Pune mein bade-bade packages pe lag gaye. Meri behen ke bete ko bhi pichhle mahine Infosys mein promotion mila. Tumhara kya chal raha hai? Abhi bhi ghar pe hi ho ya kahin apply-wapply kar rahe ho?”',
+        },
+        {
+          text: 'Dev stopped near the counter, his fingers tightening around the cloth bag. He gave a small, tired half-smile. “Apply kar raha hoon, Aunty. Ho jayega.”',
+        },
+        {
+          text: '“Haan bhai, jaldi karo,” Padma Aunty said, clicking her tongue. “Do saal ho gaye graduation ko. Ghar mein budhe dada-dadi hain, kab tak unki pension pe baithoge? Harish bhai bhi bechare kab tak sab sambhalenge. Waqt nikal gaya toh phir chhoti-moti naukri bhi nahi milti.”',
+        },
+        {
+          text: 'Before Dev could force out another quiet “Theek hai, Aunty,” Murugan Anna—who had run the little shop since Dev’s parents were alive—dropped a heavy packet of rusks onto the wooden counter louder than he needed to.',
+        },
+        {
+          text: '“Aiyo madam, aapka dhaniya aur mirchi pack ho gaya pa, pandrah rupaye hua,” Murugan Anna said sharply in his thick Chennai accent. He handed Dev the curd packet first, his rough face softening as he looked at the boy. “Aur Dev thambi, kisi ka baaton ko dimaag mein mat lo pa. Tumhara amma—Lakshmi amma—jab zinda tha na, toh yeh poora area mein unse zyada achha aur himmat waala lady koi nahi tha. Jab mera ladka ko hospital mein admit kiya tha, tumhara amma-appa bina pooche paanch hazaar rupaya haath mein rakh diya tha.”',
+        },
+        {
+          text: 'Padma Aunty pressed her lips together. She dropped a twenty-rupee note on the counter, grabbed her plastic bag, and walked off muttering under her breath.',
+        },
+        {
+          text: 'Murugan Anna shook his head and slipped an extra strip of glucose biscuits into Dev’s cloth bag without adding it to the bill. “Tum unhi ka beta hai, Dev. Time sabka change hota hai pa. Bas apna mind cool rakho aur mehnat mat chhodo.”',
+        },
+        {
+          text: '“Shukriya, Anna,” Dev said softly, his throat suddenly tight as he handed over the fifty-rupee note and took his change.',
+        },
+        { type: 'break' },
+        {
+          text: 'Murugan Anna’s kindness stayed with him halfway down the street, then went cold the second Dev pushed open his own rusted iron gate.',
+        },
+        {
+          text: 'The hall smelled of dog urine. Harish Mama was snoring on the sofa with a newspaper over his face while the Labrador puppy chewed on one of Ramana Dadaji’s leather slippers near the dining table. On the kitchen counter sat all the steel pots and plates from last night’s dinner, still unwashed.',
+        },
+        {
+          text: 'Dev stood in the doorway for ten seconds. He looked at the wet puddle near the sofa, the dirty clothes spilling out of the bathroom bucket, and the stack of greasy plates in the sink. Something inside him just gave up.',
+        },
+        {
+          text: 'He walked into the kitchen, put the curd and rusks on the shelf, and boiled plain rice and yellow moong dal in the small pressure cooker. Once it cooled, he put the food into two bowls, set them on the dining table beside a glass of water and Dadi ji’s afternoon tablets, and went straight into his small bedroom. He didn’t touch the broom, the mop, or the laundry.',
+        },
+        {
+          text: 'He shut the wooden door, turned the latch, and leaned his back against it.',
+        },
+        {
+          text: 'Ten minutes later, the puppy started barking outside. Heavy footsteps crossed the hall, followed by a hard slap against the bedroom door.',
+        },
+        {
+          text: '“Oye Dev! Bahar nikal!” Harish roared through the wood. “Kutta hall mein gandagi kar raha hai aur bartan sink mein sade pade hain! Kya nawabzada ban ke andar kundi laga ke baitha hai?”',
+        },
+        {
+          text: 'Dev didn’t answer. He slid down the door onto the cold floor and pulled his knees up to his chest. The small room suddenly felt too tight. His heart pounded hard against his ribs, fast enough to make dark spots blur at the edges of his eyes. His fingers went cold, and no matter how hard he tried, he couldn’t catch a full breath.',
+        },
+        {
+          text: 'He pressed both hands over his ears to shut out Harish’s yelling and Dadi ji’s complaints from the dining table, closed his eyes, and sat on the floor until his breathing slowed down.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch6',
+      number: '06',
+      title: 'Midnight on the Stone Bench',
+      authorNote:
+        'Chapter 6 of XYZ is up. Thank you for reading—Chapter 7 is coming soon.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'For the next three days, Dev moved through the house quietly and kept to himself. He cooked only for Ramana Dadaji and Dadi ji, gave them their medicines on time, and went back behind his closed door. He didn’t sweep the hall. He didn’t wash Harish Mama’s clothes. He didn’t touch the puppy’s bowl. Hour by hour, the rooms grew messier, and everyone’s temper stayed close to boiling.',
+        },
+        {
+          text: 'On the third night, it broke.',
+        },
+        {
+          text: 'It was past 11:15 when the front gate banged hard against the wall. Dev, sitting at his desk with the laptop brightness turned low, heard heavy footsteps stumble across the verandah and a steel bucket crash onto the hallway tiles.',
+        },
+        {
+          text: 'Harish Mama had come home drunk.',
+        },
+        {
+          text: '“Yeh kya kachra bana rakha hai ghar ko?!” Harish slurred, kicking the fallen bucket down the passage. In the dim yellow hall light, he saw the dirty plates piled in the sink and the puppy whining by an empty bowl. Red-eyed and smelling of cheap liquor, he walked straight to Dev’s room and hammered his fist against the door until the latch shook.',
+        },
+        {
+          text: 'Dev got up from his chair and opened the door. He didn’t step back. His face was pale and still.',
+        },
+        {
+          text: '“Teri himmat kaise hui kaam chhodne ki?” Harish yelled, jabbing a shaking finger inches from Dev’s face. “Do saal se muft ki rotiyan tod raha hai is ghar mein! Teri maa aur baap accident mein mar gaye toh kya humne teri zindagi bhar ki gulami ka theka le rakha hai? Ek paisa kamata nahi hai, upar se akad dikhata hai! Jab kuch karna hi nahi hai toh zeher kyun nahi kha leta? Kam se kam ek thali ka khana toh bachega is ghar mein!”',
+        },
+        {
+          text: 'Behind him, Dadi ji stood in her bedroom doorway, tired and angry after two long years of waiting for things to change. Instead of stopping her son, she let all of it out.',
+        },
+        {
+          text: '“Sahi keh raha hai Harish!” Dadi ji cried out, her voice shaking. “Humne kya paap kiya tha jo tujhe gale lagaya! Na naukri lagti hai, na kisi se seedhe muh baat karta hai—bas murda ban ke ghar pe bojh bana baitha hai! Mohalle mein muh dikhane layak nahi chhoda tune humein!”',
+        },
+        {
+          text: 'Near the balcony door, Ramana Dadaji came out in his white vest and dhoti, out of breath from hurrying out of bed. “Harish! Zubaan sambhal apni! Dadi ji, chup ho jao dono—”',
+        },
+        {
+          text: '“Nahi, Dadaji,” Dev said softly. His voice didn’t shake. He wasn’t angry, and he wasn’t crying. He looked at Harish, then at Dadi ji. “Haan. Galti meri hi hai.”',
+        },
+        {
+          text: 'He didn’t take his phone or his wallet. Stepping around Harish, Dev slipped his feet into his old rubber chappals and walked straight out into the warm night.',
+        },
+        {
+          text: '“Dev! Beta, ruk!” Ramana Dadaji called weakly from the verandah, but Dev was already past the gate.',
+        },
+        { type: 'break' },
+        {
+          text: 'He walked fast without checking where he was going until his chest burned, turned down two empty lanes, and stopped at a small park at the edge of the colony. Under a flickering yellow streetlamp, he sat down on a chipped stone bench beside a dry fountain.',
+        },
+        {
+          text: 'His hands were shaking against his knees.',
+        },
+        {
+          text: 'For twenty minutes he stared at the dark shape of the overhead water tank across the park. The night was quiet except for far-off highway trucks and dry leaves moving in the wind. Two thoughts kept going round in his head.',
+        },
+        {
+          text: 'Khatam kar de, the first thought told him, plain and cold. Harish sahi toh bol raha hai. Maa-baap chale gaye. Nanditha chali gayi. Do saal barbad ho gaye. Ek kadam utha aur sab shant ho jayega—na taane, na bartan, na kisi ka ehsaan.',
+        },
+        {
+          text: 'Dev leaned forward and hid his face in his cold hands. The bridge over the canal was two kilometers away. A fifteen-minute walk.',
+        },
+        {
+          text: 'When he tried to stand up, his legs wouldn’t move. Not because anything felt hopeful, but because some tired, stubborn part of him refused to go out like that.',
+        },
+        { type: 'break' },
+        {
+          text: 'An old thought came back to him in the dark—something simple he used to picture in his final year of college, back when he thought hard work was enough.',
+        },
+        {
+          text: 'He had wanted to be settled by twenty-seven. Not rich, just standing on his own feet in a clean flat somewhere new where nobody counted the rotis on his plate. Coming home at seven in the evening to someone who was happy to see him. A little daughter running to the door with a serious face to say, “Papa, Mummy ne mujhe aaj chocolate nahi dilayi,” and a little son holding onto his leg to tell him about winning a school race. He had once even smiled thinking about talking to a strict school principal for his kids, or trying to look strict years later when his grown-up daughter brought a boy home.',
+        },
+        {
+          text: 'None of it was left. Nanditha was gone. Two years of his twenties were gone. Even the idea of marriage or trusting anyone again felt far away and empty.',
+        },
+        {
+          text: 'One hot tear finally slipped down his cheek and fell onto his wrist.',
+        },
+        {
+          text: 'Main itna kamzor hoon ki mar bhi nahi sakta, he thought, looking up at the buzzing streetlamp. Aur itna thak chuka hoon ki is tarah jee bhi nahi sakta.',
+        },
+        {
+          text: 'A warm breeze moved through the neem trees overhead, cooling the sweat on his neck. Dev closed his eyes and took a slow breath. If he couldn’t end his life, he wouldn’t let anyone in that house make him wish he were dead again either. He owed Ramana Dadaji and Dadi ji for raising him and paying his fees, and he would pay back every single rupee down to the last paisa.',
+        },
+        {
+          text: 'He wiped his face on the sleeve of his t-shirt and stood up from the bench to head back. Two days without food or proper sleep caught up to him right then. The path tilted under his chappals, his knees gave way, and he went down hard onto the concrete under the flickering lamp.',
+        },
+      ],
+    },
   ],
 };

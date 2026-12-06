@@ -20,8 +20,9 @@ import { SceneBackdrop } from './components/SceneBackdrop';
 import { CharacterSprite } from './components/CharacterSprite';
 import { PhoneOverlay } from './components/PhoneOverlay';
 import { StoryStudio } from './components/StoryStudio';
+import { PlainNovelReader } from './components/PlainNovelReader';
 
-const STORAGE_KEY = 'xyz_vn_v1';
+const STORAGE_KEY = 'verma_story_vn_v1';
 const IS_AUTHOR_MODE =
   import.meta.env.DEV &&
   typeof window !== 'undefined' &&
@@ -39,6 +40,7 @@ export default function App() {
     return INITIAL_CHAPTERS;
   });
 
+  const [activeStory, setActiveStory] = useState('blueprints'); // 'blueprints' | 'xyz'
   const [mode, setMode] = useState('player'); // 'player' | 'studio'
   const [started, setStarted] = useState(false); // Title overlay unlocks Web Audio cleanly
   const [chapterIdx, setChapterIdx] = useState(0);
@@ -65,17 +67,28 @@ export default function App() {
     }
   }, [chapters]);
 
+  const selectStory = (nextStory) => {
+    if (nextStory === activeStory) return;
+    soundEngine.stopAll();
+    setAutoPlay(false);
+    setLogOpen(false);
+    if (nextStory === 'xyz') {
+      setStarted(false);
+    }
+    setActiveStory(nextStory);
+  };
+
   // Sync adaptive BGM mood & one-shot SFX when line advances after story start
   const lastSfxKeyRef = useRef('');
   useEffect(() => {
-    if (!started || mode !== 'player' || !currentLine) return;
+    if (activeStory !== 'blueprints' || !started || mode !== 'player' || !currentLine) return;
     soundEngine.playBgm(resolvedMoodId);
     const sfxKey = `${chapter.id}-${currentLine.id}`;
     if (currentLine.sfx && lastSfxKeyRef.current !== sfxKey) {
       lastSfxKeyRef.current = sfxKey;
       soundEngine.playSfx(currentLine.sfx);
     }
-  }, [started, mode, chapter.id, currentLine, resolvedMoodId]);
+  }, [activeStory, started, mode, chapter.id, currentLine, resolvedMoodId]);
 
   // Typewriter progression
   useEffect(() => {
@@ -127,7 +140,7 @@ export default function App() {
 
   // Keyboard shortcuts (Space / Enter / RightArrow to advance, LeftArrow to go back)
   useEffect(() => {
-    if (mode !== 'player') return undefined;
+    if (activeStory !== 'blueprints' || mode !== 'player') return undefined;
     const onKey = (e) => {
       if (logOpen) {
         if (e.key === 'Escape') setLogOpen(false);
@@ -144,6 +157,10 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
+
+  if (activeStory === 'xyz') {
+    return <PlainNovelReader onSelectStory={selectStory} />;
+  }
 
   if (IS_AUTHOR_MODE && mode === 'studio') {
     return (
@@ -202,7 +219,23 @@ export default function App() {
         onClick={(e) => e.stopPropagation()}
         className="relative z-30 flex items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-b from-black/75 to-transparent cursor-default"
       >
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <div className="flex items-center rounded-full border border-white/15 bg-black/55 p-0.5 backdrop-blur-md">
+            <button
+              type="button"
+              className="rounded-full bg-amber-400 px-2.5 py-1 font-mono text-[10px] font-bold text-slate-950"
+            >
+              Story 1
+            </button>
+            <button
+              type="button"
+              onClick={() => selectStory('xyz')}
+              className="rounded-full px-2.5 py-1 font-mono text-[10px] font-medium text-slate-300 hover:text-white cursor-pointer"
+            >
+              XYZ
+            </button>
+          </div>
+
           <div className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/15 bg-black/55 px-2.5 sm:px-3 py-1 sm:py-1.5 backdrop-blur-md">
             <BookOpen className="w-3.5 h-3.5 text-amber-300" />
             <select
@@ -443,14 +476,34 @@ export default function App() {
       {!started && (
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/65 backdrop-blur-md p-4 sm:p-6">
           <div className="max-w-lg w-full rounded-3xl border border-white/15 bg-[#0e131d]/90 p-6 sm:p-8 text-center shadow-2xl space-y-4 sm:space-y-5">
-            <span className="inline-block rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 font-mono text-[11px] text-amber-200">
-              XYZ · CHAPTER {chapter.number}
-            </span>
-            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">XYZ</h1>
-            <p className="font-story italic text-base sm:text-lg text-slate-300">{chapter.title}</p>
+            <div className="mx-auto inline-flex items-center rounded-full border border-white/15 bg-white/5 p-1">
+              <button
+                type="button"
+                className="rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-slate-950"
+              >
+                Blueprints for Tomorrow
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  selectStory('xyz');
+                }}
+                className="rounded-full px-3 py-1 text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
+              >
+                XYZ (Plain Reader)
+              </button>
+            </div>
+            <div>
+              <span className="inline-block rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 font-mono text-[11px] text-amber-200">
+                INTERACTIVE WEB NOVEL · CHAPTER {chapter.number}
+              </span>
+            </div>
+            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">{chapter.title}</h1>
+            <p className="font-story italic text-base sm:text-lg text-slate-300">{chapter.subtitle}</p>
             <p className="text-xs text-slate-400 leading-relaxed">
               Tap anywhere or press <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono">Space</kbd> to
-              read the story line by line.
+              advance dialogue, with ambient background music and animated anime characters.
             </p>
             <button
               type="button"

@@ -886,5 +886,177 @@ export const XYZ_NOVEL = {
         },
       ],
     },
+    {
+      id: 'xyz-ch12',
+      number: '12',
+      title: 'Chapter 12',
+      authorNote:
+        'Chapter 12 of XYZ is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'For the first three nights in his rented 1BHK in Perungudi, Dev woke up at 5:30 AM out of habit before remembering there was no pressure cooker on the stove and nobody yelling from the hall.',
+        },
+        {
+          text: 'The flat was small—a living room with a narrow balcony facing a row of gulmohar trees, a bedroom with a firm mattress, a compact kitchen, and a bathroom where the geyser actually worked. He didn’t own much yet: a sturdy desk, an office chair for late-night deployments, two steel plates, a coffee mug, and a small tulsi pot on the balcony rail. Still, every evening when he turned his key in the lock after ten hours at Vanguard Cloud, the quiet inside the flat felt good.',
+        },
+        {
+          text: 'He kept his promise to his grandparents. Every Sunday morning at ten, he caught the bus back to his old street with a cloth bag of sugar-free biscuits, pomegranates, and Ramana Dadaji’s BP strips.',
+        },
+        {
+          text: 'On his second Sunday visit, Harish was stretched out on the hall sofa scrolling loudly through phone reels in one of the new shirts Dev had bought him. When Dev walked through the gate, Harish gave a stiff grunt, muttered something about heading to the barber’s, and slipped outside. The night of the bank receipts still stung, and he wasn’t eager to start another fight now that Dev no longer lived there.',
+        },
+        {
+          text: 'Dadi ji sat by the dining table sorting curry leaves. When Dev put the fruit bag down beside her and bent to touch her feet, her face softened for half a second before turning stiff again.',
+        },
+        {
+          text: '“Aa gaya?” Dadi ji asked, adjusting her glasses without meeting his eyes. “Naye ghar mein khana-peena theek se kha raha hai ya bahar ka kachra kha ke pet kharab kar raha hai?”',
+        },
+        {
+          text: '“Khud bana leta hoon, Dadaji. Aapke ghutnon ka dard ab kaisa hai?” Dev asked evenly, taking out the digital BP monitor he had bought for them.',
+        },
+        {
+          text: '“Chal raha hai bas,” she sighed, though she didn’t pull her arm back when he wrapped the cuff around her wrist.',
+        },
+        {
+          text: 'Over in the balcony corner, eighty-four-year-old Ramana Dadaji smiled as Dev pulled up a wooden stool beside his cane chair. For an hour they talked about everything except the past two years. Ramana Dadaji asked about Dev’s team, teased him for still not buying a sofa, and rested two warm fingers lightly against Dev’s wrist before he left at noon.',
+        },
+        { type: 'break' },
+        {
+          text: 'That evening in Perungudi, Dev was wiping the kitchen counter after dinner when the doorbell rang three times in a row.',
+        },
+        {
+          text: 'He frowned. He hadn’t ordered anything. When he opened the door, Rakesh stood in the corridor with a white bakery box in one hand and a six-pack of ginger ale in the other. Right behind him stood Swetha in a yellow kurti, holding a gift-shop paper bag and grinning from ear to ear.',
+        },
+        {
+          text: '“Happy Birthday to you, happy birthday to you—!” Rakesh sang terribly off-key until a neighbor two doors down cracked his door open to look.',
+        },
+        {
+          text: 'Dev stood there blinking at them. “Aaj… 14th hai?”',
+        },
+        {
+          text: '“Dekho is genius ko!” Swetha laughed, pushing past him into the room and dropping her bags on the desk. “Code ke saare edge-cases yaad rehte hain, par apna khud ka birthday bhool gaya! Rakesh ne mujhe kal yaad dilaya toh maine aaj shaam ki Bengaluru flight pakdi.”',
+        },
+        {
+          text: '“Flight pakdi?” Dev stared at her, completely surprised. “Swetha, Monday subah tera office—”',
+        },
+        {
+          text: '“Subah 6 baje ki return flight hai, hero. Gyan mat de aur pehle darwaza band kar,” Swetha grinned, already opening the cake box while Rakesh pulled over a plastic chair.',
+        },
+        {
+          text: 'For the first time in four years, Dev blew out a crooked candle on a chocolate cake while Rakesh smeared icing on his forehead and Swetha took blurry pictures on her phone. Halfway through sharing pizza straight out of the box on the floor, Swetha’s phone buzzed with a video call.',
+        },
+        {
+          text: '“Oye, Ananya ka call hai,” Swetha said, propping the phone against a ginger-ale bottle and putting it on speaker. “Ananya, dekh—yeh raha hamara birthday boy, jisne apne hi birthday pe ghar mein ek sofa tak nahi kharida hai!”',
+        },
+        {
+          text: 'On the screen, Ananya’s face lit up right away as she leaned closer to her camera in Bengaluru. “Happy Birthday, Dev! Swetha ne subah hi bataya ki aaj aapka birthday hai—hum sab ne office mein aapke liye ek chhota sa gift bhi bheja hai Swetha ke haath.”',
+        },
+        {
+          text: '“Thank you, Ananya,” Dev said warmly, wiping chocolate off his thumb with a napkin. “Par gift ki kya zaroorat thi? Swetha ka yahan aana hi kaafi tha.”',
+        },
+        {
+          text: '“Arey, first birthday hai aapki nayi job ke baad, itna toh banta hai,” Ananya smiled, looking at him without the old tired shadows under his eyes. “Agli baar jab aap Bengaluru aayenge na, toh treat aapko hi deni padegi.”',
+        },
+        {
+          text: '“Done,” Dev smiled back. “Jab bhi aaunga, dinner meri taraf se.”',
+        },
+        {
+          text: 'Sitting beside him on the floor, Swetha laughed along with them—though for a second, watching how warmly Ananya looked at Dev through the screen, something quiet and unfamiliar pricked at her chest before she covered it with another joke.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch13',
+      number: '13',
+      title: 'Chapter 13',
+      authorNote:
+        'Chapter 13 of XYZ is up. Thank you for reading—Chapter 14 is coming soon.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'Over the next four months, Dev’s days fell into a steady, quiet pattern.',
+        },
+        {
+          text: 'At Vanguard Cloud, he became the person teammates called when a live system acted up and everyone else started panicking. By his sixth month, Karthikeyan put him in charge of upgrading the replication engine for their enterprise storage cluster—a project that brought a mid-year bonus and quiet respect from engineers who had once wondered why a twenty-four-year-old had a two-year gap on his resume.',
+        },
+        {
+          text: 'Outside work, his life stayed simple: morning runs along the OMR service road, plain home-cooked dinners in his 1BHK, Sunday visits to Ramana Dadaji and Dadi ji, and Saturday-night games online with Rakesh and Swetha.',
+        },
+        { type: 'break' },
+        {
+          text: 'It was around Swetha’s birthday in October that things among them began shifting in small ways nobody talked about.',
+        },
+        {
+          text: 'Dev took a Friday afternoon flight to Bengaluru with Rakesh to surprise Swetha for the weekend. On Saturday evening, the four of them—Dev, Rakesh, Swetha, and Ananya—sat at a rooftop cafe in Indiranagar under strings of warm lights.',
+        },
+        {
+          text: 'Swetha looked bright and happy in a simple maroon dress, laughing till her eyes watered as Rakesh told them how Dev had nearly missed their Chennai flight because he stopped to buy a specific box of Mysore pak she liked.',
+        },
+        {
+          text: '“Bhai, kasam se,” Rakesh grinned, waving his fork, “security waale chillaa rahe the aur yeh banda counter pe khada hoke check kar raha tha ki ghee fresh hai ya nahi!”',
+        },
+        {
+          text: '“Jhoot mat bol, Rakesh,” Dev said with a straight face, sliding a small wrapped box across the table to Swetha. “Happy Birthday, Swetha. Yeh le—ab kam se kam roz subah standup call pe phone charge khatam hone ka bahana mat banana.”',
+        },
+        {
+          text: 'Swetha tore the paper off and looked down at the slim wireless power bank and noise-canceling earbuds inside. Her teasing smile faded into something quieter. For three seconds she looked at Dev—at how calm he was, at the small things he remembered that nobody else ever noticed, and how far he had come from the worn-out boy sitting on the SVIT steps two years ago.',
+        },
+        {
+          text: 'Her heart gave one sudden, hard skip.',
+        },
+        {
+          text: '“Thank you, Dev,” Swetha said softly, her voice lower than usual before she cleared her throat and forced a grin. “Par iska matlab yeh nahi ki main tujhe ranked matches mein carry karna chhod doongi.”',
+        },
+        { type: 'break' },
+        {
+          text: 'Across the table, Ananya noticed the pause in Swetha’s eyes and said nothing. Later that night, after Rakesh and Dev dropped them at the PG gate and went back to their hotel, Ananya sat on the edge of Swetha’s bed while Swetha washed off her makeup.',
+        },
+        {
+          text: '“Swetha,” Ananya asked casually, twirling a strand of hair around her finger. “Ek baat poochhun? Sach batana.”',
+        },
+        {
+          text: '“Haan bol na,” Swetha called from the bathroom, drying her face.',
+        },
+        {
+          text: '“Tu aur Dev… matlab, tum dono sirf college best friends ho na? Koi aur scene toh nahi hai?”',
+        },
+        {
+          text: 'Swetha stopped for half a second behind the bathroom door, her fingers tightening on the towel. In her head, she could still hear the way Dev always talked about love as something closed and behind him after Nanditha left—and the polite distance he always kept whenever anyone teased him about dating.',
+        },
+        {
+          text: 'Swetha walked out with a calm smile, dropped the towel on the chair, and sat across from Ananya. “Pagal hai kya? Woh mera bhai jaisa dost hai, Ananya. College ke first year se ek hi bench pe baithe hain. Kyun pooch rahi hai? Kahin tera dil toh nahi phisal gaya us pe?”',
+        },
+        {
+          text: 'Ananya bit her lip, a slight flush touching her cheeks as she pulled a cushion into her lap. “Pata nahi yaar… pehle toh bas video calls pe dekha tha, par aaj jab woh saamne baitha tha na—itna calm, itna grounded, aur jis tarah woh bina dikhawe ke sabka khayal rakhta hai… mujhe woh kaafi pasand aane laga hai.”',
+        },
+        {
+          text: 'Swetha tilted her head, resting her chin in her hand with the exact teasing look she always wore when Ananya talked about guys from work, even as something tight twisted inside her ribs. “Oho! Madam ko silent type pasand aa gaya? Par ek baat bata, Ananya—office mein itne saare stylish ladke tere peeche ghoomte hain, aur tujhe Chennai ka woh seedha-saadha ladka hi kyun pasand aaya jo din bhar code aur filter coffee ke alawa kisi se baat nahi karta?”',
+        },
+        {
+          text: 'Ananya laughed softly and hugged the cushion tighter. “Wahi toh baat hai, Swetha! Office ke ladke sirf show-off karte hain—gaadi, salary, party. Dev mein woh dikhawa bilkul nahi hai. Usne pehli salary se apne dada-dadi ka karz utara, aur aaj bhi woh sirf tere birthday ke liye flight pakad ke aaya. Mujhe usko aur kareeb se jaanna hai, usse baat karni hai… par woh itna reserved rehta hai ki samajh nahi aata shuruat kaise karun. Tu thodi help karegi?”',
+        },
+        {
+          text: 'Swetha sat still for a couple of seconds, the earbuds still cool in her palm. Looking at Ananya—open, pretty, and untouched by any of the heavy years Dev had lived through—a quiet ache settled in Swetha’s chest.',
+          thoughtTail:
+            'Dev waise bhi ab pyaar-wyaar mein nahi padna chahta. Shayad Ananya jaisi ladki hi uski life mein khushi wapas la sake.',
+        },
+        {
+          text: 'Swetha swallowed hard, leaned forward, and tapped Ananya on the knee with a bright grin.',
+        },
+        {
+          text: '“Chal, theek hai, madam ki love-guru bhi ban jaati hoon aaj se,” Swetha joked softly. “Par pehle bata doon—usko impress karna aasan nahi hai. Woh coffee peene waala banda hai, aur tujhe toh filter coffee ka spelling bhi nahi aata.”',
+        },
+        {
+          text: 'Ananya laughed and tossed a small pillow at her. “Seekh loongi! Bas tu thoda sa rasta bana de.”',
+        },
+        {
+          text: '“Haan… bilkul,” Swetha said quietly, looking down at the earbuds in her lap with a forced smile. “Dekhte hain kya kar sakte hain.”',
+        },
+        {
+          text: 'Ananya turned off the main light, leaving only the small bedside lamp on, and fell asleep a few minutes later with a hopeful smile. Across the room, Swetha lay awake staring at the ceiling shadows, holding the cool metal case in her hand and already thinking about how to step back from the one person she had never meant to care for this much.',
+        },
+      ],
+    },
   ],
 };

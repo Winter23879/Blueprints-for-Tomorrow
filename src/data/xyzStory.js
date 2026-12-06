@@ -971,7 +971,7 @@ export const XYZ_NOVEL = {
       number: '13',
       title: 'Chapter 13',
       authorNote:
-        'Chapter 13 of Cold Filter Coffee is up. Thank you for reading—Chapter 14 is coming soon.',
+        'Chapter 13 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
         {
           type: 'opening',
@@ -1055,6 +1055,120 @@ export const XYZ_NOVEL = {
         },
         {
           text: 'Ananya turned off the main light, leaving only the small bedside lamp on, and fell asleep a few minutes later with a hopeful smile. Across the room, Swetha lay awake staring at the ceiling shadows, holding the cool metal case in her hand and already thinking about how to step back from the one person she had never meant to care for this much.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch14',
+      number: '14',
+      title: 'Chapter 14',
+      authorNote:
+        'Chapter 14 of Cold Filter Coffee is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'The November rains cleared out, December brought a brief, salt-heavy breeze off the coast, and before anyone noticed, Chennai was back to thirty-eight degrees by nine in the morning.',
+        },
+        {
+          text: 'At Vanguard Cloud, nobody brought up Dev’s two-year gap anymore. His storage replication patch had been running in production across three availability zones without a single page-out since January, and Karthikeyan had started pulling him into capacity-planning rooms with staff engineers twice his age. When his first annual appraisal letter landed in April, the raise meant Dev could finally walk through a supermarket without mentally adding up every packet of dal and coffee powder before reaching the billing counter.',
+        },
+        {
+          text: 'Every Sunday at ten sharp, he caught the 21G bus back to his old colony with a faded canvas bag slung over one shoulder. Inside were four pomegranates, a tin of sugar-free Marie biscuits, fresh glucometer strips, and whatever small thing Ramana Dadaji had casually mentioned needing during their Wednesday phone call.',
+        },
+        {
+          text: 'Harish Mama rarely stayed in the front room when Dev came by anymore. With the ₹3.4 lakh cooperative loan cleared and two new linen shirts hanging in his cupboard, Harish still muttered about Dev’s “new-money attitude” whenever he thought nobody was listening, though he never said it to Dev’s face—not since Dev stopped living under his roof. Dadi ji kept her distance too, her old sharpness worn down into dry questions about whether he was eating on time or letting the maid cheat him on vegetables. Only Ramana Dadaji’s face still brightened the moment Dev’s chappals scraped the front steps.',
+        },
+        {
+          text: '“Aa gaya, Dev?” Ramana Dadaji asked one hot Sunday morning in May, pushing his thick spectacles down his nose as Dev set the canvas bag beside his cane chair. “Aaj chehra thoda halka lag raha hai. Office ka load kam hua kya?”',
+        },
+        {
+          text: '“Bas theek hai, Dadaji,” Dev said, dragging the low plastic stool closer and setting a steel tumbler of lukewarm, sugar-free tea on the side table. “Ek naya cluster rollout tha, woh kal raat nipat gaya. Aap bataiye—kal raat neend poori hui ya ghutne phir tang kar rahe the?”',
+        },
+        {
+          text: '“Is umar mein thoda bahut toh chalta hi rehta hai,” Ramana Dadaji said with a small, tired chuckle, wrapping both palms around the tumbler. “Par tu har Sunday aa ke do ghante baith jaata hai na, toh aadhi takleef waise hi kam lagti hai. Bas ek baat yaad rakhna—kaam aur ghar ke beech apni khud ki zindagi mat bhool jaana. Kisi kone mein akela mat reh jaana.”',
+        },
+        {
+          text: 'Dev gave a quiet nod and reached for the newspaper on the stool so he wouldn’t have to answer. Even now, the thought of letting someone new close felt exhausting—like unpacking boxes in a house you already knew might catch fire.',
+        },
+        { type: 'break' },
+        {
+          text: 'Back in his Perungudi 1BHK that evening, his phone buzzed while he was rinsing rice in the sink. It was a WhatsApp message from Ananya.',
+        },
+        {
+          text: 'Over the last few months, she had found easy, unforced ways to stay in his orbit—sending him a link about a UI rendering bug at her company, forwarding terrible memes about Swetha burning instant noodles, or hopping onto the Saturday group calls with Rakesh.',
+        },
+        {
+          text: '“Hey Dev! Free ho? Swetha ne bola tha aaj shaam group call hai, par woh abhi apni manager ke saath 1:1 mein phansi hai. Tab tak ek quick doubt tha mobile API latency spikes pe…”',
+        },
+        {
+          text: 'Dev dried his hands on a kitchen towel, read the message twice with a faint smile, and sent her two clean curl examples and a rough sketch on a notepad before joining the call ten minutes later.',
+        },
+        {
+          text: 'When Swetha finally logged on, she sounded just like herself on the surface—roasting Rakesh for losing three ranked matches in a row and teasing Dev for ironing even his Sunday T-shirts. Still, Dev noticed little things that didn’t quite add up. Swetha didn’t hang around past midnight anymore. She let Ananya carry half the conversation, laughed at the right moments, and dropped off early blaming Monday standups or pending laundry.',
+        },
+        {
+          text: '“Lagta hai Swetha aajkal badi corporate ho gayi hai,” Rakesh said later that night when he stayed on the line with Dev for five minutes after hanging up the group call. “Pehle toh do baje tak bakwaas karti rehti thi.”',
+        },
+        {
+          text: '“Team lead banne waali hai shayad,” Dev said easily, leaning back against his pillow and staring at the ceiling fan. “Bengaluru mein kaam ka pressure alag hota hai. Achhi baat hai, woh apni pace pakad rahi hai.”',
+        },
+        {
+          text: 'He meant every word. To Dev, Swetha was simply Swetha—the one person who had kept him afloat when he didn’t have ₹200 for a recharge—and Ananya was her warm, talkative roommate who genuinely enjoyed nerding out over tech. It never once crossed his mind that every time Ananya asked Swetha how to get Dev to open up a little more, Swetha sat on the edge of her bed swallowing a tight knot in her throat, convincing herself that Dev deserved someone light, cheerful, and untouched by all his worst years.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch15',
+      number: '15',
+      title: 'Chapter 15',
+      authorNote:
+        'Chapter 15 of Cold Filter Coffee is up. Thank you for reading—more chapters are on the way.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'Another year slipped past without making much noise.',
+        },
+        {
+          text: 'By the time Dev turned twenty-six and began edging toward twenty-seven, the rawness of his early twenties had settled into quiet habit. He had moved out of the cramped Perungudi flat into a brighter second-floor apartment closer to OMR—still sparse, with only a second-hand bookshelf, a stainless-steel South Indian coffee filter on the granite counter, and six clay pots of money plant and tulsi lined along the balcony railing.',
+        },
+        {
+          text: 'At Vanguard Cloud, he was now on the staff-engineer track, reviewing architecture docs for junior teams and keeping services alive under traffic that made most folks nervous. Rakesh had taken charge of daily dispatch at his family’s logistics office and was already talking about taking his parents to Rishikesh in winter. Swetha had picked up a promotion in Bengaluru too, though between sprint deadlines and traffic, their calls had quietly shrunk from every other night to once every two weeks.',
+        },
+        {
+          text: 'Whenever Swetha did call on video with Ananya wandering through the frame, Ananya didn’t bother hiding behind API questions anymore. She remembered how Dev took his coffee, asked whether he had finally bought a proper dining table, and stayed near the camera long after Swetha stepped away to grab water.',
+        },
+        {
+          text: '“Dev, agle mahine jab tum Bengaluru aaoge na, toh ek achhi si coffee place chalte hain,” Ananya said smoothly one Friday evening, leaning her chin on her palm while Swetha sat cross-legged on the bed behind her, scrolling through her phone. “Swetha toh sirf darshini ke filter coffee aur vada pe zinda rehti hai.”',
+        },
+        {
+          text: '“Bilkul,” Dev said politely, his smile warm enough to pass without sounding cold, yet careful enough not to step forward. “Bas date bata dena, main calendar dekh ke plan kar loonga.”',
+        },
+        {
+          text: 'Across the room, Swetha saw both things at once: the genuine hope in Ananya’s eyes, and the clean, rehearsed politeness in Dev’s voice.',
+          thoughtTail:
+            'Dekh rahi hai, Swetha? Woh kisi ko bhi itna hi paas aane deta hai. Shayad usko sach mein kisi aisi ladki ki zaroorat hai jo bina dare uska haath pakad le… mere jaise chup rehne waali ki nahi.',
+        },
+        {
+          text: 'Later, when Ananya asked whether she sounded too pushy on the call, Swetha only smiled, tossed a cushion at her, and told her Dev just took time to warm up—while quietly feeling as if she were talking herself out of the room one sentence at a time.',
+        },
+        { type: 'break' },
+        {
+          text: 'Meanwhile, Sunday evenings still belonged to Ramana Dadaji.',
+        },
+        {
+          text: 'At eighty-six, Ramana Dadaji walked slower, holding onto the doorway before stepping onto the verandah, though his memory for small details hadn’t dulled a bit. Sitting beside him as the street cooled down and vendors rolled their vegetable carts past the gate, Dev listened to the same old stories about Nellore, steam engines, and the summer Dev’s father learned to ride a bicycle.',
+        },
+        {
+          text: '“Tu ab kaafi bada ho gaya hai, Dev,” Ramana Dadaji murmured one Sunday dusk as the sky above the water tank turned deep purple. “Woh chhota ladka nahi raha jo meri ungli pakad ke bazaar jaata tha. Par mujhe ab bhi sabse zyada sukoon tabhi milta hai jab tu gate khol ke andar aata hai.”',
+        },
+        {
+          text: '“Main aur kahan jaunga, Dadaji?” Dev smiled softly, resting his palm lightly over his grandfather’s thin, papery knuckles. “Mera ghar toh yahin hai.”',
+        },
+        {
+          text: '“Haan,” Ramana Dadaji whispered, letting his eyes shut for a second as a long breath left him. “Bas apna khayal rakhna, beta. Waqt jab palatta hai na, toh pehle se bata ke nahi aata.”',
+        },
+        {
+          text: 'Dev stayed sitting beside him until the streetlights flickered on down the lane, not knowing how soon twenty-seven would arrive—or how little any of his careful plans would matter once it did.',
         },
       ],
     },

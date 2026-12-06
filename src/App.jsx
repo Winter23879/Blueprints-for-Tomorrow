@@ -21,6 +21,7 @@ import { CharacterSprite } from './components/CharacterSprite';
 import { PhoneOverlay } from './components/PhoneOverlay';
 import { StoryStudio } from './components/StoryStudio';
 import { PlainNovelReader } from './components/PlainNovelReader';
+import { XYZ_NOVEL } from './data/xyzStory';
 
 const STORAGE_KEY = 'verma_story_vn_v1';
 const IS_AUTHOR_MODE =
@@ -545,7 +546,7 @@ export default function App() {
                       Plain Text Reader
                     </span>
                     <span className="font-mono text-[11px] text-slate-400">
-                      13 Chapters
+                      {XYZ_NOVEL.chapters.length} Chapters
                     </span>
                   </div>
                   <div>
@@ -570,7 +571,7 @@ export default function App() {
                   className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-bold text-white hover:bg-white/20 transition cursor-pointer"
                 >
                   <BookOpen className="w-4 h-4" />
-                  <span>Read 13 Chapters</span>
+                  <span>Read {XYZ_NOVEL.chapters.length} Chapters</span>
                 </button>
               </div>
             </div>

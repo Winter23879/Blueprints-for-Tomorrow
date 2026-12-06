@@ -162,7 +162,8 @@ export const XYZ_NOVEL = {
           text: 'Instead, as Dev stepped closer and set the third tumbler down on the small table beside his chair, Ramana Dadaji lowered his newspaper a little. Looking straight into Dev’s tired eyes, the old man reached out with a wrinkled, steady hand and tapped the back of Dev’s wrist twice with two fingers.',
         },
         {
-          text: 'It was their quiet signal from back when Dev was twelve and used to cry in the dark after nightmares about his parents. Main hoon. Inki baaton ko dil ke andar mat jaane de.',
+          text: 'It was their quiet signal from back when Dev was twelve and used to cry in the dark after nightmares about his parents.',
+          thoughtTail: 'Main hoon. Inki baaton ko dil ke andar mat jaane de.',
         },
         {
           text: 'Something tight inside Dev’s chest eased just a little. He gave his grandfather a small nod, picked up the straw broom leaning behind the kitchen door, and stepped outside to sweep the front verandah. Clearing dust off the stone floor was easy. Keeping himself steady over the months ahead was going to take everything he had.',
@@ -458,6 +459,7 @@ export const XYZ_NOVEL = {
           text: 'For twenty minutes he stared at the dark shape of the overhead water tank across the park. The night was quiet except for far-off highway trucks and dry leaves moving in the wind. Two thoughts kept going round in his head.',
         },
         {
+          type: 'monologue',
           text: 'Khatam kar de, the first thought told him, plain and cold. Harish sahi toh bol raha hai. Maa-baap chale gaye. Nanditha chali gayi. Do saal barbad ho gaye. Ek kadam utha aur sab shant ho jayega—na taane, na bartan, na kisi ka ehsaan.',
         },
         {
@@ -480,6 +482,7 @@ export const XYZ_NOVEL = {
           text: 'One hot tear finally slipped down his cheek and fell onto his wrist.',
         },
         {
+          type: 'monologue',
           text: 'Main itna kamzor hoon ki mar bhi nahi sakta, he thought, looking up at the buzzing streetlamp. Aur itna thak chuka hoon ki is tarah jee bhi nahi sakta.',
         },
         {

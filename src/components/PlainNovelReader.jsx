@@ -11,6 +11,9 @@ const THEMES = {
     muted: 'text-slate-400',
     body: 'text-slate-200',
     lyric: 'border-amber-300/45 text-slate-300',
+    monologue: 'border-l-2 border-sky-300/40 bg-sky-500/[0.05] pl-4 pr-3 py-2.5 rounded-r-xl text-sky-100/90 italic',
+    inlineThought: 'italic text-sky-200/90',
+    hindiDialogue: 'italic text-amber-100/95',
     pill: 'border-white/15 bg-white/5 text-slate-300',
   },
   sepia: {
@@ -21,14 +24,34 @@ const THEMES = {
     muted: 'text-[#6e6050]',
     body: 'text-[#2b241d]',
     lyric: 'border-[#b45309]/45 text-[#4a3d2f]',
+    monologue: 'border-l-2 border-[#0369a1]/45 bg-[#0369a1]/[0.05] pl-4 pr-3 py-2.5 rounded-r-xl text-[#1e3a5f] italic',
+    inlineThought: 'italic text-[#1e3a5f]',
+    hindiDialogue: 'italic text-[#3b2914]',
     pill: 'border-[#d3c4ae] bg-[#e7dcc9] text-[#4a3d2f]',
   },
 };
 
+const HINDI_DIALOGUE_PATTERN =
+  /\b(tu|tera|teri|tere|tujhe|tum|tumhara|tumhare|hum|humne|humein|main|maine|mera|meri|mere|mujhe|yahan|wahan|abhi|kya|kyun|kaise|nahi|haan|theek|hai|hain|ho|tha|thi|the|hoon|kar|karo|karna|raha|rahi|rahe|bolo|bol|chup|chal|uth|ruk|shukriya|aiyo|arey|bhai|dada|dadi|dadaji|mama|beta|ghar|paani|khana|chai|kutta|bartan|zindagi|aaj|kal|subah|raat|baat|dil|dimaag|papa|mummy|nawabzada|majdoor|gawar|ban ke|khushboo|udaa|chalke|waise|chill|sahi|galti|apply|promise|goodnight)\b/i;
+
+function renderWithHindiItalics(text, hindiClass) {
+  const parts = text.split(/(\u201C[^\u201D]+\u201D)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('\u201C') && part.endsWith('\u201D') && HINDI_DIALOGUE_PATTERN.test(part)) {
+      return (
+        <em key={idx} className={hindiClass}>
+          {part}
+        </em>
+      );
+    }
+    return part;
+  });
+}
+
 function getChapterStats(ch) {
   const words = ch.paragraphs
     .filter((p) => p.text)
-    .map((p) => p.text.trim().split(/\s+/).length)
+    .map((p) => `${p.text} ${p.thoughtTail || ''}`.trim().split(/\s+/).length)
     .reduce((a, b) => a + b, 0);
   return { words, readMins: Math.max(1, Math.ceil(words / 200)) };
 }
@@ -270,11 +293,28 @@ export function PlainNovelReader({ onSelectStory }) {
                     key={idx}
                     className="first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:text-5xl first-letter:font-bold first-letter:leading-none first-letter:text-amber-400"
                   >
+                    {renderWithHindiItalics(p.text, theme.hindiDialogue)}
+                  </p>
+                );
+              }
+              if (p.type === 'monologue') {
+                return (
+                  <p key={idx} className={theme.monologue}>
                     {p.text}
                   </p>
                 );
               }
-              return <p key={idx}>{p.text}</p>;
+              return (
+                <p key={idx}>
+                  {renderWithHindiItalics(p.text, theme.hindiDialogue)}
+                  {p.thoughtTail && (
+                    <>
+                      {' '}
+                      <span className={theme.inlineThought}>{p.thoughtTail}</span>
+                    </>
+                  )}
+                </p>
+              );
             })}
           </article>
 

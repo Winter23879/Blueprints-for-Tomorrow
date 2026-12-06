@@ -92,5 +92,82 @@ export const XYZ_NOVEL = {
         },
       ],
     },
+    {
+      id: 'xyz-ch2',
+      number: '02',
+      title: 'Two Whistles Before Dawn',
+      authorNote:
+        'Chapter 2 of XYZ is up. Thank you for reading—Chapter 3 is coming next.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'By 5:45 the next morning, the lights and loud music of the Sri Venkateswara Institute of Technology farewell felt like something that had happened to somebody else.',
+        },
+        {
+          text: 'The ceiling fan in the narrow kitchen gave a soft click on every turn as Dev stood barefoot on the cold mosaic floor, stirring crushed ginger and methi seeds into a small steel saucepan of sugar-free tea. On the back burner, plain oats bubbled slowly in water. Beside the stove, the pressure cooker began to hiss.',
+        },
+        {
+          text: 'Dev kept his eyes on the brass weight on top of the lid. One whistle. He counted five seconds in his head, reached over, and turned the gas down low before a second whistle could wake Ramana Dadaji from his morning sleep.',
+        },
+        {
+          text: '“Chai abhi tak nahi bani?”',
+        },
+        {
+          text: 'Harish Mama walked into the kitchen in a faded white vest and checked lungi, scratching his stomach with one hand and yawning wide. At forty-eight—with no job for over ten years, unmarried, and living entirely on Ramana Dadaji’s pension—he still walked through the small two-bedroom flat as if he owned the building.',
+        },
+        {
+          text: '“Ban gayi hai, Mama,” Dev said, keeping his eyes on the tea strainer as he poured the hot tea into three steel tumblers. “Bas chhaan raha hoon.”',
+        },
+        {
+          text: 'Harish walked over to the fridge, pulled the door open, stared inside for ten seconds as if something new might have appeared overnight, and shut it hard enough to rattle the spice jars on the shelf. He turned around, squinting at the back of Dev’s head.',
+        },
+        {
+          text: '“Yeh kya ‘haan, theek hai, ban gayi’ laga rakha hai subah-subah?” Harish snapped, his voice echoing down the quiet hall. “Muh mein dahi jama ke baitha hai kya? Baaki ladkon ki tarah normal tareeke se, khul ke baat kyun nahi kar sakta tu?”',
+        },
+        {
+          text: 'Dev’s fingers stopped over the sugar jar for a second. He set the spoon down gently, picked up the tray with the three tumblers, and looked up at his uncle. His face showed nothing—no anger, no annoyance, just a tired calm he had learned over the years.',
+        },
+        {
+          text: '“Sorry, Mama,” Dev said evenly. “Aage se dhyaan rakhunga.”',
+        },
+        {
+          text: 'Harish let out a sharp scoff, muttering “padhe-likhe gawar” under his breath as he picked up his glass from the tray and walked out toward the balcony.',
+        },
+        {
+          text: 'Dev let out a slow breath through his nose, lifted the remaining two glasses, and carried them into the dining room.',
+        },
+        { type: 'break' },
+        {
+          text: 'Dadi ji was already sitting at the wooden table, rubbing balm into her swollen knees. She took her tumbler of sugar-free tea, blew on it twice, and took a careful sip. Right away, her face tightened.',
+        },
+        {
+          text: '“Ismein adrak bilkul nahi daali kya, Dev?” she complained, setting the tumbler down with a sharp clink. “Har roz ek hi kaam karna hota hai tujhe, woh bhi dhang se nahi hota. Kal shaam ko Verma ji mile the mandir ke bahar—unke chhote bete ka Hyderabad mein das lakh ka package laga hai. Aur ek tu hai. Tere maa-baap accident mein chhod ke gaye toh humne apna pet kaat ke tujhe B.Tech karwaya. Ab kya poori zindagi ghar pe baith ke muft ki rotiyan todega?”',
+        },
+        {
+          text: 'The words hit the same spot they had hit every morning for the last three months—cold and heavy right below Dev’s ribs. Twelve years ago, when a lorry crushed his parents’ car on the highway, Ramana Dadaji and Dadi ji had brought a ten-year-old Dev into this house. Every textbook, every college fee, every shirt he wore had come out of their savings. That was a debt Dev couldn’t argue with. It sat on his back like wet cement.',
+        },
+        {
+          text: '“Apply kar raha hoon, Dadaji,” Dev said softly, lowering his head a little. “Kal bhi do jagah resume bheja hai. Ho jayega.”',
+        },
+        {
+          text: '“Haan, bas ‘ho jayega’ hi sun rahe hain pichhle chhah mahine se,” Harish called out from the balcony, snapping open the morning newspaper. “Degree toh aise le aaya jaise collector ban jayega, aur ab ghar ke bartan bhi bolne pe dhota hai.”',
+        },
+        {
+          text: 'Dev didn’t answer. He turned toward the window corner where eighty-three-year-old Ramana Dadaji sat in his cane chair, reading glasses sliding down his nose.',
+        },
+        {
+          text: 'Ramana Dadaji hadn’t said a word through any of it. He knew better than to argue with Harish or Dadi ji early in the morning. Arguing only pushed Dadi ji’s blood pressure up and made Harish take his mood out on Dev later in the afternoon.',
+        },
+        {
+          text: 'Instead, as Dev stepped closer and set the third tumbler down on the small table beside his chair, Ramana Dadaji lowered his newspaper a little. Looking straight into Dev’s tired eyes, the old man reached out with a wrinkled, steady hand and tapped the back of Dev’s wrist twice with two fingers.',
+        },
+        {
+          text: 'It was their quiet signal from back when Dev was twelve and used to cry in the dark after nightmares about his parents. Main hoon. Inki baaton ko dil ke andar mat jaane de.',
+        },
+        {
+          text: 'Something tight inside Dev’s chest eased just a little. He gave his grandfather a small nod, picked up the straw broom leaning behind the kitchen door, and stepped outside to sweep the front verandah. Clearing dust off the stone floor was easy. Keeping himself steady over the months ahead was going to take everything he had.',
+        },
+      ],
+    },
   ],
 };

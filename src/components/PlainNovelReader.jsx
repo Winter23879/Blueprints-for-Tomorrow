@@ -25,6 +25,14 @@ const THEMES = {
   },
 };
 
+function getChapterStats(ch) {
+  const words = ch.paragraphs
+    .filter((p) => p.text)
+    .map((p) => p.text.trim().split(/\s+/).length)
+    .reduce((a, b) => a + b, 0);
+  return { words, readMins: Math.max(1, Math.ceil(words / 200)) };
+}
+
 export function PlainNovelReader({ onSelectStory }) {
   const [view, setView] = useState('cover'); // 'cover' | 'chapter'
   const [chapterIdx, setChapterIdx] = useState(0);
@@ -35,14 +43,11 @@ export function PlainNovelReader({ onSelectStory }) {
   const chapter = XYZ_NOVEL.chapters[chapterIdx] || XYZ_NOVEL.chapters[0];
   const theme = THEMES[themeKey];
 
-  const stats = useMemo(() => {
-    const words = chapter.paragraphs
-      .filter((p) => p.text)
-      .map((p) => p.text.trim().split(/\s+/).length)
-      .reduce((a, b) => a + b, 0);
-    const readMins = Math.max(1, Math.ceil(words / 200));
-    return { words, readMins };
-  }, [chapter]);
+  const stats = useMemo(() => getChapterStats(chapter), [chapter]);
+  const totalWords = useMemo(
+    () => XYZ_NOVEL.chapters.reduce((sum, ch) => sum + getChapterStats(ch).words, 0),
+    []
+  );
 
   useEffect(() => {
     if (view !== 'chapter') return undefined;
@@ -164,14 +169,15 @@ export function PlainNovelReader({ onSelectStory }) {
             <div className={`mt-6 flex flex-wrap items-center gap-4 text-xs ${theme.muted}`}>
               <span className="inline-flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5" />
-                {XYZ_NOVEL.chapters.length} Chapter Published
+                {XYZ_NOVEL.chapters.length}{' '}
+                {XYZ_NOVEL.chapters.length === 1 ? 'Chapter Published' : 'Chapters Published'}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5" />
-                {stats.words} words
+                {totalWords} words total
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" />~{stats.readMins} min read
+                <Clock className="w-3.5 h-3.5" />~{Math.max(1, Math.ceil(totalWords / 200))} min total
               </span>
             </div>
 
@@ -192,20 +198,23 @@ export function PlainNovelReader({ onSelectStory }) {
               Table of Contents
             </h2>
             <div className="space-y-2">
-              {XYZ_NOVEL.chapters.map((ch, idx) => (
-                <button
-                  key={ch.id}
-                  type="button"
-                  onClick={() => openChapter(idx)}
-                  className={`flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left hover:border-amber-400/50 cursor-pointer ${theme.card}`}
-                >
-                  <div>
-                    <span className="font-mono text-[11px] text-amber-400">CH {ch.number}</span>
-                    <p className={`text-sm font-semibold ${theme.heading}`}>{ch.title}</p>
-                  </div>
-                  <span className={`font-mono text-xs ${theme.muted}`}>{stats.words} words →</span>
-                </button>
-              ))}
+              {XYZ_NOVEL.chapters.map((ch, idx) => {
+                const chStats = getChapterStats(ch);
+                return (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    onClick={() => openChapter(idx)}
+                    className={`flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left hover:border-amber-400/50 cursor-pointer ${theme.card}`}
+                  >
+                    <div>
+                      <span className="font-mono text-[11px] text-amber-400">CH {ch.number}</span>
+                      <p className={`text-sm font-semibold ${theme.heading}`}>{ch.title}</p>
+                    </div>
+                    <span className={`font-mono text-xs ${theme.muted}`}>{chStats.words} words →</span>
+                  </button>
+                );
+              })}
             </div>
           </section>
         </main>

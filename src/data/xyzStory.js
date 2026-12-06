@@ -493,5 +493,137 @@ export const XYZ_NOVEL = {
         },
       ],
     },
+    {
+      id: 'xyz-ch7',
+      number: '07',
+      title: 'The Cold Pavement and the Morning Light',
+      authorNote:
+        'Chapter 7 of XYZ is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'The concrete felt strangely cold against the sweat on Dev’s cheek. For a few seconds after he fell, he heard the thin whistle of his own breathing and the low rattle of a bus changing gears two streets over. Then the yellow streetlamp blurred out, and everything went dark.',
+        },
+        {
+          text: 'He wasn’t there long. Twenty minutes later, an older man out for a morning walk in a grey track jacket stopped by the dry fountain, saw someone lying beside the stone bench, and hurried over. Dev’s shirt was soaked, his lips pale, his pulse weak. The man didn’t wait around. He waved down an empty auto dropping off early-shift market sellers and helped lift Dev onto the back seat.',
+        },
+        {
+          text: 'Dev had no wallet or ID on him, so the driver took him straight to the emergency ward of the government general hospital three kilometers away.',
+        },
+        { type: 'break' },
+        {
+          text: 'At 6:40, Dev opened his eyes to a bright white tube light and the slow drip of a saline bottle hanging beside his cot. His throat was dry, and the back of his left hand ached where the IV needle sat.',
+        },
+        {
+          text: 'Rakesh was sitting on a wooden stool next to the bed with his faded cap turned backward and two half-empty paper cups of tea on the small metal table.',
+        },
+        {
+          text: '“Arey, uth gaya bhai?” Rakesh said softly, leaning forward with relief before shifting back to his usual teasing tone. “Kya yaar Dev, main tujhe duniya ka sabse slow aadmi samajhta tha, par tu toh park mein so ke shortcut maarne chala tha. Hospital waalon ne subah 4 baje mere phone pe call kiya tha kyunki tere purse mein mera number likha tha.”',
+        },
+        {
+          text: 'Dev blinked slowly, looking around the busy ward before turning to his friend. His voice came out hoarse and low. “Main… wahan kaise aaya?”',
+        },
+        {
+          text: '“Ek uncle aur auto waale ne utha ke laaye the,” Rakesh said, holding out a cup of warm tea. “Doctor ne bola severe dehydration, low blood sugar, aur extreme stress. Do din se kuch dhang se khaya tha kya tune?”',
+        },
+        {
+          text: 'Dev took a slow sip of the sweet tea. He looked at Rakesh’s tired eyes—he had clearly come straight to the hospital without going home—and felt a dull ache in his chest. “Tune mera phone kaise khola? Mera password toh—”',
+        },
+        {
+          text: '“Tera birthday daala aur khul gaya. Itna creative password rakhega toh koi bhi khol lega,” Rakesh grinned, leaning back on the stool. “Waise, ghar pe maine bata diya hai ki tu thoda sick hai aur mere saath rest kar raha hai.”',
+        },
+        {
+          text: '“Harish Mama ne kya bola?” Dev asked, looking down at the white sheet.',
+        },
+        {
+          text: 'Rakesh’s jaw tightened for a second before he answered. “Woh subah 5 baje aaya tha hospital check karne. Pehle toh bhadak raha tha ki ‘nautanki kar raha hai’, phir jab doctor ne bola dehydration aur exhaustion hai toh chupchaap baahar nikal gaya. Aur Dadaji… woh aaye the subah. Unhone bola ki tu bilkul tension mat le, bas apni tabiyat sambhal.”',
+        },
+        {
+          text: 'Dev closed his eyes for a moment. Harish Mama’s shouting and Dadi ji’s sharp words were still fresh in his head, though something felt different now. The dark pull he had felt on that park bench was gone. What stayed behind was quieter and much harder.',
+        },
+        {
+          text: '“Rakesh,” Dev said, opening his eyes and looking straight at him. “Jab main ghar jaunga na… toh main waise nahi rahunga jaise pichhle do saal se tha.”',
+        },
+        {
+          text: 'Rakesh raised an eyebrow. “Matlab? Ab tu ghar mein table pe chadh ke naachega kya?”',
+        },
+        {
+          text: '“Nahi,” Dev said evenly. “Main ghar ke kaam karunga jitna Dadaji aur Dadi ji ke liye zaroori hai—khana, dawai, bas. Uske aage kuch nahi. Aur abse main apni poori taqat sirf apne career aur apne aap pe lagaunga.”',
+        },
+        {
+          text: 'Rakesh looked at him for a second, saw how steady his eyes were, and dropped the joking smile. He gave a quiet, solid nod. “Acha laga sun ke. Chalo, ab pehle yeh tea khatam kar, phir main tujhe ghar chhod ke apne kaam pe jaunga. Shaam ko Swetha ka bhi video call aayega—usne toh subah sunte hi dhamki de di thi ki agar tu nahi utha toh woh flight pakad ke aa jayegi.”',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch8',
+      number: '08',
+      title: 'The Open Door in the Code',
+      authorNote:
+        'Chapter 8 of XYZ is up. Thank you for reading—Chapter 9 is coming soon.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'Two days after Dev came back from the hospital, the house felt different—not peaceful, just quieter.',
+        },
+        {
+          text: 'Dev kept his word to himself. At six he made tea and breakfast; at one he cooked simple lunch and set out their medicines; at nine he made dinner. He didn’t touch Harish Mama’s laundry. He didn’t clean up after the puppy when Harish left it inside. Whenever Harish or Dadi ji snapped—“Yeh kya ‘haan, theek hai’ laga rakha hai? Baaki ladkon ki tarah normal tareeke se baat kyun nahi kar sakta tu?”—Dev just said “Sorry,” and walked back to his room.',
+        },
+        {
+          text: 'Harish grumbled about attitude, and Dadi ji shook her head in frustration, yet neither pushed him the way they used to. Something in how quiet Dev had become made it hard for their shouting to land.',
+        },
+        { type: 'break' },
+        {
+          text: 'Friday night at 10:30, Dev sat at his wooden desk with his laptop plugged into the wall. The ceiling fan rattled softly overhead. Open on his screen was the link Swetha had sent two days earlier: a forty-eight-hour distributed-systems challenge from Vanguard Cloud, a growing infrastructure company that hired backend engineers based on their code and test scores instead of college names or resume gaps.',
+        },
+        {
+          text: 'His phone buzzed on the desk. A video call from Swetha.',
+        },
+        {
+          text: 'Dev picked up and leaned the phone against a pile of old notebooks. Swetha sat on a beanbag in her Bengaluru flat with big round glasses and a coffee mug.',
+        },
+        {
+          text: '“Zinda hai ya bhoot ban ke call utha raha hai?” Swetha asked right away, squinting at him. “Rakesh ne bataya ki tu hospital mein gir gaya tha. Kasam se Dev, agar agli baar tune khana chhoda ya aise stress liya na, toh main Chennai aake tera laptop chhupa doongi.”',
+        },
+        {
+          text: '“Main theek hoon, Swetha. Aur khana ab time pe kha raha hoon,” Dev said, a small smile crossing his face for the first time in weeks. “Waise, yeh Vanguard Cloud waala challenge dekha maine. Problem statement kaafi interesting hai—high-throughput message queue with automatic leader failover under network partition.”',
+        },
+        {
+          text: 'Swetha grinned and leaned closer to the camera. “Dekha? Maine bola tha na! Ismein koi HR bot tera resume reject nahi karega. Sirf tera code, tera system design, aur tera test score bolega. Aur Rakesh ne bhi mujhe bola ki woh tere saath test cases aur edge-case load scripts run karne mein help karega.”',
+        },
+        {
+          text: '“Rakesh ko load testing kab se aane lagi?” Dev asked lightly.',
+        },
+        {
+          text: '“Oye, usne apne warehouse inventory system mein ek bug pakda tha pichhle mahine! Kam mat samajh usko,” Swetha laughed. “Chal, ab bakwaas band kar. Aaj raat 12 baje challenge live ho raha hai. Main bhi apne end se architecture notes bhejti hoon, tu bas apna dimaag laga.”',
+        },
+        { type: 'break' },
+        {
+          text: 'For the next thirty-six hours, Dev barely left his desk except to brew black coffee in the kitchen late at night.',
+        },
+        {
+          text: 'The problem was tough. Handling split-brain edge cases, safe retries, and fast state recovery without race conditions took everything he had learned in four years of college and two years of late-night freelance fixes. At 3:00 AM on Saturday, Rakesh rode over with two sandwiches and a thermos of hot tea, tapping gently on Dev’s window grill so the house wouldn’t wake.',
+        },
+        {
+          text: '“Bhai, yeh le,” Rakesh whispered through the grill, passing the food in. “Swetha ne subah-subah mujhe call karke report maangi thi. Bola tera dimaag garam ho gaya hoga toh thoda fuel daal de.”',
+        },
+        {
+          text: '“Tu aaj kaam pe nahi gaya?” Dev asked quietly, his eyes still on a log window.',
+        },
+        {
+          text: '“Saturday hai, gadhe. Aaj main free hoon,” Rakesh grinned, resting his arms on the sill. “Chal, do niwala kha le, phir main tera stress-test script chala ke dekhta hoon ki tera code kitna solid hai.”',
+        },
+        { type: 'break' },
+        {
+          text: 'On Sunday afternoon, two hours before submissions closed, Dev clicked submit. His code passed 99.4% of the automated fault-injection tests, putting him in the top 1.5% of more than four thousand entries across the country.',
+        },
+        {
+          text: 'Two weeks later, an interview invite reached his inbox. Both technical rounds felt less like an exam and more like engineers talking through real systems. At the end of the month, the offer PDF landed on Dev’s screen: Senior Systems & Backend Engineer — ₹13.8 LPA, starting in two months in a new apartment area of Chennai.',
+        },
+        {
+          text: 'Dev stared at the PDF for a full minute without moving. He didn’t shout or jump. He just let out a long, quiet breath. For the first time in two years, things finally felt steady under his feet.',
+        },
+      ],
+    },
   ],
 };

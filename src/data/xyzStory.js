@@ -2176,7 +2176,7 @@ export const XYZ_NOVEL = {
           text: 'March arrived in Chennai with a sudden, dry heat that cracked the red soil in the Sneha Nilayam courtyard and left the neem leaves coated in dust by noon.',
         },
         {
-          text: 'For Dev, the two weeks after Swapna’s birthday had been the calmest stretch of his adult life. He had settled into an easy rhythm: stopping for five minutes under the banyan tree on weekday evenings while Swapna showed him her cursive handwriting notebooks, checking on Sarala Dadaji on Sunday mornings and listening to Harish Mama talk proudly about his warehouse shift schedules, and spending Sunday afternoons on the Sneha Nilayam verandah helping the kids fold paper boats or work through basic sums.',
+          text: 'For Dev, the two weeks after Swapna’s birthday had been the calmest stretch of his adult life. He had settled into an easy rhythm: stopping for five minutes under the banyan tree on weekday evenings while Swapna showed him her cursive handwriting notebooks, checking on Dadi ji on Sunday mornings and listening to Harish Mama talk proudly about his warehouse shift schedules, and spending Sunday afternoons on the Sneha Nilayam verandah helping the kids fold paper boats or work through basic sums.',
         },
         {
           text: 'Then came the third Sunday of March. Dev pushed open the green iron gate at 3:15 PM and knew before he took three steps that something was wrong.',
@@ -2308,6 +2308,162 @@ export const XYZ_NOVEL = {
         },
         {
           text: 'Swapna didn’t understand courtrooms, affidavits, or CARA regulations—but looking into Dev’s eyes, she nodded once and threw both arms around his neck in a tight hug right there in the middle of the courtyard.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch29',
+      number: '29',
+      title: 'Shockwaves at the Old Table',
+      authorNote:
+        'Chapter 29 of Cold Filter Coffee is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'Monday evening in the old colony house usually smelled of roasted cumin, simmering rasam, and the damp coolness rising off the watered pots in the courtyard. When Dev walked through the front door at 7:40 PM with a folder of printed checklists tucked under his arm alongside his usual cloth bag of fruit, the living room felt strangely still.',
+        },
+        {
+          text: 'Harish Mama had gotten back from his Ambattur warehouse shift barely half an hour earlier. He was sitting at the dining table in a clean cotton vest, rolling his shoulders while nursing a glass of buttermilk. Over by the balcony doorway, Dadi ji sat with a steel plate on her lap, stringing fresh jasmine buds onto a thin cotton thread.',
+        },
+        {
+          text: '“Aaj Monday ko kaise aa gaye, Dev?” Dadi ji asked gently, setting the plate aside and pushing her spectacles up her nose. “Office mein sab theek hai na? Tabiyat toh kharab nahi hai?”',
+        },
+        {
+          text: '“Sab bilkul theek hai, Dadi ji,” Dev said, setting the fruit bag on the sideboard and pulling out a wooden chair across from Harish Mama. He rested his hands on the table for a moment, glancing from his grandmother to his uncle. “Main aaj ek zaroori baat aap dono ko batane aaya hoon—isliye nahi ki permission maang raha hoon, balki isliye ki aap mere parivaar hain, aur aapko sabse pehle pata hona chahiye.”',
+        },
+        {
+          text: 'Harish set his glass down, his brow creasing. “Kya baat hai? Koi transfer ya onsite project mila hai kya?”',
+        },
+        {
+          text: '“Nahi, Mama,” Dev said evenly. “Perungudi mein mere flat ke paas ek chhota sa children’s home hai—Sneha Nilayam. Pichhle char mahine se main wahan Sundays ko jaata raha hoon. Wahan ek chhe saal ki bachchi hai, Swapna. Trust ke funds khatam hone ki wajah se agle mahine woh log sabhi bachchon ko alag-alag state hostels mein bhejne waale hain.”',
+        },
+        {
+          text: 'Dev took a slow breath and met Dadi ji’s eyes. “Maine faisla kiya hai ki main Swapna ko legally adopt karunga.”',
+        },
+        {
+          text: 'For five full seconds, the only sound in the room was the wall clock ticking above the sideboard.',
+        },
+        {
+          text: 'Dadi ji’s fingers froze on the jasmine thread. Harish Mama stared across the table as if he wasn’t sure he had heard right.',
+        },
+        {
+          text: '“Adopt?” Dadi ji repeated, her voice rising—not with her old bitterness, just sudden, startled disbelief. “Dev, tum hosh mein toh ho? Tumhari umar abhi sattayis saal hai! Abhi tumhari khud ki shaadi nahi hui, apni zindagi abhi shuru hi hui hai—aur tum ek chhe saal ki ladki ko god lene ki baat kar rahe ho?!”',
+        },
+        {
+          text: '“Wahi toh main bhi kehne waala tha,” Harish jumped in, leaning forward with real worry creasing his forehead. “Dev, yeh koi khilauna ya do din ki madad nahi hai. Kal ko jab tumhari shaadi hogi, toh kaun si ladki aur uska parivaar ek pehle se adopted bachchi ko accept karega? Aur upar se society mein log kya-kya baatein banayenge—ek akela ladka, bina biwi ke, ek ladki ko ghar laa raha hai! Log seedha ungli uthayenge, bhai!”',
+        },
+        {
+          text: 'Dev let both of them finish without cutting in. When he spoke, his voice was quiet and steady.',
+        },
+        {
+          text: '“Mujhe har ek sawaal ka andaaza hai, Mama,” Dev said calmly. “Aur shaadi ki baat rahi—toh maine pehle hi soch liya hai ki agar meri zindagi mein kabhi koi aayega, toh woh wahi insaan hoga jo Swapna ko poori tarah apna maan sake. Agar koi nahi aata, tab bhi mujhe koi afsos nahi hai. Pichhle kuch mahino mein maine bohot kareeb se dekha hai ki zindagi kitni chhoti hoti hai. Dadaji ke jaane ke baad mujhe samajh aaya ki sirf paise jama karke aur ek khali flat mein baith kar main kisi ka bhala nahi kar raha. Swapna ke paas is duniya mein koi nahi hai—aur mere paas ek chhat, ek steady naukri, aur itni himmat hai ki main uska bhavishya bana sakoon.”',
+        },
+        {
+          text: 'Dadi ji looked down at her lap, letting his words settle. For years, she had watched Dev swallow slights without answering back, clear debts nobody thanked him for, and shoulder bills twice his age. Sitting across from her now, he wasn’t asking anyone to feel sorry for him—he had simply made up his mind.',
+        },
+        {
+          text: 'Harish Mama looked at his nephew for a long moment, then exhaled heavily and rubbed the back of his neck. Instead of arguing further, he glanced over at Dadi ji.',
+        },
+        {
+          text: '“Amma… sach bolun toh Dev ne aaj tak koi bhi faisla bina soche-samjhe nahi liya hai,” Harish said quietly. “Jab main khud apne pairon par khada nahi tha, tab bhi is ladke ne hum sabko sambhala. Agar aaj yeh ek anaath bachchi ko zindagi dena chahta hai, toh hum kaun hote hain iska rasta rokne waale? Society toh tab bhi bolti thi jab main bekaar baitha tha—unke dar se hum achha kaam toh nahi chhod sakte.”',
+        },
+        {
+          text: 'Dadi ji looked up slowly, her eyes shining behind her spectacles. She reached across the corner of the table and rested her hand briefly over Dev’s wrist.',
+        },
+        {
+          text: '“Ek baar us bachchi ko yahan leke aana, Dev,” Dadi ji murmured softly. “Aur jab bhi court ya committee waale parivaar ke baare mein poochein, toh hum dono tumhare saath khade milenge.”',
+        },
+        { type: 'break' },
+        {
+          text: 'Later that night, back in his OMR flat, Dev called Rakesh.',
+        },
+        {
+          text: 'Before Dev had even finished explaining what happened at Sneha Nilayam, Rakesh cut him off with a loud, fierce promise. “Bhai, tu ek kadam aage badha hai toh peeche mat hatna! Main kal hi manager se leave apply karke Friday raat tak Chennai aa raha hoon. Paperwork, home-study prep, lawyer dhoondhna—sab milke karenge. Tu akela nahi hai, samjha?”',
+        },
+        {
+          text: 'True to his word, by Saturday morning Rakesh was sitting on Dev’s living-room sofa with three yellow legal pads, a fresh pot of filter coffee, and a list of family-law contacts—ready to chase down every single form beside him.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch30',
+      number: '30',
+      title: 'Truth in the Rearview Mirror',
+      authorNote:
+        'Chapter 30 of Cold Filter Coffee is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'In Bengaluru, the late-March afternoon sun slanted through the glass windows of Swetha’s fintech office, throwing long bars of light across her desk as she stared at an unread message on her phone.',
+        },
+        {
+          text: 'It was from Rakesh, dropped twenty minutes earlier into their old college group chat—the one Swetha had barely opened in months: “Guys, keep Dev in your prayers for the next few months. He’s initiated formal legal proceedings to adopt a six-year-old girl from an orphanage near his flat in Chennai. Massive step, massive paperwork ahead.”',
+        },
+        {
+          text: 'Swetha read those three lines four times before her fingers went cold against the edge of her desk.',
+        },
+        {
+          text: 'Adopt? A six-year-old girl? Alone?',
+          thoughtTail:
+            'Agar Dev aur Ananya saath hain—agar woh dono November ke baad se ek relationship mein hain—toh Dev akela adoption kyun start karega? Rakesh ne Ananya ka naam tak kyun nahi liya?',
+        },
+        {
+          text: 'At 6:45 PM, without going back to her studio flat first, Swetha flagged down an auto straight to Ananya’s old PG lane in Indiranagar. Her heart thudded uncomfortably against her ribs as she climbed the stairs and knocked on Ananya’s door.',
+        },
+        {
+          text: 'Ananya opened it in a cotton kurti, holding a mug of chai, and froze for half a second when she saw who it was. “Swetha? Tu… achanak yahan?”',
+        },
+        {
+          text: '“Ananya, ek minute andar aa sakti hoon?” Swetha asked, her voice tight.',
+        },
+        {
+          text: 'Inside, Ananya shut the door and turned around, sensing right away that something was wrong. Before she could even pull out a chair, Swetha blurted it out.',
+        },
+        {
+          text: '“Maine abhi Rakesh ka message dekha,” Swetha said quickly, her voice shaking a little. “Dev ek chhe saal ki bachchi ko adopt kar raha hai? Ananya… tum dono ke beech kya chal raha hai? Jab tum us shaadi ke baad Chennai se waapas aayi thi, mujhe laga tum dono ne relationship shuru kar liya hai, isliye main khud beech se hat gayi thi taaki tumhe space mile—par ab Dev akela adoption kyun kar raha hai?”',
+        },
+        {
+          text: 'Ananya stood completely still for two seconds as four months of missing pieces snapped into place. Swetha’s sudden move out of the PG, the clipped replies, the job switch—everything suddenly made painful sense.',
+        },
+        {
+          text: 'Ananya let out a dry, quiet breath and shook her head. “Swetha… Dev aur mere beech kabhi koi relationship shuru hi nahi hua.”',
+        },
+        {
+          text: 'Swetha’s breath caught. “Kya?”',
+        },
+        {
+          text: '“Us din Adyar mein maine Dev ko apni feelings bata di thi,” Ananya said calmly, sitting down on the edge of her bed with no bitterness left in her voice. “Aur Dev ne bohot izzat aur honesty se mana kar diya. Usne kaha uska dil abhi kisi relationship ke liye taiyar nahi hai, aur woh mere saath jhoota waada nahi kar sakta. Main us din thodi toot zaroor gayi thi, isliye chup thi—aur phir jab tu bina kuch pooche usi raat PG chhod kar chali gayi, toh main bilkul akeli pad gayi thi. Ek mahine baad Dev ne khud call karke sorry bola aur hum ab bas achhe dost hain.”',
+        },
+        {
+          text: 'The blood seemed to drain straight out of Swetha’s face.',
+        },
+        {
+          text: 'She stood rooted near the study table, hit by a wave of shame so sharp her eyes stung immediately. She hadn’t just guessed wrong—she had walked out on her closest friend during her lowest weeks out of sheer cowardice and overthinking, and she had pulled away from Dev right when he was carrying the heaviest weight of his life.',
+        },
+        {
+          text: '“I’m so sorry, Ananya,” Swetha whispered, her voice cracking as tears spilled down her cheeks. “Main itni badi bewakoof thi… maine ek baar bhi tujhse seedha poochha nahi, bas apne dimaag mein kahani banakar bhag gayi. Mujhe maaf kar de, please.”',
+        },
+        {
+          text: 'Ananya stood up and pulled her into a warm hug, patting her back gently until Swetha’s breathing steadied. “Chhod ab, Swetha. Jo ho gaya so ho gaya. Par ab Dev ko sach mein kisi aise insaan ki zaroorat hai jo uske saath khada rahe. Yeh single-male adoption case bilkul aasaan nahi hone waala.”',
+        },
+        {
+          text: 'Swetha stepped back and wiped her face with the back of her hand.',
+        },
+        { type: 'break' },
+        {
+          text: 'Three days later, Swetha walked into her manager’s cabin in Bengaluru and placed her resignation letter on the desk—giving up her joining bonus and buying out her notice period without looking back.',
+        },
+        {
+          text: 'By the following Tuesday morning, she stepped off the early train at Chennai Central with two large suitcases and took an auto straight toward OMR. When Dev opened his apartment door at 8:30 AM and stared blankly at Swetha standing in the hallway beside her luggage, she didn’t wait for him to ask.',
+        },
+        {
+          text: '“Pehle meri baat sun lo,” Swetha said quickly, holding tightly onto the handle of her bag. “Mujhe pata hai pichhle kuch mahino mein maine bina wajah doori bana li thi, aur uske liye main dil se sorry hoon, Dev. Par ab main kahin nahi jaa rahi—maine job chhod di hai aur Chennai shift ho gayi hoon. Tum akela yeh court aur adoption ki ladaai nahi ladoge.”',
+        },
+        {
+          text: 'Dev stared at her in quiet shock for a long moment before letting out a slow, grateful breath.',
+        },
+        {
+          text: 'Swetha still felt small inside—convinced she had lost every right to speak about her own feelings after running away for months. Even so, as she rolled her suitcase into the hallway, one thing was clear: whatever fight lay ahead for Dev and Swapna, she wasn’t going anywhere.',
         },
       ],
     },

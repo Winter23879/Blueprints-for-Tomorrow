@@ -1122,7 +1122,7 @@ export const XYZ_NOVEL = {
       number: '15',
       title: 'Chapter 15',
       authorNote:
-        'Chapter 15 of Cold Filter Coffee is up. Thank you for reading—more chapters are on the way.',
+        'Chapter 15 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
         {
           type: 'opening',
@@ -1169,6 +1169,190 @@ export const XYZ_NOVEL = {
         },
         {
           text: 'Dev stayed sitting beside him until the streetlights flickered on down the lane, not knowing how soon twenty-seven would arrive—or how little any of his careful plans would matter once it did.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch16',
+      number: '16',
+      title: 'Chapter 16',
+      authorNote:
+        'Chapter 16 of Cold Filter Coffee is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'As Dev’s twenty-seventh birthday crept closer on the calendar, the quiet life he had put together in Chennai started feeling less like an achievement and more like a room where the windows hadn’t been opened in months.',
+        },
+        {
+          text: 'At Vanguard Cloud, nobody questioned his place anymore. A week earlier, his team had run a messy cross-region failback drill during peak evening traffic without dropping a single transaction, and Karthikeyan actually mentioned his name during the Friday town hall—rare praise from a man who usually treated uptime like basic hygiene. At home, his new flat was neat and easy to live in: warm floor lamps in the living room, fresh groceries in the fridge, and six clay pots on the balcony that looked healthier every week. He didn’t check his bank balance before swiping his card at the pharmacy or the supermarket anymore.',
+        },
+        {
+          text: 'Still, on ordinary Tuesday nights, long after he closed his laptop lid and the refrigerator motor clicked off, Dev sometimes sat at his dining table staring at the blank plaster wall across from him. Everything he had spent his early twenties clawing toward—a steady paycheck, a quiet room of his own, zero debt—was right here. Yet the hollowness hadn’t gone away. It had only learned how to sit quietly beside him.',
+        },
+        { type: 'break' },
+        {
+          text: 'Up in Bengaluru, Ananya wasn’t trying to hide her feelings anymore. Whenever Dev’s name came up—on weekend calls with Rakesh or over dinner in their PG—her voice softened without her even noticing. She kept bookmarks of engineering blog posts and UI performance threads just so she’d have an excuse to ping him on WhatsApp without coming across as needy.',
+        },
+        {
+          text: '“Swetha, kal Dev ne woh article padha jo maine bheja tha—aur neeche apna ek lamba sa note bhi likha,” Ananya said one evening, sitting cross-legged on her bed with a grin she couldn’t quite hold back. “Pehle toh sirf ‘nice’ ya ‘helpful’ likh ke chhod deta tha. Ab lagta hai thoda-thoda baat karne laga hai.”',
+        },
+        {
+          text: 'Swetha, leaning against the window grille with a steel mug of cold coffee in her hands, gave her an easy, practiced smile. “Maine bola tha na, bas thoda time do usko. Dev aise hi slow hai shuruat mein—par ek baar comfortable ho jaaye, toh phir sab kuch share karta hai.”',
+        },
+        {
+          text: '“Haan,” Ananya sighed, pulling a pillow into her lap. “Bas kabhi-kabhi lagta hai main hi zyada soch rahi hoon. Tu usko itne saalon se jaanti hai—sach bata, lagta hai koi chance hai kya?”',
+        },
+        {
+          text: 'Swetha looked down into her mug, at the faint ring of coffee foam clinging to the steel rim. Every time Ananya spoke about Dev with that unguarded hope, Swetha felt herself taking another quiet step back—convincing herself that stepping out of the way was the decent thing to do. If Dev had locked that part of himself away after Nanditha left, maybe someone bright and unbothered like Ananya was what he actually needed.',
+        },
+        {
+          text: 'So Swetha kept her voice light. “Chance kyun nahi hoga? Tu genuinely care karti hai, smart hai, aur uske saath easily baat kar leti hai. Bas jaldi mat kar—use apne hisaab se paas aane de.”',
+        },
+        {
+          text: 'After Ananya turned off the light and fell asleep smiling, Swetha lay awake staring at the dark ceiling fan. It wasn’t just the thought of Dev with someone else that hurt—it was realizing how easily she had begun drifting out of his daily life too, one missed call and one polite excuse at a time.',
+        },
+        {
+          text: 'Down in Chennai, Dev noticed the shorter calls and the missed weekends, though he put it down to Swetha’s new team-lead workload. He had no idea how thin the ice beneath his quiet routine already was.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch17',
+      number: '17',
+      title: 'Chapter 17',
+      authorNote:
+        'Chapter 17 of Cold Filter Coffee is up. Thank you for reading—more chapters are on the way.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'By Tuesday afternoon, the glass conference room on the ninth floor of Vanguard Cloud felt stuffy even with the AC vents humming overhead.',
+        },
+        {
+          text: 'On the wall-mounted TV, the pre-production staging pipeline was throwing red stack traces faster than anyone could scroll. A client sign-off scheduled for five o’clock had stalled dead because two schema-validation modules—handed four days earlier to Meghana and Shravani, two twenty-two-year-old freshers straight out of college—had been pushed straight to the shared branch without unit tests or null checks.',
+        },
+        {
+          text: 'Dev stood near the head of the table with his shirt sleeves rolled past his elbows, his jaw tight. He almost never raised his voice on the floor; usually he just fixed the mess before anyone else noticed. So when his tone cut across the glass room, both girls flinched.',
+        },
+        {
+          text: '“Four days,” Dev said, his voice flat and hard as Meghana and Shravani stood stiffly beside the whiteboard, clutching their spiral notebooks against their chests. “Maine Monday ko hi clearly bola tha ki merge se pehle edge-case tests run karne hain! Bina test kiye seedha main branch mein push karne ka kya matlab hai? Agar yeh client cluster pe chala gaya hota toh poora environment down ho jaata! Is this how you treat production code?”',
+        },
+        {
+          text: 'Both girls had moved to Chennai from Andhra Pradesh only a month ago. They understood Hindi well enough for every word to sting, even when their own replies came out shaky under pressure. Meghana stared at her shoes, blinking fast as she whispered, “Sorry, Dev anna…” while Shravani’s fingers tightened around her pen until her knuckles went white.',
+        },
+        {
+          text: 'Dev exhaled sharply through his nose and pressed two fingers to his temple as he turned back to the screen. Right then, his phone buzzed against the laminate table.',
+        },
+        {
+          text: 'Rakesh’s name flashed across the display at 2:15 PM. Dev’s stomach tightened instantly. Rakesh didn’t call in the middle of a dispatch afternoon unless something had gone badly wrong.',
+        },
+        {
+          text: '“One second,” Dev told Vikram, raising a hand before stepping out into the quiet corridor by the fire stairwell and swiping green. “Haan, Rakesh? Sab theek hai na?”',
+        },
+        {
+          text: 'For two seconds, there was only ragged, wet breathing on the other end—someone trying hard not to break down in public. Then Rakesh’s voice tore open, thick and unrecognizable. “Dev… bhai, jaldi aa ja. Papa… Papa ko dopahar mein achanak massive heart attack aaya. Hum hospital leke aaye… par doctors ne abhi bola ki woh nahi rahe, Dev. Sab khatam ho gaya, bhai…”',
+        },
+        {
+          text: 'Dev’s grip locked around the phone. Whatever irritation he’d felt in the conference room vanished cleanly, leaving his chest cold and hollow. He leaned one shoulder against the painted concrete wall and shut his eyes for a beat so his voice wouldn’t shake. “Rakesh, sambhal khud ko. Main abhi nikal raha hoon. Hospital ka naam bhej, main seedha wahan aa raha hoon.”',
+        },
+        {
+          text: 'He hung up, stepped back into the conference room for thirty seconds, and looked straight at Vikram. “Vikram, ek urgent family emergency aa gayi hai—mujhe ek hafte ke liye hometown jaana padega. Rollback the last two commits, stabilize staging, aur client ko main shaam tak call karke forty-eight hours ka extension maang loonga. Team sambhal lena.”',
+        },
+        {
+          text: 'Before anyone could ask what happened, Dev grabbed his backpack off his chair and headed straight for the elevator.',
+        },
+        { type: 'break' },
+        {
+          text: 'He reached Rakesh’s hometown by late evening—just in time to stand beside his best friend outside the hospital mortuary and sit in the front seat of the ambulance as it carried Rakesh’s father home for the last time. Inside the house, agarbatti smoke hung thick over quiet, exhausted weeping. Swetha arrived early the next morning on an overnight bus from Bengaluru, her eyes red from crying all night, and stayed four full days. She sat on the floor beside Rakesh’s mother holding her hand, made sure tea and water kept reaching the relatives in the courtyard, and silently pushed a plate of rice toward Dev whenever she caught him skipping dinner to take late-night client calls.',
+        },
+        {
+          text: 'On the fourth evening, just before getting into the cab back to the bus stand so she wouldn’t miss a morning release in Bengaluru, Swetha stopped by the front gate where Dev stood alone in the warm dusk.',
+        },
+        {
+          text: '“Dev,” Swetha said quietly, every bit of her usual teasing gone. “Rakesh ko dekh ke ajeeb lag raha hai, na? Kal tak sabse zyada shor wahi machaata tha, aur aaj…” She looked down at her purse straps before meeting his eyes. “Tu bhi chaar din se sab sambhal raha hai, par apna dhyaan rakhna. Agar tu khud thak ke baith gaya na, toh is waqt Rakesh ke paas jo ek sahara hai, woh bhi hil jayega.”',
+        },
+        {
+          text: 'Dev gave a tired nod, looking out toward the dusty lane. “Tu safe pahunchna, Swetha. Aur kaam ka zyada load mat lena. Main hoon yahan jab tak Rakesh thoda sambhal nahi jaata.”',
+        },
+        {
+          text: '“Theek hai,” she murmured, letting out a shaky breath before climbing into the cab and raising a hand briefly through the back window.',
+        },
+        {
+          text: 'For seven days, Dev stayed through the cremation, the asthi rituals, and the quiet afternoons when the house felt too large after the relatives thinned out—logging in past midnight on his hotspot to keep his pod’s release moving and talking directly to the client to secure extra time.',
+        },
+        {
+          text: 'On the fifth afternoon, while Dev sat on the stone steps outside Rakesh’s verandah watching sparrows peck near the gate, Karthikeyan called.',
+        },
+        {
+          text: '“Dev, how is your friend holding up?” Karthikeyan asked gently, unhurried as always. “Take another week if you need it—I’ve already asked HR not to touch your leave balance.”',
+        },
+        {
+          text: '“Thank you, Karthik sir. Do din aur, phir main wapas aa jaunga,” Dev said, leaning his head back against the pillar.',
+        },
+        {
+          text: 'Karthikeyan paused for a second before shifting to work. “Good. Also, I went through Tuesday’s incident log. Those two interns—Meghana and Shravani—caused a completely avoidable mess. HR wants to terminate their internship immediately with a red remark on their completion letters. Since it was your module, I’m signing off on it today.”',
+        },
+        {
+          text: 'Dev looked down at the sunlit courtyard for a few seconds. “Sir, unka pehla month hai, aur unhone galti dar ke maare chhupayi thi, jaan-boojh ke nahi ki. Agar certificate pe red mark lag gaya toh unka career shuru hone se pehle hi ruk jayega. Give them one more chance under me—if they slip again, main khud nahi rokunga.”',
+        },
+        {
+          text: 'There was a brief silence on the line before Karthikeyan exhaled. “If anyone else asked, I’d refuse, Dev. Since it’s you—fine. One chance. Keep them close.”',
+        },
+        {
+          text: 'That night, after the last relatives left and the street outside went quiet, Dev and Rakesh sat together on the dark terrace under an open sky. Neither of them spoke for twenty minutes. Then Rakesh’s shoulders gave a sudden jerk, and he buried his face in his hands—all the crying he had held back in front of his mother finally spilling out. Dev didn’t say anything useless; he just sat closer and kept a steady hand on Rakesh’s back until the shaking slowed and Rakesh went downstairs to sleep.',
+        },
+        {
+          type: 'monologue',
+          text: 'Left alone on the parapet with the cool night air on his face, Dev stared out at the dark treetops. A man goes to sleep assuming he has ten more years of ordinary mornings waiting for him, and by evening he’s gone. Time doesn’t wait for anyone to finish fixing their life, and it never gives back a single wasted year. Watching Rakesh lose his father—and remembering how slowly Ramana Dadaji walked to the verandah now—made Dev feel, for the first time in a long while, how foolish it was to spend an entire life hiding behind clean code and closed doors.',
+        },
+        { type: 'break' },
+        {
+          text: 'Two days later, after the seventh-day prayers were done and Rakesh’s cousins arrived to stay with his mother for a few weeks, Dev caught the evening train back to Chennai.',
+        },
+        {
+          text: 'The next morning at Vanguard Cloud, Dev walked onto the ninth floor looking thinner and quieter than when he’d left. Across the bay, Meghana and Shravani sat stiffly at their desks, eyes dark from poor sleep, barely touching their coffee as they pounded out unit tests—convinced their carelessness had wrecked the client demo. Neither of them knew Dev had called Karthikeyan from a funeral to save their internships; only Priya, sitting near Karthikeyan’s desk, had caught the end of that call.',
+        },
+        {
+          text: 'Around noon, Dev stopped briefly behind their chairs. “Meghana, Shravani—shaam ko 6 baje, shift ke baad mere cabin ke paas rukna.”',
+        },
+        {
+          text: 'He walked away without another word. Both girls stared at each other, the color draining straight out of their faces. All afternoon, they sat with damp palms, whispering sideways whenever Slack pinged—“Confirm fire chestunnaru anukunta… certificate kuda pothundemo”—counting down every minute to six.',
+        },
+        {
+          text: 'At 6:05 PM, they knocked softly on Dev’s glass door. Dev picked up his ID badge, took one look at their terrified faces, and softened slightly. “Come. Cafeteria ki veldham.”',
+        },
+        {
+          text: 'Down in the nearly empty eighth-floor cafeteria, Dev ordered two cold coffees and a plate of hot samosas, sliding the tray between them before pulling out a chair.',
+        },
+        {
+          text: '“Mundhu tinaandi,” Dev said quietly in Telugu, every trace of Tuesday’s anger gone. “Nenu Tuesday ala arichinanduku sorry. Aa roju deadline pressure ekkuva unde, naa personal call kuda oka shock ichindi—kaani mee meedha ala gattiga aravadam naa thappe.”',
+        },
+        {
+          text: 'Meghana and Shravani blinked at him for two full seconds before Shravani’s eyes filled up. “Ledhu anna… thappu maadhe,” she whispered, wiping her cheek quickly with the back of her hand. “Memu test cheyakunda merge chesam. Sorry anna, please…”',
+        },
+        {
+          text: '“It’s okay,” Dev said gently, pulling a paper napkin closer and sketching a quick box diagram with his pen to walk them through why schema checks had broken the downstream job. Twenty minutes later, by the time the glasses were empty, the stiffness in their shoulders was finally gone—and both girls walked out feeling lighter, safer, and genuinely determined not to let him down again.',
+        },
+        {
+          text: 'Near the elevators, Priya caught up with them, her bag already slung over one shoulder. “Listen carefully to Dev and learn everything you can from him,” she told them with a quiet half-smile. “Karthik sir had already signed your termination papers last week. You’re only still here because Dev called from his friend’s father’s funeral and asked for one more chance for you two.”',
+        },
+        {
+          text: 'Meghana and Shravani stopped dead by the lift doors, glancing back down the empty bay toward Dev’s cabin.',
+        },
+        { type: 'break' },
+        {
+          text: 'Back in his OMR flat that night, the silence felt heavier than usual. Dev washed his face at the sink, sat on the edge of his bed, and opened his phone to check if Rakesh had eaten dinner.',
+        },
+        {
+          text: 'Before he could type a word, an incoming call lit up the screen—not Rakesh, and not Swetha. It was the landline from his grandfather’s house.',
+        },
+        {
+          text: 'Dev swiped immediately. “Hello? Dadaji?”',
+        },
+        {
+          text: 'It wasn’t Ramana Dadaji. It was Dadi ji, her voice tight, breathless, and sharp with panic. “Dev… jaldi aa jaao. Tumhare Dadaji ko achanak saans lene mein takleef aur seene mein dard shuru ho gaya hai. Hum log abhi unhe hospital le ja rahe hain.”',
+        },
+        {
+          text: 'Dev’s pulse slammed hard against his ribs. Grabbing his keys and wallet off the side table, he locked the flat behind him and ran down the stairs into the humid night—before the week had even given him time to catch his breath.',
         },
       ],
     },

@@ -1687,7 +1687,7 @@ export const XYZ_NOVEL = {
       number: '21',
       title: 'Chapter 21',
       authorNote:
-        'Chapter 21 of Cold Filter Coffee is up. Thank you for reading—more chapters are on the way.',
+        'Chapter 21 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
         {
           type: 'opening',
@@ -1763,6 +1763,184 @@ export const XYZ_NOVEL = {
         },
         {
           text: '“Hamesha,” Swetha said quietly, turning back to her monitor before Ananya could catch the shine in her eyes—wondering how much further back she would have to step once next month arrived.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch22',
+      number: '22',
+      title: 'Chapter 22',
+      authorNote:
+        'Chapter 22 of Cold Filter Coffee is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'By mid-November, Chennai’s evening sky began packing heavy slate clouds that smelled of wet tar and crushed neem leaves before the rain even hit the street.',
+        },
+        {
+          text: 'On a damp Tuesday evening around 6:50 PM, Dev stepped off the MTC bus at Perungudi just as the first fat drops started drumming on the tin roof of Murugan uncle’s coffee bunk. He hadn’t brought an umbrella—he almost never did—so he ducked under the wide banyan canopy and stood by the wooden counter while Murugan uncle lit a small kerosene lamp against the early gloom.',
+        },
+        {
+          text: '“Aaj toh jamke baarish aayegi, Dev,” Murugan uncle said, passing over a steaming brass tumbler inside its dabarah. “Yahan ruk jaao, paanch minute mein tez ho jayegi.”',
+        },
+        {
+          text: 'Dev leaned against the edge of the low wooden bench, blowing across the hot coffee as the rain thickened into a steady grey curtain across the road. Beside him, Swapna sat with both knees pulled up under her chin, wearing a bright yellow raincoat a size too big for her and swinging her scuffed sandals slowly.',
+        },
+        {
+          text: '“Dev, kya tumhe bhi baarish mein bheegna achha lagta hai?” she asked, resting her cheek against her sleeve while raindrops rattled hard on the tin shed overhead.',
+        },
+        {
+          text: '“Jab ghar jaane ki jaldi hoti hai, tab nahi,” Dev said with a small smile, taking a careful sip. “Par aaj toh rukna hi padega.”',
+        },
+        {
+          text: '“Mujhe toh achha lagta hai,” Swapna said simply, watching muddy puddles widen along the curb. “Amma kehti hain jab baarish aati hai toh aasmaan apna gussa dho deta hai.”',
+        },
+        {
+          text: 'Dev looked down at her, caught by how matter-of-fact she sounded. “Tumhari Amma ne aisa kyun kaha?”',
+        },
+        {
+          text: 'Swapna tilted her head and drew slow lines on the damp wood with one finger. “Lakshmi Amma. Unhone bataya tha jab main bilkul chhoti thi toh bohot roti thi… phir jab main yahan aayi toh unhone padhna aur hasna sikhaya. Par ab unke ghutnon mein dard rehta hai.”',
+        },
+        {
+          text: 'Dev didn’t push further. A six-year-old shouldn’t have to carry heavy questions on a rainy evening. “Phir toh tumhe unki baat maanni chahiye, taaki unhe zyada daudna na pade.”',
+        },
+        {
+          text: '“Main maanti hoon,” Swapna said, puffing out her cheeks slightly. “Bas kabhi-kabhi bhool jaati hoon.”',
+        },
+        {
+          text: 'Twenty minutes later, when the downpour thinned to a light drizzle, Dev finished his coffee, nodded politely to Lakshmi Amma as she walked up to the corner with a black umbrella for Swapna, and took the rest of the road home to his OMR flat—feeling steadier than he had all month.',
+        },
+        { type: 'break' },
+        {
+          text: 'That Sunday morning at the old colony house brought another small surprise. Harish Mama was wearing pressed trousers and a clean shirt when Dev walked through the gate at ten-fifteen. Through Suresh Mama’s contact, he had cleared the first interview for a warehouse coordinator job in Ambattur and was waiting on document verification.',
+        },
+        {
+          text: '“Pehli baar kisi interview waale ne bola ki time ka paaband lagta hoon,” Harish said with a wry, slightly awkward grin from the dining chair while Dadi ji ladled hot idlis onto their plates. “Babuji hote toh kehte—der se hi sahi, par akal toh aayi.”',
+        },
+        {
+          text: 'Dadi ji paused beside the stove for half a second before setting the steel plate gently in front of Dev. “Akal aane mein waqt lagta hai, Harish. Bas ab peeche mat mudna.”',
+        },
+        {
+          text: 'Dev ate quietly, watching the two of them speak without snapping for once—and for the first time since the hospital corridor, he felt some of the old tension in his shoulders loosen.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch23',
+      number: '23',
+      title: 'Chapter 23',
+      authorNote:
+        'Chapter 23 of Cold Filter Coffee is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'In Bengaluru, Ananya had been counting the days to the last week of November for over a month.',
+        },
+        {
+          text: 'Her cousin’s wedding in Chennai gave her the cleanest excuse she could ask for—a chance to sit across from Dev in person, without a phone screen, a group call, or a crowded house of mourning relatives between them.',
+        },
+        {
+          text: 'On Friday afternoon, as soon as her shift wrapped up, Ananya packed a small cabin bag in their PG room while Swetha sat quietly by the desk, folding a dupatta along the same crease twice.',
+        },
+        {
+          text: '“Swetha,” Ananya said, zipping the bag and glancing up with a mix of nerves and excitement. “Kal subah Chennai pahunch jaungi. Shaadi ke functions shaam ko hain—agar dopahar mein Dev free hua toh main usse milne waali hoon.”',
+        },
+        {
+          text: 'Swetha nodded once, keeping her voice smooth even as her throat tightened. “All the best, Ananya. Bas khud pe zyada pressure mat daalna—jo dil mein hai, aaram se bol dena.”',
+        },
+        {
+          text: '“Haan,” Ananya smiled, stepping over to give Swetha a quick hug before turning in early. She genuinely thought Swetha was cheering her on.',
+        },
+        { type: 'break' },
+        {
+          text: 'On Saturday afternoon in Chennai, Ananya stepped out of an auto outside a quiet garden cafe in Adyar after finishing her morning wedding errands. She wore a simple sage-green salwar suit, her palms slightly damp as she spotted Dev walking in through the wooden gate with his usual unhurried stride.',
+        },
+        {
+          text: '“Hi, Ananya,” Dev said warmly, pulling out the chair opposite her. “Shaadi ki taiyari kaisi chal rahi hai? Swetha nahi aayi?”',
+        },
+        {
+          text: '“Nahi, uska weekend deployment tha,” Ananya said, wrapping both hands around her cold coffee glass so he wouldn’t notice them fidgeting. For the first ten minutes, they talked easily about Bengaluru traffic, sprint headaches, and how Dadi ji was doing.',
+        },
+        {
+          text: 'Then the conversation hit a brief quiet patch, and Ananya’s pulse jumped. Before she could talk herself out of it, she looked straight across the table.',
+        },
+        {
+          text: '“Dev… main aaj tumse ek personal baat karne ke liye hi thoda jaldi aayi thi,” she began softly, steadying her voice even as her fingers tightened around the glass. “Jab main Chennai aayi thi Dadaji ke waqt… maine tumhe bohot paas se dekha. Har mushkil mein tum itne calm, responsible aur genuine rehte ho. Pehle lagta tha bas achhe dost hain… par ab mujhe lagta hai main tumhe sach mein pasand karne lagi hoon, Dev. Pyaar karne lagi hoon. Mujhe pata hai tum apne past ki wajah se door rehte ho, aur main koi jaldi nahi kar rahi—bas chahti thi ki tumhe pata ho ki koi tumhare saath khada rehna chahta hai.”',
+        },
+        {
+          text: 'Dev sat still for two seconds without looking away. There wasn’t a flicker of awkwardness or pity on his face—only quiet, honest attention.',
+        },
+        {
+          text: '“Ananya,” Dev said gently, keeping his voice low so it wouldn’t sound harsh. “Jo tumne abhi kaha, main uski bahut izzat karta hoon. Tum sach mein ek bahut achhi insaan ho—aur jo tum feel kar rahi ho, woh bilkul asli hai.”',
+        },
+        {
+          text: 'Ananya’s breath caught slightly before he went on.',
+        },
+        {
+          text: '“Par main tumhare saath galat nahi kar sakta,” Dev said quietly, meeting her eyes straight on. “Mera dimaag aur dil abhi itna band pada hai ki main kisi ko woh waqt aur sukoon nahi de paunga jiski tum haqdar ho. Agar main abhi haan keh doon, toh woh sirf tumhe latka ke rakhna hoga—aur tumhare saath na-insaafi hogi. Tum kisi aise ko deserve karti ho jo poori tarah present ho. Main abhi us jagah par nahi hoon.”',
+        },
+        {
+          text: 'Silence settled over their small corner table. Ananya’s eyes stung, her throat tight as the gentleness in his voice made it clear there wasn’t any room left to bargain—it was a clean, honest no.',
+        },
+        {
+          text: '“Samajh gayi, Dev,” Ananya whispered, forcing a small smile as she reached for her sling bag. “Tumne kam se kam jhoot nahi bola. Sorry agar maine awkward kar diya.”',
+        },
+        {
+          text: '“Bilkul awkward nahi kiya,” Dev said firmly, standing up as she rose. “Tumhari honesty ke liye main hamesha tumhari izzat karunga. Shaadi enjoy karo—aur kal safe jaana.”',
+        },
+        {
+          text: 'Ananya nodded once, stepped back out into the bright afternoon heat, and climbed into a cab—staring blindly out at the Adyar trees as the wedding venue grew closer.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch24',
+      number: '24',
+      title: 'Chapter 24',
+      authorNote:
+        'Chapter 24 of Cold Filter Coffee is up. Thank you for reading—more chapters are on the way.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'The Sunday afternoon flight from Chennai to Bengaluru took barely fifty minutes, yet Ananya’s seat felt smaller with every mile.',
+        },
+        {
+          text: 'She leaned her forehead against the cool plastic window frame, staring down at dry patchwork fields and thin highway lines. Her sage-green suit sat neatly folded inside her cabin bag overhead, while Dev’s calm sentence from the Adyar cafe kept replaying word for word: “Tum kisi aise ko deserve karti ho jo poori tarah present ho. Main abhi us jagah par nahi hoon.”',
+        },
+        {
+          text: 'If he had brushed her off rudely, she could have been angry. Because he had been gentle and completely honest, there was nothing to fight against—only a dull ache that wouldn’t lift.',
+        },
+        { type: 'break' },
+        {
+          text: 'When Ananya unlocked their Bengaluru PG room around 6:30 PM, Swetha was sitting on the edge of her bed with a packed duffel bag beside her feet and a folded rental agreement on the desk.',
+        },
+        {
+          text: '“Aa gayi tu?” Swetha asked, looking up fast with a smile that didn’t reach her eyes. “Shaadi kaisi rahi? Aur… Dev se mili?”',
+        },
+        {
+          text: 'Ananya stopped near the doorway, her knuckles white around the trolley handle. Her throat felt dry, and she knew one wrong question would make her cry right there in front of Swetha—especially after how cheerfully Swetha had sent her off two days ago.',
+        },
+        {
+          text: '“Haan, shaadi achhi thi,” Ananya murmured, rolling her suitcase straight past the bed toward the cupboard so Swetha wouldn’t see her face. “Aur Dev se bhi mili… bas woh kaam aur ghar ke chakkar mein kaafi busy tha. Main thak gayi hoon, Swetha, thodi der so jaati hoon.”',
+        },
+        {
+          text: 'Swetha watched Ananya pull the thin blanket over her shoulder without even changing out of her jeans, and jumped straight to the wrong conclusion—assuming either that Ananya had confessed and needed privacy to nurse new awkwardness, or that Dev and Ananya were figuring something out privately and didn’t need a third person hovering around.',
+        },
+        {
+          text: '“Theek hai, tu so ja,” Swetha said quietly, picking up her duffel strap. “Waise bhi mujhe tujhe batana tha—office ke paas ek single studio flat khaali mila hai, toh main aaj hi shift ho rahi hoon. Tujhe bhi apna space mil jayega, aur mera commute aadha ho jayega.”',
+        },
+        {
+          text: 'Ananya blinked against the pillow, caught off guard by how sudden it was, yet too wrung out to argue. “Aaj hi? Itni jaldi?”',
+        },
+        {
+          text: '“Haan, advance kal hi de diya tha,” Swetha lied smoothly, lifting a hand in a quick goodbye before pulling the PG door shut behind her.',
+        },
+        {
+          text: 'Left alone in the quiet room for the first time in over a year, Ananya stared across the floor at Swetha’s stripped mattress—and finally let herself cry into the pillow without making a sound.',
+        },
+        { type: 'break' },
+        {
+          text: 'Over the next three weeks, Ananya carried the quiet on her own. At work she showed up on time, shipped her UI tasks cleanly, and laughed at the right places during team lunches—then went back every evening to an empty PG room where nobody knocked with hot tea or dragged her out for pani puri when her mood sank. Swetha sent brief, polite WhatsApp check-ins every few days before disappearing back into her own routine, leaving Ananya completely alone through her worst weeks while the gap between them widened without a single argument.',
         },
       ],
     },

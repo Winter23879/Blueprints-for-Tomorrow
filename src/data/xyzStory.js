@@ -1221,7 +1221,7 @@ export const XYZ_NOVEL = {
       number: '17',
       title: 'Chapter 17',
       authorNote:
-        'Chapter 17 of Cold Filter Coffee is up. Thank you for reading—more chapters are on the way.',
+        'Chapter 17 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
         {
           type: 'opening',
@@ -1353,6 +1353,416 @@ export const XYZ_NOVEL = {
         },
         {
           text: 'Dev’s pulse slammed hard against his ribs. Grabbing his keys and wallet off the side table, he locked the flat behind him and ran down the stairs into the humid night—before the week had even given him time to catch his breath.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch18',
+      number: '18',
+      title: 'Chapter 18',
+      authorNote:
+        'Chapter 18 of Cold Filter Coffee is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'At 9:40 PM, traffic along OMR barely crawled. Red brake lights stretched ahead of Dev’s cab for half a kilometer while the driver kept tapping his horn at a stalled tanker.',
+        },
+        {
+          text: 'In the back seat, Dev held his phone with both hands, staring at the route line without really taking in the road names. Barely two weeks ago, he had stood beside Rakesh outside a hospital mortuary. Every distant ambulance siren behind them made his stomach drop a little lower.',
+        },
+        {
+          type: 'monologue',
+          text: 'Dadaji is fine, he kept telling himself, pressing his thumb hard against his knee to steady his hand. Eighty-six, yes—but his BP was normal on Sunday. He finished his porridge. He walked out to the verandah on his own.',
+        },
+        {
+          text: 'When he finally reached the cardiac emergency block—the hospital his ₹1.5 lakh medical fixed deposit had been parked for—Dadi ji was sitting on a blue plastic bench outside the observation bay, her cotton shawl pulled tight over her shoulders and her glasses sitting crooked on her nose. Harish Mama stood a few feet away near the water cooler, hands shoved deep into his pockets, unusually quiet.',
+        },
+        {
+          text: 'Dev hurried up the corridor, still catching his breath. “Dadi ji? Doctor ne kya bola? Dadaji abhi kahan hain?”',
+        },
+        {
+          text: 'Dadi ji looked up at him, her eyes red and wide with panic. “Andar observation bed pe hain. Raat ko achanak saans phoolne lagi thi aur seene mein dard utha. Jab tak hum auto pakad ke laaye, tab tak haalat bigad chuki thi.”',
+        },
+        {
+          text: 'A few minutes later, a senior resident walked out of the glass doors, pulling his mask down under his chin with a clipboard tucked under one arm. Dev stepped up at once. “Doctor, how is my grandfather? Is he out of danger?”',
+        },
+        {
+          text: 'The doctor looked at Dev’s face for a second, then gave a calm, measured nod. “His oxygen saturation and cardiac markers settled after nebulization and initial meds. At eighty-six, any breathing episode looks scary, so we’ll keep him overnight for observation. Right now, his vitals are stable. Unless something unexpected turns up, he’s resting comfortably.”',
+        },
+        {
+          text: 'Dev let out a breath he felt like he’d been holding since locking his front door. “Can I see him for a minute?”',
+        },
+        {
+          text: '“Just two minutes, quietly,” the doctor said. “He’s drifting off.”',
+        },
+        { type: 'break' },
+        {
+          text: 'Inside the dim observation bay, Ramana Dadaji lay propped against two pillows with a thin oxygen tube beneath his nose, his chest rising slowly and evenly. For someone who had come in gasping an hour earlier, his face looked surprisingly calm—no frown lines, no restlessness.',
+        },
+        {
+          text: 'Dev pulled a steel stool close to the bed and rested his fingers lightly over his grandfather’s warm, papery hand. Ramana Dadaji’s eyelids fluttered open for a second. He knew who it was right away; the corner of his mouth lifted faintly before his eyes slipped shut again.',
+        },
+        {
+          text: '“So jaaiye, Dadaji,” Dev whispered, resting his forehead briefly against the cold metal rail. “Main yahin baitha hoon.”',
+        },
+        {
+          text: 'He stayed on that stool all night, watching the green line climb and dip across the monitor—beep, beep, beep—until the night nurse walked past around three and remarked that the old man was sleeping soundly. Around 3:30 AM, Dev leaned his head back against the partition for a few minutes with his eyes shut, lulled by that steady electronic rhythm.',
+        },
+        {
+          text: 'At 4:50 AM, the monitor didn’t even scream. The nurse passing outside the glass paused, frowned at a sudden flat line on the central screen, and pushed the door open fast.',
+        },
+        {
+          text: 'Dev was already on his feet before she touched Ramana Dadaji’s wrist.',
+        },
+        {
+          text: 'The duty doctor came in seconds later, checked pulse, pupils, and stethoscope, then stepped back slowly from the bed. “I’m very sorry,” he said softly. “He passed away quietly in his sleep a few minutes ago. No struggle, no pain—his heart just gave out.”',
+        },
+        {
+          text: 'The ward around them seemed to go completely still.',
+        },
+        {
+          text: 'Dev stood by the bed looking down at his grandfather’s face. Nothing looked twisted or pained—just an eighty-six-year-old man who had spent his life working, kept a kind word for his grandson when no one else did, and slipped out before sunrise without troubling anyone.',
+        },
+        {
+          text: 'Inside Dev’s chest, though, something gave way all at once. Rakesh had lost a father in his fifties; Dev had just lost the one person who had never let him feel like a stranger in his own family.',
+        },
+        { type: 'break' },
+        {
+          text: 'When Dev walked back into the corridor to tell Dadi ji and Harish Mama, the grief didn’t pull them together—it cracked right along the oldest lines in the house.',
+        },
+        {
+          text: 'Harish sank back against the wall, staring blankly at his shoes without a word. Dadi ji’s tears, though, hardened into sharp, trembling anger the moment she looked at Dev.',
+        },
+        {
+          text: '“Ab bada ghar aur bada paisa aa gaya hai toh kya hua?!” her voice broke across the empty corridor, wet and bitter. “Pichhle kuch saalon se tumne apni alag duniya bana li thi—bas Sunday ko aana-jaana, jaise koi formality ho! Agar pehle jaisa ghar mein rehte toh unki saans ki takleef waqt pe dikhti! Ab baith ke rone ka kya faayda?!”',
+        },
+        {
+          text: 'Dev didn’t answer. He didn’t bring up the ₹3.4 lakh loan he’d paid off, the ₹1.5 lakh medical FD sitting in their names, or all the mornings he had boiled ginger tea while swallowing every taunt in silence. Standing under the harsh corridor tube light with his eyes burning, he just gave a small, quiet nod—because when people break, they swing at whoever is standing closest.',
+        },
+        {
+          text: 'By sunrise, as the formalities began to take Ramana Dadaji home, Dev knew without needing to say it aloud that whatever thin thread had kept him tied to his old life had finally snapped.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch19',
+      number: '19',
+      title: 'Chapter 19',
+      authorNote:
+        'Chapter 19 of Cold Filter Coffee is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'Morning arrived not with relief, but with the smell of floor cleaner and the clatter of staplers at the hospital billing desk.',
+        },
+        {
+          text: 'At 5:15 AM, while Dadi ji sat numb on the waiting bench staring at the ward doors, Dev stood alone at the ground-floor counter. His eyes stung from zero sleep, yet his hand stayed steady as he tapped into the medical fixed deposit—clearing the overnight observation charges, oxygen, and mortuary release papers before a single receipt could reach Dadi ji or Harish Mama.',
+        },
+        {
+          text: '“Sign here, sir. Ambulance bay is behind Gate 2,” the clerk said without looking up, sliding the stamped sheet under the glass.',
+        },
+        {
+          text: 'Outside in the parking lot, Harish Mama stood leaning against a concrete pillar, his eyes bloodshot and his jaw clenched so tight a muscle jumped near his ear. When Dev walked over with the folder, Harish looked at the papers, let out a bitter sound that broke halfway into a sob, and hit the pillar once with his open palm.',
+        },
+        {
+          text: '“Poori zindagi ek din bhi chain se nahi baithe,” Harish muttered, his voice thick and hoarse. “Aur ab jab thoda aaram milne waala tha… bina kuch bole chale gaye.”',
+        },
+        {
+          text: 'Before Dev could say anything, Harish turned toward the main gate and walked off down the street toward a shuttered wine shop—already looking for a place that opened early—before the ambulance even backed into the bay.',
+        },
+        { type: 'break' },
+        {
+          text: 'By 6:45 AM, the white ambulance turned into their narrow colony lane with its beacon off, leaving only the low rattle of its diesel engine between the compound walls. Neighbors were already standing by their gates in quiet clusters. Within half an hour, the street filled with noise and errands.',
+        },
+        {
+          text: 'Dev stood near the gate with his phone pressed to his ear, calling relatives in Nellore, Gudur, and Tirupati one by one—repeating the same three sentences until his throat tasted like dust—while waving tent workers into place. By eight-thirty, men were hammering iron poles into the asphalt for a white shamiana, stacking plastic chairs, and setting up a glass-topped freezer box in the middle of the front room.',
+        },
+        {
+          text: 'When the attendants lifted Ramana Dadaji onto the illuminated ice bed inside the glass box, the house broke into sharp, overlapping wails. Dadi ji sank to the floor beside it, pressing both palms against the cold acrylic lid while neighbor women held her shoulders.',
+        },
+        {
+          text: 'Around ten, Dev stepped out onto the road to make the two calls he had been putting off. Rakesh picked up on the first ring from his own hometown, just past his father’s tenth-day rituals. His voice tightened at once. “Main shaam ki train pakad ke subah tak pahunchta hoon, Dev. Akela mat reh wahan.” Minutes later, Swetha’s voice shook on the line from Bengaluru; she booked an afternoon flight on the spot, and Ananya—watching Swetha fumble with her suitcase zipper—insisted on flying down with her to help.',
+        },
+        {
+          text: 'All day and through the night, the house never emptied. Relatives came in waves, laying jasmine and marigold garlands over the glass lid until Ramana Dadaji’s calm face lay framed in white and orange flowers. Behind the house, Suresh Mama from Tirupati and Madhavi Chachi from Gudur argued in low voices with the local cooks over aluminum drums of rice, sambar, and buttermilk for more than a hundred visitors.',
+        },
+        {
+          text: 'Out under the shamiana, older men and retired colleagues from Nellore spoke softly over paper cups of tea.',
+        },
+        {
+          text: '“Ramana jaisa self-made aadmi aajkal kahan milta hai,” an old retired lecturer told Suresh Mama, shaking his head. “Unke maa-baap ke ghar mein ek kitaab tak nahi thi. Apni mehnat se padh ke Nellore ke sabse bade college mein senior lecturer bane. Kamiyan sab mein hoti hain, par unhone zero se sab khada kiya.”',
+        },
+        {
+          text: '“Sahi kaha, Master garu,” Suresh Mama sighed, glancing toward the front door. “Do bachchon ko paala—Lakshmi bechari accident mein chali gayi, aur beta Harish… aaj aadhi umar ka hoke bhi bina naukri ke baitha hai. Ramana ne aakhri saans tak sabka bojh uthaya. Aur dekho—jaane ke baad bhi unki pension ka aadha hissa Sarala ko milta rahega. Marne ke baad bhi ghar chala ke gaye hain.”',
+        },
+        {
+          text: 'Harish Mama, who had wandered back late that afternoon smelling sharply of cheap brandy, caught the last line from the doorway. His grief curdled straight into noise. When a young cousin bumped a crate of water bottles near the step, Harish snapped across the hall, “Aankhein phoot gayi hain kya?! Ghar mein laash padi hai aur yahan mela laga rakha hai!”',
+        },
+        {
+          text: 'Dev stepped between them before anyone could reply, setting a firm hand on Harish’s shoulder and guiding him toward the bedroom. “Mama, sab log humare dukh mein hi aaye hain. Thoda paani pi ke andar baith jaaiye—bahar ka sab main aur Suresh Mama dekh rahe hain.”',
+        },
+        {
+          text: 'Harish glared at him for two seconds, chest heaving, eyes red—looking for a fight and finding nothing to push against in Dev’s tired, steady gaze. Swearing softly under his breath, Harish dropped onto the cot inside and covered his face.',
+        },
+        { type: 'break' },
+        {
+          text: 'Early the next morning, Rakesh walked up straight from Central station and pulled Dev into a tight, silent hug near the gate. By noon, Swetha and Ananya came down the lane in plain cotton kurtis.',
+        },
+        {
+          text: 'Seeing Rakesh standing by the verandah with dark hollows under his eyes—not even two weeks after losing his own father—Swetha went straight to him first, resting a hand on his forearm. “Rakesh, tu khud abhi sambhla nahi hai, aur raat bhar train mein aa gaya? Apni tabiyat ka bhi thoda dhyan rakh.”',
+        },
+        {
+          text: 'Rakesh managed a small, tired grin. “Do hafte pehle jab mera sab kuch bikhra tha, tab Dev sab chhod ke mere saath khada tha, Swetha. Aaj nahi aata toh khud ko dekh nahi paata.”',
+        },
+        {
+          text: 'A few steps away, Ananya watched Dev quietly sorting water crates with the elders, pale and quiet and still holding everything together. She leaned closer to Swetha. “Kitna akela lag raha hai na woh? Kuch bol hi nahi raha… bas kaam kiye ja raha hai.”',
+        },
+        {
+          text: 'Swetha’s throat tightened as she watched him across the courtyard. “Woh hamesha aisa hi karta hai, Ananya. Apna dukh kisi ko dikhata hi nahi.”',
+        },
+        {
+          text: '“Chalo, aaj koshish karte hain ki woh akela na pade,” Ananya murmured, stepping forward with Swetha to hand out steel tumblers of tea.',
+        },
+        {
+          text: 'When Rakesh caught Dev alone for half a minute by the side passage, he gripped Dev’s shoulder hard. “Bhai, jo andar chal raha hai, usko daba mat. Main yahin hoon.”',
+        },
+        {
+          text: 'Dev only nodded once, unable to trust his voice.',
+        },
+        { type: 'break' },
+        {
+          text: 'By half past two on the second afternoon, the poojari arrived with darbha grass, sesame, earthen pots, and camphor. In the courtyard, elder relatives bathed Ramana Dadaji gently with warm turmeric water and tulsi leaves, dressed him in a crisp white dhoti, and smeared vibhuti across his forehead. Inside the doorway, surrounded by weeping women, Dadi ji went through the widowhood rite—new glass bangles slipped onto her wrists, then tapped gently against a stone until they shattered across the cement floor.',
+        },
+        {
+          text: 'At four sharp, the conch sounded once outside the gate. Dev, Rakesh, Kiran, and Suresh Mama lifted the bamboo bier onto their shoulders, marigolds scattering onto the road as the procession moved slowly down the street while Harish walked beside Dev carrying the smoking earthen fire pot.',
+        },
+        {
+          text: 'By six-fifteen, after bathing and returning to the house, distant relatives began leaving in quiet carloads until only half a dozen close family members remained. Around seven, following custom so a newly widowed woman wouldn’t spend the first night alone in the bereaved house, Dadi ji’s elder brother Venkatesh Mama stepped forward.',
+        },
+        {
+          text: '“Sarala, aaj raat humare ghar chalo,” he said softly, holding her elbow. “Aaj ki raat maayke mein rehna hi theek hai.”',
+        },
+        {
+          text: 'Dev had already booked a cab at the gate. Before stepping out, Dadi ji paused by the threshold and looked up at Dev, every trace of the hospital corridor’s bitterness washed out of her eyes.',
+        },
+        {
+          text: '“Dev…” she whispered, her thin fingers trembling against his sleeve. “Kal hospital mein dukh mein bohot kuch bol gayi main. Maaf kar dena, beta. Apna khayal rakhna… aur aate rehna.”',
+        },
+        {
+          text: '“Aap chinta mat kijiye, Dadi ji,” Dev said gently, helping her into the back seat before shutting the door and watching the red taillights turn the corner.',
+        },
+        { type: 'break' },
+        {
+          text: 'Around seven-thirty, needing air away from the empty living room, Dev walked slowly down the quiet lane toward the corner neem trees with his hands in his pockets.',
+        },
+        {
+          text: 'Light footsteps hurried behind him. He turned slightly to see Ananya falling into step beside him, holding the ends of her dupatta loosely against the evening breeze.',
+        },
+        {
+          text: '“Dev… agar bura na maano toh thodi der saath chaloon?” she asked softly, keeping a polite half-step of space.',
+        },
+        {
+          text: 'Dev hesitated for a beat, then nodded. “Haan, chalo.”',
+        },
+        {
+          text: 'They walked silently under the yellow streetlights for fifty yards before Dev finally let out a long breath, looking up into the dark neem branches.',
+        },
+        {
+          text: '“Bachpan mein jab Dadaji town ke college se waapas aate the na,” Dev said quietly, his voice rough around the edges, “unke jhole mein hamesha mere liye aam, seb, ya koi chhoti si mithai hoti thi. Jab ghar mein koi meri baat nahi sunta tha, tab bhi woh chupchaap mere paas baith jaate the. Aaj lagta hai woh saari roshni chali gayi… ab bas yeh andheri raatein bachi hain.”',
+        },
+        {
+          text: 'Ananya stopped walking and looked up at his pale, hollowed-out face—not the calm staff-track engineer from Vanguard Cloud, just a twenty-seven-year-old man carrying too many funerals in one month. Without saying anything or thinking twice, she stepped in and wrapped her arms gently around him.',
+        },
+        {
+          text: 'Dev stiffened for half a second, caught off guard, before his shoulders finally dropped and a heavy breath left his chest.',
+        },
+        {
+          text: '“Tum akele nahi ho, Dev,” Ananya murmured against his shoulder before stepping back gently. “Hum sab hain tumhare saath. Chalo, andar chalte hain—Rakesh aur Swetha wait kar rahe honge.”',
+        },
+        {
+          text: 'Dev nodded once, brushing the corner of his eye quickly with his thumb, and walked back down the lane beside her.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch20',
+      number: '20',
+      title: 'Chapter 20',
+      authorNote:
+        'Chapter 20 of Cold Filter Coffee is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'Five days after the cremation, an urgent cluster-migration escalation pulled Dev back to Chennai.',
+        },
+        {
+          text: 'Back at the colony house, things had settled into a quieter shape. Two days after the funeral, Dadi ji had returned from Venkatesh Mama’s place—frail, slower, still glancing toward the folded cane chair by the balcony. Two elderly cousins from Nellore stayed behind to help with cooking and chores, while Harish Mama—sober for the first time in years—had quietly taken over milk runs, groceries, and making calls to old contacts about a real job. Before leaving, Dev transferred extra money into Dadi ji’s bank account so nobody had to count change for medicines or vegetables.',
+        },
+        {
+          text: 'Rakesh, Swetha, and Ananya stayed behind for two extra days after Dev’s work call—keeping an eye on Harish and making sure Dadi ji wasn’t left sitting alone—before Swetha and Ananya flew back to Bengaluru and Rakesh caught his train home.',
+        },
+        { type: 'break' },
+        {
+          text: 'By the following Wednesday evening, Dev was back in his old routine.',
+        },
+        {
+          text: 'At 6:35 PM, he stepped off the MTC bus at Perungudi junction with his backpack slung over one shoulder and his office badge tucked into his shirt pocket. The sky overhead had turned deep slate-blue above orange streetlights, and the evening breeze carried the smell of roasted groundnuts and hot bajjis from corner carts.',
+        },
+        {
+          text: 'He still had about a kilometer to walk to his OMR flat and didn’t bother flagging an auto. Walking usually cleared the static after eight hours of architecture reviews. Tonight, though, every stall on the road reminded him of something—the fruit cart where he used to pick pomegranates every Sunday, the medical shop where he bought glucometer strips, the fact that nobody was waiting in a cane chair this weekend.',
+        },
+        {
+          text: 'Halfway down the lane, beneath the wide canopy of an old banyan tree, a single yellow bulb glowed inside a weathered wooden coffee bunk.',
+        },
+        {
+          text: 'Behind the narrow counter, an older vendor in a faded checked lungi was pulling frothy filter coffee in a long arc between a brass tumbler and a dabarah. On the low wooden bench tucked against the banyan trunk sat a girl of about six, swinging two small legs in scuffed white sandals. She wore a faded blue cotton frock, her hair tied into two uneven pigtails with red ribbons, cradling a small paper cup of warm milk in both hands.',
+        },
+        {
+          text: 'Dev was about to walk past, eyes on the pavement, when a clear little voice cut straight across the evening traffic.',
+        },
+        {
+          text: '“Uncle… aapka chehra itna udaas kyun hai?”',
+        },
+        {
+          text: 'Dev slowed mid-step and glanced sideways, surprised. Most kids around here stared shyly or ducked behind a parent’s leg. This girl was looking straight up at him with dark, curious eyes.',
+        },
+        {
+          text: 'He paused by the edge of the tree’s shade and looked around to see if her mother was nearby. Apart from the vendor wiping his counter and two men reading an evening paper, nobody else stood near the bench.',
+        },
+        {
+          text: '“Main udaas nahi hoon,” Dev said gently, managing a faint half-smile. “Bas office se aa raha hoon, thoda thak gaya hoon.”',
+        },
+        {
+          text: 'The girl tilted her head, studying his face like a miniature detective before shaking her head slowly. “Nahi. Thake hue log sirf neeche dekhte hain. Aap toh aise chal rahe the jaise kisi ko bohot yaad kar rahe ho.”',
+        },
+        {
+          text: 'Dev stopped breathing for half a second. Nobody around him all week had said anything half that direct. He let out a quiet breath, walked up to the counter, ordered a filter coffee, and sat down on the far end of the bench.',
+        },
+        {
+          text: '“Tumhara naam kya hai?” Dev asked, taking the hot paper cup from the vendor.',
+        },
+        {
+          text: '“Swapna,” she answered right away, taking a careful sip of milk before swinging her legs again. “Aur aapka?”',
+        },
+        {
+          text: '“Dev.”',
+        },
+        {
+          text: 'Swapna looked him over—the rolled shirt sleeves, the heavy backpack, the tired smile finally reaching his eyes—and gave a crisp little nod. “Uncle bahut bada word lagta hai. Main aapko Dev hi bulaungi.”',
+        },
+        {
+          text: 'Dev let out a real, quiet laugh—the first genuine laugh out of him since before Rakesh’s afternoon call two weeks ago. “Theek hai, Swapna. Par tum yahan akeli kyun baithi ho? Tumhare mummy-papa kahan hain?”',
+        },
+        {
+          text: 'Swapna didn’t look down or hesitate the way he braced for. She pointed calmly down the side lane toward a modest cream-walled building with a green iron gate—Sneha Nilayam Children’s Home.',
+        },
+        {
+          text: '“Wahan rehti hoon,” Swapna said simply. “Roz shaam ko Lakshmi Amma aur Murugan uncle mujhe yahan doodh pilate hain kyunki unki dukaan pe sabse achhi malai milti hai. Abhi Murugan uncle andar bartan dhone gaye hain—paanch minute mein aa jayenge.”',
+        },
+        {
+          text: 'Dev looked toward the green gate, then back at the six-year-old sitting beside him with a thin white milk mustache on her upper lip. Just then, an elderly woman in a plain cotton saree—Lakshmi Amma, the caretaker—walked briskly up the lane carrying a cloth folder, looking relieved the moment she spotted Swapna.',
+        },
+        {
+          text: '“Swapna! Kitni baar bola hai counter ke paas hi baitha karo,” Lakshmi Amma scolded lightly before glancing apologetically at Dev. “Sorry beta, yeh thodi zyada hi baatein karti hai.”',
+        },
+        {
+          text: '“Nahi, bilkul nahi, Amma,” Dev said, standing slightly as he spoke. “In fact, poore din mein pehli baar kisi ne mujhe hasaya hai.”',
+        },
+        {
+          text: 'Lakshmi Amma smiled warmly and took Swapna’s hand, while the little girl craned her neck back over her shoulder.',
+        },
+        {
+          text: '“Kal bhi isi raste se aaoge na, Dev?” Swapna called out clearly down the lane. “Agar udaas chehra leke aaye toh phir pakad loongi!”',
+        },
+        {
+          text: '“Pakka,” Dev smiled, raising a hand as they disappeared behind the green gate.',
+        },
+        {
+          text: 'He stood under the banyan tree for a few seconds more, finishing the last warm sip of his coffee. Nothing in his life had magically fixed itself—yet as he slung his backpack over his shoulder and walked the last stretch home, the evening air felt a little easier to breathe.',
+        },
+      ],
+    },
+    {
+      id: 'xyz-ch21',
+      number: '21',
+      title: 'Chapter 21',
+      authorNote:
+        'Chapter 21 of Cold Filter Coffee is up. Thank you for reading—more chapters are on the way.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'October gave way to November, bringing cooler evenings to Chennai and the slow return of ordinary weekdays.',
+        },
+        {
+          text: 'After Ramana Dadaji’s tenth-day ceremonies, Dev didn’t make any grand resolutions. Instead, small habits kept his OMR flat from feeling too quiet.',
+        },
+        {
+          text: 'On weekday evenings, stepping off the bus at Perungudi junction around six-forty-five, he always walked past the weathered coffee bunk under the banyan tree. He didn’t stop every evening—plenty of nights he was drained from architecture reviews or late sprint calls, and he had no wish to intrude on the kids at Sneha Nilayam. Still, two or three evenings a week, when he paused for five minutes to drink a hot filter coffee by the counter, six-year-old Swapna spotted him from the bench almost immediately.',
+        },
+        {
+          text: '“Dev! Aaj bhi late?” she’d call out over her paper cup, kicking her scuffed sandals lightly against the tree roots.',
+        },
+        {
+          text: '“Traffic zyada tha,” Dev would say with a small smile, leaning against the counter while Murugan uncle poured his coffee.',
+        },
+        {
+          text: 'Their talks stayed simple and unhurried—half a minute about her school homework, a quick tease about how fast she finished her milk, and a polite nod to Lakshmi Amma whenever the caretaker walked past. Nothing forced, nothing rushed.',
+        },
+        { type: 'break' },
+        {
+          text: 'Sundays still meant the morning bus back to his old colony with a bag of fruit, sugar-free biscuits, and Dadi ji’s weekly tablets. With Ramana Dadaji’s cane chair folded against the living-room wall, the house looked bigger and quieter now. The two cousins from Nellore had gone home after the mourning period ended, leaving Dadi ji and Harish Mama on their own.',
+        },
+        {
+          text: 'To Dev’s quiet surprise, Harish Mama hadn’t slipped back. The afternoon liquor runs were gone; on the second Sunday of November, Dev found him sitting at the dining table in a freshly ironed shirt with a plastic folder of old certificates, waiting for a callback on a logistics-supervisor job Suresh Mama had lined up in Ambattur.',
+        },
+        {
+          text: '“Interview kal subah 10 baje hai,” Harish muttered gruffly as Dev set the fruit bag down, avoiding Dev’s eyes without any of his old sharpness. “Dekhte hain kya hota hai.”',
+        },
+        {
+          text: '“Achha hi hoga, Mama,” Dev said evenly, setting a small envelope beside Dadi ji’s medicine box before wrapping the BP cuff around her arm. “Bas aaram se baat kijiyega.”',
+        },
+        {
+          text: 'Dadi ji watched him fold the cuff back into its pouch, her sharp edges worn down into quiet, tired warmth. “Khaana kha ke jaana, Dev. Aaj maine tumhare pasand ki dal banayi hai.”',
+        },
+        {
+          text: 'For the first time in years, Dev sat down at that dining table for lunch without feeling like an intruder.',
+        },
+        { type: 'break' },
+        {
+          text: 'Seven hundred kilometers away in Bengaluru, Swetha and Ananya’s PG room held a very different kind of quiet.',
+        },
+        {
+          text: 'Ananya sat cross-legged on her bed with her laptop balanced on a cushion, though she hadn’t typed a word in twenty minutes. Ever since flying back from Chennai after Ramana Dadaji’s funeral, her head kept returning to the same picture—Dev standing calm in the courtyard at four in the morning, handling bills, steadying Harish, comforting his grandmother, and still walking quietly beside her under the streetlamps.',
+        },
+        {
+          text: 'Before that trip, she had liked him. After watching how he carried grief without breaking or turning bitter on anyone, that liking had hardened into something real.',
+        },
+        {
+          text: 'Across the room, Swetha sat at the small study desk with her headphones around her neck, staring flatly at a spreadsheet. Over the past month, Ananya had noticed Swetha pulling inward—skipping Friday dinners, passing on weekend movies, and keeping her phone calls with Dev short and strictly practical.',
+        },
+        {
+          text: 'Ananya shut her laptop and walked over to sit on the edge of Swetha’s bed. “Swetha… tu aajkal bohot thaki hui lagti hai. Office mein load zyada hai kya?”',
+        },
+        {
+          text: 'Swetha blinked, slipping straight back into her usual easy grin as she spun her chair around. “Haan yaar, naya release shuru hua hai na, standups aur testing mein poora din chala jaata hai. Tu bata—kya soch rahi thi itni der se?”',
+        },
+        {
+          text: 'Ananya hesitated for a second, color rising faintly in her cheeks before she let out a small, nervous laugh. “Sach bolun? Chennai se wapas aane ke baad se main Dev ke baare mein hi soch rahi hoon.”',
+        },
+        {
+          text: 'Swetha’s fingers tightened around the chair’s armrest, though her smile didn’t slip. “Oh… toh madam ka crush ab serious ho gaya?”',
+        },
+        {
+          text: '“Shayad haan,” Ananya said softly, looking down at her hands. “Pehle mujhe lagta tha woh bas ek calm, decent ladka hai. Par jis tarah usne apne Dadaji ke jaane ke baad sab sambhala—bina ek shabd shikayat kiye… mujhe lagta hai main usse sach mein pasand karne lagi hoon, Swetha. Sirf casual baat-cheet nahi. Agle mahine jab main cousin ki shaadi ke liye Chennai jaungi, toh usse saamne milke clearly bata doongi ki main kya feel karti hoon.”',
+        },
+        {
+          text: 'Swetha sat still for a second, a dull ache tightening behind her ribs. Looking at Ananya’s open, hopeful face, she kept her voice light and warm. “Himmat toh kar rahi hai tu. Par agar usne thoda time maanga toh?”',
+        },
+        {
+          text: '“Maang le,” Ananya smiled softly, missing what sat behind Swetha’s calm eyes. “Aise insaan ke liye wait karne mein koi burai nahi hai. Bas tu dua karna ki woh bina soche-samjhe door na bhaag jaaye.”',
+        },
+        {
+          text: '“Hamesha,” Swetha said quietly, turning back to her monitor before Ananya could catch the shine in her eyes—wondering how much further back she would have to step once next month arrived.',
         },
       ],
     },

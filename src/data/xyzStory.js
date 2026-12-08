@@ -2164,5 +2164,152 @@ export const XYZ_NOVEL = {
         },
       ],
     },
+    {
+      id: 'xyz-ch28',
+      number: '28',
+      title: 'Walls Made of Paper, Promises Made of Stone',
+      authorNote:
+        'Chapter 28 of Cold Filter Coffee is up. Thank you for reading.',
+      paragraphs: [
+        {
+          type: 'opening',
+          text: 'March arrived in Chennai with a sudden, dry heat that cracked the red soil in the Sneha Nilayam courtyard and left the neem leaves coated in dust by noon.',
+        },
+        {
+          text: 'For Dev, the two weeks after Swapna’s birthday had been the calmest stretch of his adult life. He had settled into an easy rhythm: stopping for five minutes under the banyan tree on weekday evenings while Swapna showed him her cursive handwriting notebooks, checking on Sarala Dadaji on Sunday mornings and listening to Harish Mama talk proudly about his warehouse shift schedules, and spending Sunday afternoons on the Sneha Nilayam verandah helping the kids fold paper boats or work through basic sums.',
+        },
+        {
+          text: 'Then came the third Sunday of March. Dev pushed open the green iron gate at 3:15 PM and knew before he took three steps that something was wrong.',
+        },
+        {
+          text: 'The courtyard was dead quiet. No one was chasing a rubber ball, and no one was drawing hopscotch squares with chalk. Near the verandah steps, three of the younger kids—Kiran, Divya, and eight-year-old Arjun—sat huddled together on a woven mat, whispering and glancing toward the closed wooden door of the office.',
+        },
+        {
+          text: 'Dev set his cloth bag of bananas and biscuits down and walked over. “Kya hua, Kiran? Aaj sab itne chup kyun baithe ho? Swapna kahan hai?”',
+        },
+        {
+          text: 'Arjun, the eldest of the boys, looked up with tight, worried eyes. “Dev anna… andar koi bade sir aur madam aaye hain morning se. Lakshmi Amma ko bol rahe hain ki yeh ghar ab band hone waala hai—aur hum sabko alag-alag jagah bhej denge.”',
+        },
+        {
+          text: 'Dev’s brow furrowed. “Band hone waala hai? Kisne kaha?”',
+        },
+        {
+          text: '“Maine khidki ke paas se suna,” Divya whispered, twisting the hem of her frock. “Woh bol rahe the Amma ab budhi ho gayi hain, aur trust ke paas paisa nahi bacha. Woh Swapna ko Kanchipuram ke kisi bade hostel mein bhejne ki baat kar rahe the—aur mujhe aur Kiran ko doosri side.”',
+        },
+        {
+          text: 'Just then, Swapna stepped out from behind the kitchen pillar. Her usual grin was gone; her lower lip trembled slightly, though she was trying hard to keep her chin up in front of the younger kids. The moment she saw Dev, she walked straight over and caught the edge of his sleeve.',
+        },
+        {
+          text: '“Dev… main Kanchipuram nahi jaana chahti,” she said quietly, her voice thick with a fear she was trying not to let spill over. “Wahan banyan tree bhi nahi hoga, aur aap bhi nahi aaoge. Aap un logon se baat karo na—please?”',
+        },
+        {
+          text: 'Dev looked down at her small fingers curled around his cuff, then toward the closed office door. His jaw set.',
+        },
+        {
+          text: '“Tum log yahin baitho,” Dev said softly, resting a hand on Swapna’s shoulder for a second. “Main abhi baat karke aata hoon.”',
+        },
+        { type: 'break' },
+        {
+          text: 'Dev knocked once and pushed the wooden door open.',
+        },
+        {
+          text: 'Inside the cramped office, Lakshmi Amma sat slumped in a cane chair, looking worn out. Beside a steel almirah stood a stern, middle-aged trustee in a crisp white shirt—Mr. Narayanan, managing secretary of the trust that owned the building—flipping through property tax and inspection files alongside a social welfare coordinator, Mrs. Rekha.',
+        },
+        {
+          text: '“Excuse me,” Dev said evenly, stepping in and pulling the door halfway shut behind him so the kids wouldn’t hear. “Amma, bahar bachche keh rahe hain ki Sneha Nilayam band ho raha hai aur unhe alag-alag facilities mein shift kiya ja raha hai. Kya yeh sach hai?”',
+        },
+        {
+          text: 'Mr. Narayanan frowned, adjusting his gold-rimmed spectacles as he looked Dev up and down—taking in his casual cotton shirt, rolled sleeves, and unfamiliar face. “Aur aap kaun hain? Yeh trust ka internal administrative matter hai.”',
+        },
+        {
+          text: '“Mera naam Dev hai. Main pichhle char mahine se har hafte yahan aa raha hoon, aur in bachchon aur Lakshmi Amma ko achhi tarah jaanta hoon,” Dev replied calmly, not budging an inch. “Agar aap is ghar ko band kar rahe hain, toh kam se kam yeh samajhne ka haq toh banta hai ki in terah bachchon ka kya hoga.”',
+        },
+        {
+          text: 'Lakshmi Amma let out a heavy sigh, pressing her palm against her aching knee. “Dev beta… trust ke funds pichhle ek saal se dry ho gaye hain. Building ki roof leak ho rahi hai, municipal compliance notices aa rahe hain, aur mere ghutnon ki wajah se main ab akeli terah bachchon ki zimmedari nahi utha sakti. Narayanan sir keh rahe hain ki agle mahine tak sab bachchon ko district-level state homes mein transfer karna hi padega.”',
+        },
+        {
+          text: '“Exactly,” Narayanan said briskly, tapping the file on the desk. “Hum koi bachchon ko sadak par nahi chhod rahe, Mr. Dev. Proper government-registered shelters mein shift kar rahe hain—ladkon ko alag, chhoti bachchiyon ko alag. Emotional attachment se building ka rent aur medical bills nahi bharte.”',
+        },
+        {
+          text: '“Aur un bachchon ke dimaag par jo asar padega, uska hisaab kaun rakhega?” Dev kept his voice level, though it cut cleanly across the small room. “Swapna aur Divya char saal se ek hi chhat ke neeche behenon ki tarah reh rahi hain. Aap unhe alag-alag zilon mein bhej kar sirf apni file close kar rahe hain!”',
+        },
+        {
+          text: 'Narayanan’s jaw tightened. “Dekhiye young man, bahar se aakar Sunday ko biscuit baant dena bohot aasaan hota hai! Jab roz ka rashan, bijli ka bill, aur inspection officers ke sawal jhelne padte hain, tab samajh aata hai ki system kaise chalta hai. Agar aapko itni hi fikar hai, toh kya aap poora trust chala lenge?”',
+        },
+        {
+          text: 'For two seconds, the only sound in the room was the ceiling fan clicking overhead. Lakshmi Amma looked away, her eyes wet.',
+        },
+        {
+          text: 'Dev stood still, his gaze drifting to the window overlooking the courtyard where Swapna was sitting on the steps, waiting.',
+          thoughtTail:
+            'Zindagi sirf apne liye bachane ka naam nahi hai, Dev—kabhi-kabhi kisi ek ko poori tarah thaam lena hi sabse bada dharm hota hai.',
+        },
+        {
+          text: 'He looked back at Narayanan and Mrs. Rekha.',
+        },
+        {
+          text: '“Poora trust shayad main akela nahi chala sakta, Mr. Narayanan,” Dev said clearly. “Par main Swapna ko legally adopt karna chahta hoon. Apne ghar, apne naam, aur apni poori zimmedari par.”',
+        },
+        { type: 'break' },
+        {
+          text: 'Nobody spoke for three full seconds.',
+        },
+        {
+          text: 'Lakshmi Amma’s head snapped up. Mrs. Rekha blinked behind her glasses and set her pen down on the ledger, while Narayanan stared at Dev as if he had lost his mind.',
+        },
+        {
+          text: '“Aap… kya keh rahe hain?” Narayanan stammered, his surprise hardening quickly into skepticism. “Mr. Dev, aap jaante bhi hain aap kya bol rahe hain? Aapki umar kya hai? Sattayis? Aur aap unmarried hain! Indian adoption guidelines aur CARA norms ke tahat ek single, unmarried male ko ek female child adopt karne ki permission milna kitna mushkil hota hai, iska andaaza bhi hai aapko?”',
+        },
+        {
+          text: '“Mujhe rules ka har ek clause pata hai, sir,” Dev answered steadily, stepping closer to the desk. “CARA regulations ke under single male applicants allowed hain—bas court aur Child Welfare Committee ko financial stability, clean background, safe home environment, aur family support dikhana hota hai. Main ek senior cloud architect hoon, apna flat hai, steady income hai, aur ghar par meri grandmother aur uncle hain. Main koi impulse decision nahi le raha.”',
+        },
+        {
+          text: '“Nahi, bilkul nahi!” Narayanan shook his head sharply, slapping his palm onto the file. “Hum kisi bhi unmarried ladke ko apni custody ki bachchi nahi de sakte! Kal ko society aur welfare board humse sawal karega ki bina kisi woman-headed household ke ek chhe saal ki ladki ko ek akele mard ke haath mein kaise de diya! Agar koi baat bigad gayi toh humara trust barbaad ho jayega!”',
+        },
+        {
+          text: '“Aap meri niyat par bina jaane ungli utha rahe hain,” Dev said, his voice dropping lower, heavy with quiet dignity. “Pichhle char mahine se Lakshmi Amma aur yeh poora mohalla dekh raha hai ki main kaun hoon. Main koi charity photo khinchwane nahi aata yahan. Agar aap sirf apne darr ki wajah se ek bachchi ko ek stable ghar aur education se mehroom rakhna chahte hain, toh main seedha Child Welfare Committee aur Family Court mein formal petition file karunga.”',
+        },
+        {
+          text: 'Mrs. Rekha, who had been watching Dev’s posture and Lakshmi Amma’s reaction in silence, finally raised a hand. “Ek minute, Narayanan sir. Awaaz neeche rakhiye—bahar bachche sun rahe hain.”',
+        },
+        {
+          text: 'She turned toward Lakshmi Amma. “Lakshmi Amma, aap is ladke ko pichhle char mahine se dekh rahi hain. Aapki sachchi rai kya hai?”',
+        },
+        {
+          text: 'Lakshmi Amma wiped the corner of her eye with the edge of her saree and looked straight at Dev. “Rekha madam… maine pichhle bees saal mein hazaron donors dekhe hain jo aate hain, meethai baantte hain, aur phir kabhi mudkar nahi dekhte. Dev unmein se nahi hai. Yeh ladka khud apna parivaar kho kar aaya hai—isne Swapna ko kabhi daya ki nazar se nahi dekha, hamesha ek bade bhai ya baap ki tarah izzat aur sabr diya hai. Agar Swapna iske ghar jaati hai, toh woh sirf palegi nahi… woh jeena seekhegi.”',
+        },
+        {
+          text: 'Narayanan frowned, crossing his arms and pacing two steps toward the window. “Lakshmi Amma, aap emotional ho rahi hain. Court mein affidavit, home study, police verification, aur CWC clearance—yeh sab mahino nahi, saalon tak chalta hai! Tab tak bachchi kahan rahegi?”',
+        },
+        {
+          text: '“Tab tak woh yahin safe rahegi—aur main har legal requirement, har background check, har home-study inspection face karne ke liye taiyar hoon,” Dev said firmly, holding Narayanan’s gaze. “Mujhe aapse koi shortcut nahi chahiye, sir. Bas itna waada chahiye ki jab tak mera formal application aur CWC review process chal raha hai, aap Swapna ko kisi doosre shehar ke facility mein transfer nahi karenge.”',
+        },
+        {
+          text: 'Narayanan stared at him for a long, tense moment. He knew that if he blocked a documented adoption petition out of personal prejudice, Mrs. Rekha’s report to the Child Welfare Committee wouldn’t look good for the trust.',
+        },
+        {
+          text: 'Letting out a long, reluctant breath, Narayanan uncrossed his arms and nodded once toward Mrs. Rekha. “Theek hai. Lekin ek shart par—aap agle pandrah din ke andar proper legal counsel ke through CARA aur CWC mein formal documentation initiate karenge. Jab tak committee aur court ka decision nahi aata, Swapna yahan se kahin transfer nahi hogi. Par yaad rakhiyega, Mr. Dev—yeh raasta jitna aasaan dikh raha hai, utna hai nahi.”',
+        },
+        {
+          text: '“Mujhe aasaan raaste ki aadat bhi nahi hai,” Dev replied quietly.',
+        },
+        { type: 'break' },
+        {
+          text: 'When Dev stepped back out onto the sunlit verandah ten minutes later, the tightness between his shoulders had finally eased.',
+        },
+        {
+          text: 'Swapna was still sitting on the bottom step, swinging her sandals nervously. The moment she saw him, she jumped up. “Kya hua, Dev? Kya mujhe Kanchipuram jaana padega?”',
+        },
+        {
+          text: 'Dev crouched down in front of her, resting both hands lightly on her small shoulders with a steady smile.',
+        },
+        {
+          text: '“Nahi, Swapna,” Dev said softly. “Tum kahin nahi jaaogi. Thoda waqt lagega, thodi padhai aur papers poore karne honge… par main tumhe apne ghar le jaunga. Pakka.”',
+        },
+        {
+          text: 'Swapna didn’t understand courtrooms, affidavits, or CARA regulations—but looking into Dev’s eyes, she nodded once and threw both arms around his neck in a tight hug right there in the middle of the courtyard.',
+        },
+      ],
+    },
   ],
 };

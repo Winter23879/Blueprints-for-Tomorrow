@@ -1279,7 +1279,7 @@ export default function App() {
                     <strong>Status:</strong> Currently not taking any submissions.
                   </p>
                   <p>
-                    When the four-week January window opens, send your opening two chapters (2,500–5,000 words total) along with a one-page outline — serial fiction that gets better around chapter nine, not written to a word count.
+                    When the four-week January window opens, send the first two chapters and a one-page outline — serial fiction that gets better around chapter nine, not written to a word count.
                   </p>
                   <p>
                     Subscribe to <em>The Thursday Letter</em> below to be notified whenever our next submission window opens.

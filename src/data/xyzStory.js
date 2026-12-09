@@ -2436,19 +2436,16 @@ export const XYZ_NOVEL = {
           text: '“Us din Adyar mein maine Dev ko apni feelings bata di thi,” Ananya said calmly, sitting down on the edge of her bed with no bitterness left in her voice. “Aur Dev ne bohot izzat aur honesty se mana kar diya. Usne kaha uska dil abhi kisi relationship ke liye taiyar nahi hai, aur woh mere saath jhoota waada nahi kar sakta. Main us din thodi toot zaroor gayi thi, isliye chup thi—aur phir jab tu bina kuch pooche usi raat PG chhod kar chali gayi, toh main bilkul akeli pad gayi thi. Ek mahine baad Dev ne khud call karke sorry bola aur hum ab bas achhe dost hain.”',
         },
         {
-          text: 'The blood seemed to drain straight out of Swetha’s face.',
+          text: 'Swetha sat down on the desk chair without being asked. She had not simply guessed wrong. She had walked out on her closest friend in the worst month of her life because she could not stand to ask a straight question, and she had pulled away from Dev right when he was carrying the heaviest weight of his life.',
         },
         {
-          text: 'She stood rooted near the study table, hit by a wave of shame so sharp her eyes stung immediately. She hadn’t just guessed wrong—she had walked out on her closest friend during her lowest weeks out of sheer cowardice and overthinking, and she had pulled away from Dev right when he was carrying the heaviest weight of his life.',
+          text: '“I’m so sorry, Ananya,” Swetha whispered, her voice cracking. “Main itni badi bewakoof thi… maine ek baar bhi tujhse seedha poochha nahi, bas apne dimaag mein kahani banakar bhag gayi. Mujhe maaf kar de, please.”',
         },
         {
-          text: '“I’m so sorry, Ananya,” Swetha whispered, her voice cracking as tears spilled down her cheeks. “Main itni badi bewakoof thi… maine ek baar bhi tujhse seedha poochha nahi, bas apne dimaag mein kahani banakar bhag gayi. Mujhe maaf kar de, please.”',
+          text: 'Ananya came over and pulled her into a hug, patting her back gently until Swetha’s breathing steadied. “Chhod ab, Swetha. Jo ho gaya so ho gaya. Par ab Dev ko sach mein kisi aise insaan ki zaroorat hai jo uske saath khada rahe. Yeh single-male adoption case bilkul aasaan nahi hone waala.”',
         },
         {
-          text: 'Ananya stood up and pulled her into a warm hug, patting her back gently until Swetha’s breathing steadied. “Chhod ab, Swetha. Jo ho gaya so ho gaya. Par ab Dev ko sach mein kisi aise insaan ki zaroorat hai jo uske saath khada rahe. Yeh single-male adoption case bilkul aasaan nahi hone waala.”',
-        },
-        {
-          text: 'Swetha stepped back and wiped her face with the back of her hand.',
+          text: 'Swetha wiped her face with the back of her hand and stood up.',
         },
         { type: 'break' },
         {

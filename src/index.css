@@ -1351,7 +1351,26 @@
   top: 5.5rem;
   max-height: calc(100dvh - 7rem);
   overflow-y: auto;
-  padding-right: 0.25rem;
+  padding-right: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+.ir-rail::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ir-rail::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ir-rail::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 2px;
+}
+
+.ir-rail::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
 }
 
 .ir-rail h2 {

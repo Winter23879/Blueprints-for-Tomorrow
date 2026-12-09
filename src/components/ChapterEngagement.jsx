@@ -16,6 +16,7 @@ import {
   toggleChapterLike,
   toggleCommentReaction,
 } from '../lib/storyMetrics';
+import { pluralize } from '../lib/roman';
 
 function formatDate(isoString) {
   try {
@@ -323,7 +324,7 @@ export function ChapterEngagement({
         <div className="flex flex-wrap items-center gap-5 ir-small-caps">
           <span className="inline-flex items-center gap-1.5" title="Total chapter views">
             <Eye className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
-            <span>{loading ? '—' : `${views.toLocaleString()} views`}</span>
+            <span>{loading ? '—' : pluralize(views, 'view')}</span>
           </span>
           <span className="inline-flex items-center gap-1.5" title="Reader likes">
             <Heart
@@ -333,11 +334,11 @@ export function ChapterEngagement({
                 fill: liked ? 'var(--oxblood)' : 'none',
               }}
             />
-            <span>{loading ? '—' : `${likes.toLocaleString()} likes`}</span>
+            <span>{loading ? '—' : pluralize(likes, 'like')}</span>
           </span>
           <span className="inline-flex items-center gap-1.5" title="Reader comments">
             <MessageSquare className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
-            <span>{loading ? '—' : `${comments.length} notes`}</span>
+            <span>{loading ? '—' : pluralize(comments.length, 'note')}</span>
           </span>
         </div>
 

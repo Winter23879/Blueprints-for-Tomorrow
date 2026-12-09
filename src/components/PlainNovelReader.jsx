@@ -9,7 +9,7 @@ import {
   saveReaderBookmark,
   toggleParagraphHighlight,
 } from '../lib/storyMetrics';
-import { toRoman } from '../lib/roman';
+import { pluralize, toRoman } from '../lib/roman';
 import { BrandMark } from './BrandMark';
 import coldFilterCover from '../assets/cold-filter-coffee-cover.png';
 
@@ -47,6 +47,7 @@ export function PlainNovelReader({
   user,
   onOpenAuth,
   onOpenAccount,
+  onOpenAuthor,
   themeKey,
   onToggleTheme,
 }) {
@@ -416,7 +417,16 @@ export function PlainNovelReader({
                   </p>
                   <h2>{XYZ_NOVEL.title}</h2>
                   <p className="ir-feature__byline">
-                    by {XYZ_NOVEL.author} · {XYZ_NOVEL.status} · {XYZ_NOVEL.language} · {totalWords.toLocaleString()} words
+                    by{' '}
+                    <button
+                      type="button"
+                      onClick={onOpenAuthor}
+                      className="ir-section-link"
+                      style={{ textTransform: 'none', letterSpacing: 'normal', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic' }}
+                    >
+                      {XYZ_NOVEL.author}
+                    </button>{' '}
+                    · {XYZ_NOVEL.status} · {XYZ_NOVEL.language} · {totalWords.toLocaleString()} words
                   </p>
                   <p className="ir-feature__text">{XYZ_NOVEL.synopsis}</p>
 
@@ -447,7 +457,7 @@ export function PlainNovelReader({
                               <small>
                                 {chStats.words.toLocaleString()} words
                                 {remote
-                                  ? ` · ${remote.views} views · ${remote.likes} likes · ${remote.comments} notes`
+                                  ? ` · ${pluralize(remote.views, 'view')} · ${pluralize(remote.likes, 'like')} · ${pluralize(remote.comments, 'note')}`
                                   : ''}
                               </small>
                             </span>
@@ -498,7 +508,21 @@ export function PlainNovelReader({
                 <div className="ir-chapter-head__meta">
                   <span>{XYZ_NOVEL.title}</span>
                   <span>·</span>
-                  <span>by {XYZ_NOVEL.author}</span>
+                  <button
+                    type="button"
+                    onClick={onOpenAuthor}
+                    style={{
+                      background: 'transparent',
+                      border: 0,
+                      padding: 0,
+                      cursor: 'pointer',
+                      color: 'inherit',
+                      textDecoration: 'underline',
+                      textUnderlineOffset: '3px',
+                    }}
+                  >
+                    by {XYZ_NOVEL.author}
+                  </button>
                   <span>·</span>
                   <span>{stats.readMins} minute read</span>
                   <span>·</span>

@@ -29,6 +29,7 @@ import { StoryStudio } from './components/StoryStudio';
 import { PlainNovelReader } from './components/PlainNovelReader';
 import { AuthModal } from './components/AuthModal';
 import { AccountModal } from './components/AccountModal';
+import { AuthorModal } from './components/AuthorModal';
 import { ChapterEngagement } from './components/ChapterEngagement';
 import { XYZ_NOVEL } from './data/xyzStory';
 import { supabase } from './lib/supabase';
@@ -39,7 +40,7 @@ import {
   saveReaderBookmark,
   toggleParagraphHighlight,
 } from './lib/storyMetrics';
-import { toRoman } from './lib/roman';
+import { pluralize, toRoman } from './lib/roman';
 import { BrandMark } from './components/BrandMark';
 import coldFilterCover from './assets/cold-filter-coffee-cover.png';
 import blueprintsCover from './assets/blueprints-for-tomorrow-cover.jpg';
@@ -219,6 +220,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [accountModalOpen, setAccountModalOpen] = useState(false);
+  const [authorModalOpen, setAuthorModalOpen] = useState(false);
   const [authNotice, setAuthNotice] = useState('');
   const [statsSummary, setStatsSummary] = useState({});
   const [guidelinesOpen, setGuidelinesOpen] = useState(false);
@@ -609,6 +611,7 @@ export default function App() {
           user={user}
           onOpenAuth={handleOpenAuth}
           onOpenAccount={() => setAccountModalOpen(true)}
+          onOpenAuthor={() => setAuthorModalOpen(true)}
           themeKey={themeKey}
           onToggleTheme={toggleTheme}
         />
@@ -620,6 +623,7 @@ export default function App() {
           user={user}
           onSignOut={handleSignOut}
         />
+        <AuthorModal open={authorModalOpen} onClose={() => setAuthorModalOpen(false)} />
       </>
     );
   }
@@ -685,9 +689,11 @@ export default function App() {
               <a href="#library" aria-current="page">
                 Library
               </a>
-              <a href="#featured">Chapters</a>
+              <a href="#featured">Latest</a>
               <a href="#writers">Writers</a>
-              <a href="#about">About</a>
+              <button type="button" onClick={() => setAuthorModalOpen(true)}>
+                About Winter
+              </button>
             </nav>
 
             <div className="ir-header-tools">
@@ -736,12 +742,12 @@ export default function App() {
             <div className="ir-wrap">
               <div className="ir-hero__grid">
                 <div>
-                  <p className="ir-eyebrow">A journal of serialised fiction</p>
+                  <p className="ir-eyebrow">Chennai · Serialised fiction</p>
                   <h1>
-                    The slow pleasure of a story <em>told well.</em>
+                    Stories kept out of the <em>feed.</em>
                   </h1>
                   <p className="ir-lede">
-                    Inkwell Reveries is a small press for long stories — published a chapter at a time, read at your own pace, and set in type worth keeping.
+                    Two ongoing works by Winter, put up here a chapter at a time. No algorithm, just the chapters as they are finished.
                   </p>
                   <div className="ir-hero__actions">
                     <button
@@ -761,7 +767,7 @@ export default function App() {
                     </a>
                   </div>
                   <p className="ir-small-caps ir-hero__meta">
-                    2 Original Works &nbsp;·&nbsp; {XYZ_NOVEL.chapters.length} Chapters of Cold Filter Coffee &nbsp;·&nbsp; Reader Margin Notes
+                    2 Stories &nbsp;·&nbsp; {pluralize(XYZ_NOVEL.chapters.length, 'Chapter')} in Cold Filter Coffee &nbsp;·&nbsp; Updated as chapters finish
                   </p>
                 </div>
 
@@ -824,9 +830,18 @@ export default function App() {
 
                 <div className="ir-feature__body">
                   <p className="ir-eyebrow">{XYZ_NOVEL.tags.join(' · ')}</p>
-                  <h3>A quiet reckoning in Chennai, told one evening at a time.</h3>
+                  <h3>Thirty chapters across Chennai and Bengaluru, still going.</h3>
                   <p className="ir-feature__byline">
-                    by {XYZ_NOVEL.author} · {XYZ_NOVEL.chapters.length} chapters · {xyzStats.views.toLocaleString()} views · {xyzStats.likes.toLocaleString()} likes · {xyzStats.comments.toLocaleString()} notes
+                    by{' '}
+                    <button
+                      type="button"
+                      onClick={() => setAuthorModalOpen(true)}
+                      className="ir-section-link"
+                      style={{ textTransform: 'none', letterSpacing: 'normal', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic' }}
+                    >
+                      {XYZ_NOVEL.author}
+                    </button>{' '}
+                    · {pluralize(XYZ_NOVEL.chapters.length, 'chapter')} · {pluralize(xyzStats.views, 'view')} · {pluralize(xyzStats.likes, 'like')} · {pluralize(xyzStats.comments, 'note')}
                   </p>
                   <p className="ir-feature__text">{XYZ_NOVEL.synopsis}</p>
 
@@ -889,9 +904,9 @@ export default function App() {
                     </p>
                     <p>{XYZ_NOVEL.synopsis}</p>
                     <div className="ir-story-card__meta">
-                      <span className="ir-small-caps">{XYZ_NOVEL.chapters.length} chapters</span>
+                      <span className="ir-small-caps">{pluralize(XYZ_NOVEL.chapters.length, 'chapter')}</span>
                       <span className="ir-small-caps">
-                        {xyzStats.views} views · {xyzStats.likes} likes · {xyzStats.comments} notes
+                        {pluralize(xyzStats.views, 'view')} · {pluralize(xyzStats.likes, 'like')} · {pluralize(xyzStats.comments, 'note')}
                       </span>
                     </div>
                   </div>
@@ -916,11 +931,9 @@ export default function App() {
                       An illustrated, scored edition with character portraits, ambient weather, and scene-by-scene dialogue. Tap or press Space to read.
                     </p>
                     <div className="ir-story-card__meta">
+                      <span className="ir-small-caps">{pluralize(chapters.length, 'chapter')}</span>
                       <span className="ir-small-caps">
-                        {chapters.length} {chapters.length === 1 ? 'chapter' : 'chapters'}
-                      </span>
-                      <span className="ir-small-caps">
-                        {bpStats.views} views · {bpStats.likes} likes · {bpStats.comments} notes
+                        {pluralize(bpStats.views, 'view')} · {pluralize(bpStats.likes, 'like')} · {pluralize(bpStats.comments, 'note')}
                       </span>
                     </div>
                   </div>
@@ -1006,10 +1019,10 @@ export default function App() {
               <div className="ir-feature">
                 <div className="ir-feature__body">
                   <p className="ir-feature__text" style={{ maxWidth: '44ch' }}>
-                    Inkwell Reveries is a small press for patient serial fiction — edited closely, published in chapters, with no algorithm or word-count games.
+                    Right now Inkwell Reveries only publishes my own work. If I open it to outside writers later, the rules will go up here—plain terms, a flat fee per chapter, and no word-count games.
                   </p>
                   <p className="ir-feature__text" style={{ maxWidth: '44ch', marginTop: '1rem' }}>
-                    We are <strong>currently not taking any submissions</strong> while we finish our ongoing serials. When the next reading window opens, guidelines and submission details will be posted here.
+                    Submissions are <strong>currently closed</strong> while I finish <em>Cold Filter Coffee</em> and <em>Blueprints for Tomorrow</em>.
                   </p>
                   <div className="ir-hero__actions" style={{ marginTop: '2rem' }}>
                     <button
@@ -1017,7 +1030,7 @@ export default function App() {
                       onClick={() => setGuidelinesOpen(true)}
                       className="ir-btn ir-btn--solid"
                     >
-                      <span>Read the guidelines</span>
+                      <span>Submission status</span>
                       <span className="ir-arrow" aria-hidden="true">→</span>
                     </button>
                   </div>
@@ -1089,9 +1102,9 @@ export default function App() {
               <div className="ir-newsletter__box">
                 <div className="relative z-10">
                   <p className="ir-eyebrow ir-eyebrow--centered">The Thursday Letter</p>
-                  <h2>One chapter. One letter. No noise.</h2>
+                  <h2>Get the next chapter by email.</h2>
                   <p className="ir-newsletter__copy">
-                    Every Thursday morning, the next chapter of whatever we are serialising, and a short note from the editor about what we were thinking.
+                    Leave your email if you want a short note when a new chapter goes up. Nothing else gets sent.
                   </p>
                   <form className="ir-subscribe" onSubmit={handleSubscribeNewsletter}>
                     <label
@@ -1149,7 +1162,7 @@ export default function App() {
                     Inkwell <em>Reveries</em>
                   </span>
                 </button>
-                <p>A small press for long stories. Published from Chennai, read everywhere.</p>
+                <p>Two stories written after hours in Chennai, kept here without clutter.</p>
               </div>
 
               <div className="ir-footer-col">
@@ -1183,16 +1196,13 @@ export default function App() {
                 <h3>The press</h3>
                 <ul>
                   <li>
-                    <a href="#about">About us</a>
-                  </li>
-                  <li>
-                    <button type="button" onClick={() => setGuidelinesOpen(true)}>
-                      Submit
+                    <button type="button" onClick={() => setAuthorModalOpen(true)}>
+                      About Winter
                     </button>
                   </li>
                   <li>
                     <button type="button" onClick={() => setGuidelinesOpen(true)}>
-                      Editorial standards
+                      Submissions (Closed)
                     </button>
                   </li>
                   <li>
@@ -1296,6 +1306,7 @@ export default function App() {
           user={user}
           onSignOut={handleSignOut}
         />
+        <AuthorModal open={authorModalOpen} onClose={() => setAuthorModalOpen(false)} />
       </div>
     );
   }

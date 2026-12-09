@@ -42,6 +42,7 @@ import {
 } from './lib/storyMetrics';
 import { pluralize, toRoman } from './lib/roman';
 import { BrandMark } from './components/BrandMark';
+import { ChapterSelect } from './components/ChapterSelect';
 import coldFilterCover from './assets/cold-filter-coffee-cover.png';
 import blueprintsCover from './assets/blueprints-for-tomorrow-cover.jpg';
 
@@ -1349,18 +1350,14 @@ export default function App() {
 
           <div className="flex items-center gap-1.5 sm:gap-2 border border-white/20 bg-black/55 px-2.5 sm:px-3 py-1 sm:py-1.5 backdrop-blur-md">
             <BookOpen className="w-3.5 h-3.5 text-[#c9a86a]" />
-            <select
-              value={chapterIdx}
-              onChange={(e) => openBlueprintsChapter(Number(e.target.value), 0)}
-              aria-label="Select Chapter"
-              className="bg-transparent text-xs font-semibold text-[#ece3d1] focus:outline-none cursor-pointer"
-            >
-              {chapters.map((ch, idx) => (
-                <option key={ch.id} value={idx} className="bg-[#14120f] text-[#ece3d1]">
-                  Ch {ch.number}: {ch.title}
-                </option>
-              ))}
-            </select>
+            <ChapterSelect
+              chapters={chapters}
+              valueIdx={chapterIdx}
+              onChange={(idx) => openBlueprintsChapter(idx, 0)}
+              roman={false}
+              darkHud
+              ariaLabel="Select Chapter"
+            />
           </div>
           <span className="font-mono text-[10px] sm:text-[11px] text-[#c9bfab]/85">
             {safeLineIdx + 1}/{chapter.lines.length}

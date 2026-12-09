@@ -1346,31 +1346,93 @@
 
 /* reader rail */
 
+.ir-rail,
+.ir-thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
 .ir-rail {
   position: sticky;
   top: 5.5rem;
   max-height: calc(100dvh - 7rem);
   overflow-y: auto;
   padding-right: 0.5rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule-strong) transparent;
 }
 
-.ir-rail::-webkit-scrollbar {
+.ir-rail::-webkit-scrollbar,
+.ir-thin-scroll::-webkit-scrollbar {
   width: 4px;
 }
 
-.ir-rail::-webkit-scrollbar-track {
+.ir-rail::-webkit-scrollbar-track,
+.ir-thin-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.ir-rail::-webkit-scrollbar-thumb {
+.ir-rail::-webkit-scrollbar-thumb,
+.ir-thin-scroll::-webkit-scrollbar-thumb {
   background: var(--rule-strong);
   border-radius: 2px;
 }
 
-.ir-rail::-webkit-scrollbar-thumb:hover {
+.ir-rail::-webkit-scrollbar-thumb:hover,
+.ir-thin-scroll::-webkit-scrollbar-thumb:hover {
   background: var(--gold);
+}
+
+.ir-chapter-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 80;
+  min-width: 15.5rem;
+  max-width: min(20rem, 85vw);
+  max-height: 19rem;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.45);
+}
+
+.ir-chapter-menu__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.48rem 0.6rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.ir-chapter-menu__item:hover {
+  background: var(--paper-sunk);
+  color: var(--ink);
+}
+
+.ir-chapter-menu__item--active {
+  background: color-mix(in srgb, var(--gold-soft) 16%, transparent);
+  color: var(--ink);
+}
+
+.ir-chapter-menu__num {
+  font-family: var(--display);
+  font-style: italic;
+  color: var(--gold);
+  min-width: 1.8rem;
+}
+
+.ir-chapter-menu__item--active .ir-chapter-menu__num {
+  color: var(--oxblood);
 }
 
 .ir-rail h2 {

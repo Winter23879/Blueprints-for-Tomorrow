@@ -11,6 +11,7 @@ import {
 } from '../lib/storyMetrics';
 import { pluralize, toRoman } from '../lib/roman';
 import { BrandMark } from './BrandMark';
+import { ChapterSelect } from './ChapterSelect';
 import coldFilterCover from '../assets/cold-filter-coffee-cover.png';
 
 const HINDI_DIALOGUE_PATTERN =
@@ -274,18 +275,12 @@ export function PlainNovelReader({
                 >
                   Contents
                 </button>
-                <select
-                  value={chapterIdx}
-                  onChange={(e) => onNavigateChapter(Number(e.target.value))}
-                  aria-label="Jump to Chapter"
-                  className="ir-select max-w-[130px] sm:max-w-[210px] truncate"
-                >
-                  {XYZ_NOVEL.chapters.map((ch, idx) => (
-                    <option key={ch.id} value={idx}>
-                      {toRoman(ch.number)} · {ch.title}
-                    </option>
-                  ))}
-                </select>
+                <ChapterSelect
+                  chapters={XYZ_NOVEL.chapters}
+                  valueIdx={chapterIdx}
+                  onChange={onNavigateChapter}
+                  roman
+                />
               </>
             )}
           </div>

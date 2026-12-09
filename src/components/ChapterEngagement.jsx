@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Eye, Heart, MessageSquare, Send, Trash2 } from 'lucide-react';
+import { Eye, Heart, MessageSquare, Trash2 } from 'lucide-react';
 import {
   deleteChapterComment,
   fetchChapterEngagement,
@@ -8,12 +8,11 @@ import {
   toggleChapterLike,
 } from '../lib/storyMetrics';
 
-function formatRelativeDate(isoString) {
+function formatDate(isoString) {
   try {
-    const d = new Date(isoString);
-    return d.toLocaleDateString('en-IN', {
+    return new Date(isoString).toLocaleDateString('en-IN', {
       day: 'numeric',
-      month: 'short',
+      month: 'long',
       year: 'numeric',
     });
   } catch {
@@ -27,7 +26,6 @@ export function ChapterEngagement({
   chapterLabel,
   user,
   onRequireAuth,
-  themeKey = 'dark',
   compact = false,
 }) {
   const [views, setViews] = useState(0);
@@ -39,22 +37,6 @@ export function ChapterEngagement({
   const [commentText, setCommentText] = useState('');
   const [posting, setPosting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-
-  const isSepia = themeKey === 'sepia';
-  const borderCls = isSepia ? 'border-[#d6c8b2]' : 'border-white/10';
-  const cardCls = isSepia ? 'border-[#d6c8b2] bg-[#efe5d3]/70' : 'border-white/10 bg-white/[0.025]';
-  const mutedCls = isSepia ? 'text-[#5c4e3f]' : 'text-slate-400';
-  const headingCls = isSepia ? 'text-[#140f0a]' : 'text-white';
-  const bodyCls = isSepia ? 'text-[#1c1610]' : 'text-slate-200';
-  const inputCls = isSepia
-    ? 'bg-[#f7f1e5] border-[#cbbba2] text-[#1c1610] placeholder:text-[#7c6a56]'
-    : 'bg-[#0b0d12] border-white/15 text-slate-100 placeholder:text-slate-500';
-  const pillCls = isSepia
-    ? 'border-[#cbbba2] bg-[#eadfcb] text-[#2b2015]'
-    : 'border-white/15 bg-white/5 text-slate-200';
-  const primaryBtn = isSepia
-    ? 'bg-[#8c3a18] text-white hover:bg-[#702d11]'
-    : 'bg-[#d4a359] text-[#11141c] hover:bg-[#dfb36f]';
 
   useEffect(() => {
     let cancelled = false;
@@ -106,7 +88,7 @@ export function ChapterEngagement({
   const handlePostComment = async (e) => {
     e.preventDefault();
     if (!user) {
-      onRequireAuth('Sign in with your Reader Pass to leave a comment.');
+      onRequireAuth('Sign in with your Reader Pass to leave a margin note.');
       return;
     }
     if (!commentText.trim() || posting) return;
@@ -134,22 +116,36 @@ export function ChapterEngagement({
     }
   };
 
+  const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || 'Reader';
+
   return (
-    <section className={`${compact ? 'mt-4' : 'mt-10 border-t pt-8'} ${borderCls}`}>
-      {/* Stats & Like Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className={`flex items-center gap-4 font-mono text-xs ${mutedCls}`}>
+    <section
+      style={{
+        marginTop: compact ? '1.25rem' : '3.25rem',
+        paddingTop: compact ? '1.25rem' : '2.25rem',
+        borderTop: '1px solid var(--rule)',
+      }}
+    >
+      {/* Permanent Views, Likes & Comments Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-5 ir-small-caps">
           <span className="inline-flex items-center gap-1.5" title="Total chapter views">
-            <Eye className="w-3.5 h-3.5" />
-            <span>{loading ? '—' : views.toLocaleString()} views</span>
+            <Eye className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
+            <span>{loading ? '—' : `${views.toLocaleString()} views`}</span>
           </span>
           <span className="inline-flex items-center gap-1.5" title="Reader likes">
-            <Heart className={`w-3.5 h-3.5 ${liked ? 'fill-rose-500 text-rose-500' : ''}`} />
-            <span>{loading ? '—' : likes.toLocaleString()} likes</span>
+            <Heart
+              className="w-3.5 h-3.5"
+              style={{
+                color: liked ? 'var(--oxblood)' : 'var(--gold)',
+                fill: liked ? 'var(--oxblood)' : 'none',
+              }}
+            />
+            <span>{loading ? '—' : `${likes.toLocaleString()} likes`}</span>
           </span>
           <span className="inline-flex items-center gap-1.5" title="Reader comments">
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>{loading ? '—' : comments.length} comments</span>
+            <MessageSquare className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
+            <span>{loading ? '—' : `${comments.length} notes`}</span>
           </span>
         </div>
 
@@ -157,103 +153,148 @@ export function ChapterEngagement({
           type="button"
           onClick={handleToggleLike}
           disabled={likeBusy}
-          className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
-            liked
-              ? 'border-rose-500/40 bg-rose-500/15 text-rose-400'
-              : `${pillCls} hover:opacity-85`
-          }`}
+          className={`ir-btn ir-btn--sm ${liked ? 'ir-btn--solid' : 'ir-btn--ghost'}`}
         >
-          <Heart className={`w-3.5 h-3.5 ${liked ? 'fill-current' : ''}`} />
-          <span>{liked ? 'Liked' : 'Like this chapter'}</span>
+          <Heart
+            className="w-3.5 h-3.5"
+            style={{ fill: liked ? 'currentColor' : 'none' }}
+          />
+          <span>{liked ? 'Liked' : 'Like chapter'}</span>
         </button>
       </div>
 
-      {/* Comments Section */}
-      <div className="mt-7">
-        <div className="flex items-baseline justify-between gap-2 mb-3">
-          <h3 className={`font-story text-xl font-bold ${headingCls}`}>
+      {/* Margin Notes / Comments */}
+      <div className="mt-8">
+        <div
+          className="flex items-baseline justify-between gap-3 pb-3 mb-5"
+          style={{ borderBottom: '1px solid var(--rule)' }}
+        >
+          <h3 className="ir-heading" style={{ fontSize: '1.65rem', margin: 0 }}>
             Reader Margin Notes
           </h3>
-          {chapterLabel && (
-            <span className={`font-mono text-[10px] uppercase tracking-widest ${mutedCls}`}>
-              {chapterLabel}
-            </span>
-          )}
+          {chapterLabel && <span className="ir-small-caps">{chapterLabel}</span>}
         </div>
 
         {user ? (
-          <form onSubmit={handlePostComment} className={`rounded-xl border p-3.5 ${cardCls}`}>
+          <form
+            onSubmit={handlePostComment}
+            style={{
+              border: '1px solid var(--rule-strong)',
+              background: 'var(--paper-raised)',
+              padding: '1.2rem',
+            }}
+          >
+            <label htmlFor={`comment-input-${chapterId}`} className="ir-small-caps block mb-2">
+              Leave a note as {penName}
+            </label>
             <textarea
+              id={`comment-input-${chapterId}`}
               rows={3}
               maxLength={2000}
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
-              placeholder="Share a thought on this chapter..."
-              className={`w-full resize-y rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#d4a359] ${inputCls}`}
+              placeholder="Write your thoughts in the margin…"
+              className="ir-input"
+              style={{ resize: 'vertical' }}
             />
-            {errorMsg && <p className="mt-2 text-xs text-rose-400">{errorMsg}</p>}
-            <div className="mt-2.5 flex items-center justify-between gap-2">
-              <span className={`font-mono text-[11px] ${mutedCls}`}>
-                Posting as{' '}
-                <strong className={headingCls}>
-                  {user.user_metadata?.pen_name || user.email?.split('@')[0] || 'Reader'}
-                </strong>
-              </span>
+            {errorMsg && (
+              <p className="mt-2 text-sm" style={{ color: 'var(--oxblood)' }}>
+                {errorMsg}
+              </p>
+            )}
+            <div className="mt-3 flex justify-end">
               <button
                 type="submit"
                 disabled={posting || !commentText.trim()}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition cursor-pointer disabled:opacity-50 ${primaryBtn}`}
+                className="ir-btn ir-btn--solid ir-btn--sm"
               >
-                <Send className="w-3 h-3" />
-                <span>{posting ? 'Posting...' : 'Post Comment'}</span>
+                <span>{posting ? 'Publishing…' : 'Publish Note'}</span>
+                <span className="ir-arrow" aria-hidden="true">→</span>
               </button>
             </div>
           </form>
         ) : (
-          <div className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4 ${cardCls}`}>
-            <p className={`text-sm ${mutedCls}`}>
-              Sign in with your email & password (or email OTP) to like chapters and leave a note.
+          <div
+            className="flex flex-wrap items-center justify-between gap-4"
+            style={{
+              border: '1px solid var(--rule-strong)',
+              background: 'var(--paper-raised)',
+              padding: '1.25rem 1.4rem',
+            }}
+          >
+            <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: '1rem' }}>
+              Sign in with your Reader Pass to like chapters and leave a note in the margin.
             </p>
             <button
               type="button"
-              onClick={() => onRequireAuth('Sign in to leave a comment on this chapter.')}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold transition cursor-pointer ${primaryBtn}`}
+              onClick={() => onRequireAuth('Sign in to leave a note on this chapter.')}
+              className="ir-btn ir-btn--solid ir-btn--sm"
             >
-              Sign In / Register
+              <span>Sign In / Register</span>
+              <span className="ir-arrow" aria-hidden="true">→</span>
             </button>
           </div>
         )}
 
-        <div className="mt-5 space-y-3">
+        <div className="mt-6">
           {!loading && comments.length === 0 && (
-            <p className={`py-4 text-center font-story italic text-sm ${mutedCls}`}>
-              No margin notes on this chapter yet. Be the first reader to leave one.
+            <p
+              style={{
+                padding: '1.5rem 0',
+                textAlign: 'center',
+                fontStyle: 'italic',
+                color: 'var(--ink-muted)',
+              }}
+            >
+              No margin notes on this chapter yet.
             </p>
           )}
           {comments.map((c) => (
-            <div key={c.id} className={`rounded-xl border p-4 ${cardCls}`}>
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className={`text-xs font-bold ${headingCls}`}>{c.author_name}</span>
-                  <span className={`font-mono text-[10px] ${mutedCls}`}>
-                    · {formatRelativeDate(c.created_at)}
+            <article
+              key={c.id}
+              style={{
+                padding: '1.25rem 0.25rem',
+                borderBottom: '1px solid var(--rule)',
+              }}
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <div className="flex flex-wrap items-baseline gap-2.5">
+                  <span
+                    style={{
+                      fontFamily: 'var(--display)',
+                      fontSize: '1.15rem',
+                      fontWeight: 600,
+                      color: 'var(--ink)',
+                    }}
+                  >
+                    {c.author_name}
                   </span>
+                  <span className="ir-small-caps">{formatDate(c.created_at)}</span>
                 </div>
                 {user?.id === c.user_id && (
                   <button
                     type="button"
                     onClick={() => handleDelete(c.id)}
-                    title="Delete comment"
-                    className={`p-1 hover:text-rose-400 cursor-pointer ${mutedCls}`}
+                    aria-label="Delete comment"
+                    className="ir-icon-btn"
+                    style={{ height: '1.8rem', minWidth: '1.8rem', padding: '0 0.4rem' }}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 )}
               </div>
-              <p className={`mt-2 whitespace-pre-wrap font-story text-[15px] leading-relaxed ${bodyCls}`}>
+              <p
+                style={{
+                  margin: '0.5rem 0 0',
+                  whiteSpace: 'pre-wrap',
+                  color: 'var(--ink-soft)',
+                  fontSize: '1.05rem',
+                  lineHeight: 1.62,
+                }}
+              >
                 {c.body}
               </p>
-            </div>
+            </article>
           ))}
         </div>
       </div>

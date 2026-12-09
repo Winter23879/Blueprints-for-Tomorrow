@@ -4,18 +4,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Edit3,
-  Eye,
-  Feather,
   Heart,
   History,
-  LogOut,
   MessageSquare,
   Moon,
   Pause,
   Play,
   RotateCcw,
   Sun,
-  User,
   Volume2,
   VolumeX,
   X,
@@ -34,10 +30,12 @@ import { ChapterEngagement } from './components/ChapterEngagement';
 import { XYZ_NOVEL } from './data/xyzStory';
 import { supabase } from './lib/supabase';
 import { fetchAllStatsSummary } from './lib/storyMetrics';
+import { toRoman } from './lib/roman';
+import { BrandMark } from './components/BrandMark';
 
 const STORAGE_KEY = 'verma_story_vn_v1';
 const PROGRESS_KEY = 'inkwell_reading_progress_v1';
-const THEME_KEY = 'inkwell_theme_v1';
+const THEME_KEY = 'ir-theme';
 
 const IS_AUTHOR_MODE =
   import.meta.env.DEV &&
@@ -95,6 +93,14 @@ function saveProgress(entry) {
   }
 }
 
+function getWordCount(ch) {
+  const words = ch.paragraphs
+    .filter((p) => p.text)
+    .map((p) => `${p.text} ${p.thoughtTail || ''}`.trim().split(/\s+/).length)
+    .reduce((a, b) => a + b, 0);
+  return { words, mins: Math.max(1, Math.ceil(words / 200)) };
+}
+
 export default function App() {
   const [chapters, setChapters] = useState(() => {
     if (!IS_AUTHOR_MODE) return INITIAL_CHAPTERS;
@@ -110,9 +116,9 @@ export default function App() {
   const [themeKey, setThemeKey] = useState(() => {
     try {
       const saved = localStorage.getItem(THEME_KEY);
-      return saved === 'sepia' ? 'sepia' : 'dark';
+      return saved === 'night' ? 'night' : 'paper';
     } catch {
-      return 'dark';
+      return 'paper';
     }
   });
 
@@ -170,8 +176,9 @@ export default function App() {
   const isLastLine = safeLineIdx >= chapter.lines.length - 1;
   const resolvedMoodId = detectLineMood(currentLine);
 
-  // Sync theme choice
+  // Sync theme attribute on <html> & localStorage
   useEffect(() => {
+    document.documentElement.setAttribute('data-theme', themeKey);
     try {
       localStorage.setItem(THEME_KEY, themeKey);
     } catch {
@@ -180,7 +187,7 @@ export default function App() {
   }, [themeKey]);
 
   const toggleTheme = useCallback(() => {
-    setThemeKey((t) => (t === 'dark' ? 'sepia' : 'dark'));
+    setThemeKey((t) => (t === 'paper' ? 'night' : 'paper'));
   }, []);
 
   // Auth listener
@@ -233,15 +240,17 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, [chapters]);
 
-  const navigateHash = useCallback((nextHash) => {
-    const normalized = nextHash.startsWith('#') ? nextHash : `#${nextHash}`;
-    if (window.location.hash !== normalized) {
-      window.location.hash = normalized;
-    } else {
-      // Already at hash, ensure state reflects it
-      setRoute(parseHashRoute(normalized, chapters));
-    }
-  }, [chapters]);
+  const navigateHash = useCallback(
+    (nextHash) => {
+      const normalized = nextHash.startsWith('#') ? nextHash : `#${nextHash}`;
+      if (window.location.hash !== normalized) {
+        window.location.hash = normalized;
+      } else {
+        setRoute(parseHashRoute(normalized, chapters));
+      }
+    },
+    [chapters]
+  );
 
   const openLibrary = useCallback(() => {
     soundEngine.stopAll();
@@ -249,12 +258,14 @@ export default function App() {
     setLogOpen(false);
     setBpEngageOpen(false);
     navigateHash('#/');
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [navigateHash]);
 
   const openXyzCover = useCallback(() => {
     soundEngine.stopAll();
     setAutoPlay(false);
     navigateHash('#/cold-filter-coffee');
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [navigateHash]);
 
   const openXyzChapter = useCallback(
@@ -348,7 +359,15 @@ export default function App() {
 
   // Auto-play progression
   useEffect(() => {
-    if (!started || !autoPlay || mode !== 'player' || logOpen || bpEngageOpen || isTyping || isLastLine) {
+    if (
+      !started ||
+      !autoPlay ||
+      mode !== 'player' ||
+      logOpen ||
+      bpEngageOpen ||
+      isTyping ||
+      isLastLine
+    ) {
       return undefined;
     }
     const timer = setTimeout(() => {
@@ -384,7 +403,7 @@ export default function App() {
     }
   };
 
-  // Keyboard shortcuts (Space / Enter / RightArrow to advance, LeftArrow to go back)
+  // Keyboard shortcuts
   useEffect(() => {
     if (activeStory !== 'blueprints' || !started || mode !== 'player') return undefined;
     const onKey = (e) => {
@@ -434,12 +453,7 @@ export default function App() {
           themeKey={themeKey}
           onToggleTheme={toggleTheme}
         />
-        <AuthModal
-          open={authModalOpen}
-          onClose={() => setAuthModalOpen(false)}
-          themeKey={themeKey}
-          notice={authNotice}
-        />
+        <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} notice={authNotice} />
       </>
     );
   }
@@ -469,33 +483,444 @@ export default function App() {
   const visibleText = fullText.slice(0, typedChars);
   const hasStageChars = (currentLine?.stageChars || []).length > 0;
 
-  const isSepia = themeKey === 'sepia';
-  const libPage = isSepia ? 'bg-[#f6efe2] text-[#221a12]' : 'bg-[#0d0f14] text-[#e8e3d9]';
-  const libCard = isSepia
-    ? 'border-[#d7c8b1] bg-[#efe5d3]'
-    : 'border-white/10 bg-[#13161f]/95';
-  const libMuted = isSepia ? 'text-[#665543]' : 'text-slate-400';
-  const libHeading = isSepia ? 'text-[#16100a]' : 'text-[#f8f5ee]';
-  const libAccent = isSepia ? 'text-[#8c3a18]' : 'text-[#d4a359]';
-  const libPill = isSepia
-    ? 'border-[#cbbba2] bg-[#eadfcb] text-[#2b2015]'
-    : 'border-white/15 bg-white/[0.04] text-slate-200';
-  const libPrimaryBtn = isSepia
-    ? 'bg-[#8c3a18] text-white hover:bg-[#702d11]'
-    : 'bg-[#d4a359] text-[#0d0f14] hover:bg-[#e1b570]';
-
   const bpStats = statsSummary.blueprints || { views: 0, likes: 0, comments: 0 };
   const xyzStats = statsSummary.xyz || { views: 0, likes: 0, comments: 0 };
+  const latestXyzIdx = XYZ_NOVEL.chapters.length - 1;
+  const latestXyz = XYZ_NOVEL.chapters[latestXyzIdx];
+  const latestXyzMeta = getWordCount(latestXyz);
+  const recentThreeXyz = [...XYZ_NOVEL.chapters]
+    .slice(-3)
+    .reverse()
+    .map((ch, i) => ({ ch, idx: latestXyzIdx - i, meta: getWordCount(ch) }));
 
+  // LIBRARY / LANDING PAGE (Inkwell Reveries Editorial Design)
+  if (!started) {
+    return (
+      <div className="ir-page">
+        <a className="ir-skip" href="#main">
+          Skip to content
+        </a>
+
+        <header className="ir-header">
+          <div className="ir-wrap ir-header-inner">
+            <button
+              type="button"
+              onClick={openLibrary}
+              className="ir-brand"
+              aria-label="Inkwell Reveries, home"
+            >
+              <BrandMark />
+              <span className="ir-brand__name">
+                Inkwell <em>Reveries</em>
+              </span>
+            </button>
+
+            <nav className="ir-nav" aria-label="Primary">
+              <a href="#main" aria-current="page">
+                Library
+              </a>
+              <a href="#featured">Featured</a>
+              <a href="#library">Editions</a>
+              <a href="#press">The Press</a>
+            </nav>
+
+            <div className="ir-header-tools">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-pressed={themeKey === 'night'}
+                aria-label={themeKey === 'night' ? 'Switch to Paper mode' : 'Switch to Night mode'}
+                className="ir-icon-btn"
+              >
+                {themeKey === 'night' ? (
+                  <Sun className="w-4 h-4" />
+                ) : (
+                  <Moon className="w-4 h-4" />
+                )}
+                <span className="hidden sm:inline">
+                  {themeKey === 'night' ? 'Paper' : 'Night'}
+                </span>
+              </button>
+
+              {user ? (
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  title={`Signed in as ${penName} (click to sign out)`}
+                  className="ir-icon-btn ir-icon-btn--bordered"
+                >
+                  <span className="max-w-[90px] truncate">{penName}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleOpenAuth()}
+                  className="ir-icon-btn ir-icon-btn--bordered"
+                >
+                  <span>Reader Pass</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </header>
+
+        <main id="main">
+          {/* Hero */}
+          <section className="ir-hero">
+            <div className="ir-wrap">
+              {savedProgress && (
+                <div className="ir-resume-bar">
+                  <span style={{ color: 'var(--ink-soft)', fontSize: '0.98rem' }}>
+                    <span className="ir-small-caps" style={{ color: 'var(--gold)', marginRight: '0.6rem' }}>
+                      Bookmark
+                    </span>
+                    <strong style={{ color: 'var(--ink)', fontWeight: 500 }}>
+                      {savedProgress.storyTitle}
+                    </strong>{' '}
+                    · Chapter {toRoman(savedProgress.chapterNumber)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (savedProgress.storyId === 'xyz') {
+                        openXyzChapter(savedProgress.chapterIdx || 0);
+                      } else {
+                        openBlueprintsChapter(savedProgress.chapterIdx || 0, savedProgress.lineIdx || 0);
+                      }
+                    }}
+                    className="ir-btn ir-btn--ghost ir-btn--sm"
+                  >
+                    <span>Continue reading</span>
+                    <span className="ir-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              )}
+
+              <div className="ir-hero__grid">
+                <div>
+                  <p className="ir-eyebrow">A journal of serialised fiction</p>
+                  <h1>
+                    The slow pleasure of a story <em>told well.</em>
+                  </h1>
+                  <p className="ir-lede">
+                    Inkwell Reveries is a small press for long stories — published a chapter at a time, read at your own pace, and set in type worth keeping.
+                  </p>
+                  <div className="ir-hero__actions">
+                    <button
+                      type="button"
+                      onClick={() => openXyzChapter(xyzChapterIdx)}
+                      className="ir-btn ir-btn--solid"
+                    >
+                      <span>
+                        {xyzChapterIdx > 0
+                          ? `Continue Cold Filter Coffee`
+                          : 'Begin reading'}
+                      </span>
+                      <span className="ir-arrow" aria-hidden="true">→</span>
+                    </button>
+                    <a className="ir-btn ir-btn--ghost" href="#library">
+                      Browse editions
+                    </a>
+                  </div>
+                  <p className="ir-small-caps ir-hero__meta">
+                    2 Original Works &nbsp;·&nbsp; {XYZ_NOVEL.chapters.length} Chapters of Cold Filter Coffee &nbsp;·&nbsp; Reader Margin Notes
+                  </p>
+                </div>
+
+                <div className="ir-hero__visual">
+                  <button
+                    type="button"
+                    onClick={openXyzCover}
+                    className="ir-cover"
+                    aria-label="Open Cold Filter Coffee, table of contents"
+                  >
+                    <div className="ir-cover__inner">
+                      <p className="ir-cover__imprint">Inkwell Reveries</p>
+                      <p className="ir-cover__diamond" aria-hidden="true">✦ ✦ ✦</p>
+                      <h2 className="ir-cover__title">
+                        Cold
+                        <br />
+                        Filter
+                        <br />
+                        Coffee
+                      </h2>
+                      <p className="ir-cover__sub">A novel in {XYZ_NOVEL.chapters.length} chapters</p>
+                      <p className="ir-cover__author">Chennai · Bengaluru</p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <hr className="ir-rule-double" />
+
+          {/* Featured Serial: Cold Filter Coffee */}
+          <section className="ir-section" id="featured">
+            <div className="ir-wrap">
+              <div className="ir-section-head">
+                <div>
+                  <p className="ir-eyebrow">Now serialising</p>
+                  <h2>{XYZ_NOVEL.title}</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={openXyzCover}
+                  className="ir-section-link"
+                >
+                  All {XYZ_NOVEL.chapters.length} chapters
+                </button>
+              </div>
+
+              <div className="ir-feature">
+                <div className="ir-feature__cover">
+                  <div className="ir-plate">
+                    <span className="ir-small-caps">Latest chapter</span>
+                    <p className="ir-plate__num">{toRoman(latestXyz.number)}</p>
+                    <div className="ir-ornament" aria-hidden="true">❦</div>
+                    <p className="ir-plate__title">{latestXyz.title}</p>
+                    <p className="ir-plate__meta">
+                      {latestXyzMeta.mins} minute read · {latestXyzMeta.words.toLocaleString()} words
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => openXyzChapter(latestXyzIdx)}
+                      className="ir-btn ir-btn--solid"
+                    >
+                      <span>Read the chapter</span>
+                      <span className="ir-arrow" aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="ir-feature__body">
+                  <p className="ir-eyebrow">{XYZ_NOVEL.tags.join(' · ')}</p>
+                  <h3>A quiet reckoning in Chennai, told one evening at a time.</h3>
+                  <p className="ir-feature__byline">
+                    {XYZ_NOVEL.chapters.length} chapters · {xyzStats.views.toLocaleString()} views · {xyzStats.likes.toLocaleString()} likes · {xyzStats.comments.toLocaleString()} notes
+                  </p>
+                  <p className="ir-feature__text">{XYZ_NOVEL.synopsis}</p>
+
+                  <blockquote className="ir-feature__quote">
+                    “Swapna ke paas is duniya mein koi nahi hai—aur mere paas ek chhat, ek steady naukri, aur itni himmat hai ki main uska bhavishya bana sakoon.”
+                    <cite>Chapter Twenty-Nine — Shockwaves at the Old Table</cite>
+                  </blockquote>
+
+                  <ol className="ir-chapter-list">
+                    {recentThreeXyz.map(({ ch, idx, meta }, pos) => (
+                      <li key={ch.id}>
+                        <button
+                          type="button"
+                          onClick={() => openXyzChapter(idx)}
+                          className={`ir-chapter-row ${pos === 0 ? 'ir-chapter-row--current' : ''}`}
+                        >
+                          <span className="ir-chapter-row__no">{toRoman(ch.number)}</span>
+                          <span className="ir-chapter-row__title">
+                            {ch.title}
+                            <small>
+                              {pos === 0 ? 'Latest chapter' : `Chapter ${Number(ch.number)}`} · {meta.words.toLocaleString()} words
+                            </small>
+                          </span>
+                          <span className="ir-chapter-row__meta">{meta.mins} min</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Library: Both Editions */}
+          <section className="ir-section" id="library">
+            <div className="ir-wrap">
+              <div className="ir-section-head">
+                <div>
+                  <p className="ir-eyebrow">The library</p>
+                  <h2>Stories kept in print</h2>
+                </div>
+                <span className="ir-small-caps">Two editions</span>
+              </div>
+
+              <div className="ir-library">
+                <button
+                  type="button"
+                  onClick={openXyzCover}
+                  className="ir-story-card"
+                >
+                  <div className="ir-story-card__cover ir-cover-a">
+                    <div className="ir-story-card__cover-inner">
+                      <p className="ir-story-card__genre">Serialised Novel · {XYZ_NOVEL.status}</p>
+                      <h3 className="ir-story-card__title">Cold Filter Coffee</h3>
+                      <p className="ir-story-card__author">{XYZ_NOVEL.language}</p>
+                    </div>
+                  </div>
+                  <div className="ir-story-card__body">
+                    <p>{XYZ_NOVEL.synopsis}</p>
+                    <div className="ir-story-card__meta">
+                      <span className="ir-small-caps">{XYZ_NOVEL.chapters.length} chapters</span>
+                      <span className="ir-small-caps">
+                        {xyzStats.views} views · {xyzStats.likes} likes · {xyzStats.comments} notes
+                      </span>
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => openBlueprintsChapter(chapterIdx, safeLineIdx)}
+                  className="ir-story-card"
+                >
+                  <div className="ir-story-card__cover ir-cover-b">
+                    <div className="ir-story-card__cover-inner">
+                      <p className="ir-story-card__genre">Interactive Visual Novel · Audio</p>
+                      <h3 className="ir-story-card__title">Blueprints for Tomorrow</h3>
+                      <p className="ir-story-card__author">
+                        {chapter.title} — {chapter.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="ir-story-card__body">
+                    <p>
+                      An illustrated, scored edition with character portraits, ambient weather, and scene-by-scene dialogue. Tap or press Space to read.
+                    </p>
+                    <div className="ir-story-card__meta">
+                      <span className="ir-small-caps">
+                        {chapters.length} {chapters.length === 1 ? 'chapter' : 'chapters'}
+                      </span>
+                      <span className="ir-small-caps">
+                        {bpStats.views} views · {bpStats.likes} likes · {bpStats.comments} notes
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* Quote Band */}
+          <section className="ir-quote-band">
+            <div className="ir-wrap">
+              <div className="ir-ornament" aria-hidden="true">❦</div>
+              <blockquote>
+                “Zindagi sirf apne liye bachane ka naam nahi hai — kabhi-kabhi kisi ek ko poori tarah thaam lena hi sabse bada dharm hota hai.”
+              </blockquote>
+              <cite>From Chapter Twenty-Eight, Cold Filter Coffee</cite>
+            </div>
+          </section>
+
+          {/* Reader Pass Notice Box */}
+          <section className="ir-section" id="press">
+            <div className="ir-wrap">
+              <div className="ir-framed-box p-8 sm:p-12 text-center">
+                <div className="relative z-10 max-w-lg mx-auto">
+                  <p className="ir-eyebrow ir-eyebrow--centered">Reader Pass</p>
+                  <h2
+                    className="ir-heading"
+                    style={{ fontSize: 'clamp(1.8rem, 1vw + 1.5rem, 2.4rem)', marginBottom: '0.85rem' }}
+                  >
+                    Leave your mark in the margins.
+                  </h2>
+                  <p style={{ color: 'var(--ink-soft)', margin: '0 auto 1.75rem' }}>
+                    Register once with your email and password (or sign in by email OTP) to like chapters and keep margin notes under every installment.
+                  </p>
+                  {user ? (
+                    <p className="ir-small-caps" style={{ color: 'var(--gold)' }}>
+                      Signed in as {penName}
+                    </p>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleOpenAuth()}
+                      className="ir-btn ir-btn--solid"
+                    >
+                      <span>Open Reader Pass</span>
+                      <span className="ir-arrow" aria-hidden="true">→</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer className="ir-footer">
+          <div className="ir-wrap">
+            <div className="ir-footer-grid">
+              <div className="ir-footer-brand">
+                <button type="button" onClick={openLibrary} className="ir-brand">
+                  <BrandMark />
+                  <span className="ir-brand__name">
+                    Inkwell <em>Reveries</em>
+                  </span>
+                </button>
+                <p>A small press for long stories. Published from Chennai, read everywhere.</p>
+              </div>
+
+              <div className="ir-footer-col">
+                <h3>Editions</h3>
+                <ul>
+                  <li>
+                    <button type="button" onClick={openXyzCover}>
+                      Cold Filter Coffee
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={() => openXyzChapter(latestXyzIdx)}>
+                      Latest Chapter ({toRoman(latestXyz.number)})
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => openBlueprintsChapter(chapterIdx, safeLineIdx)}
+                    >
+                      Blueprints for Tomorrow
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="ir-footer-col">
+                <h3>Reader</h3>
+                <ul>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => (user ? handleSignOut() : handleOpenAuth())}
+                    >
+                      {user ? `Sign out (${penName})` : 'Sign in / Register'}
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={toggleTheme}>
+                      {themeKey === 'night' ? 'Paper theme' : 'Night theme'}
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="ir-footer-base">
+              <span>© 2026 Inkwell Reveries</span>
+              <span>Type set in Cormorant &amp; EB Garamond</span>
+            </div>
+          </div>
+        </footer>
+
+        <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} notice={authNotice} />
+      </div>
+    );
+  }
+
+  // BLUEPRINTS FOR TOMORROW — VISUAL NOVEL PLAYER
   return (
     <div
       onClick={advance}
-      className="relative h-[100dvh] w-screen overflow-hidden select-none touch-manipulation bg-[#0d0f14] cursor-pointer"
+      className="relative h-[100dvh] w-screen overflow-hidden select-none touch-manipulation bg-[#14120f] cursor-pointer"
     >
-      {/* Background & Atmospheric Effects */}
       <SceneBackdrop bgId={currentLine?.bg} weather={currentLine?.weather} />
 
-      {/* Animated Character Sprites */}
       {(currentLine?.stageChars || []).map((sc) => (
         <CharacterSprite
           key={`${sc.charId}-${sc.position}`}
@@ -507,147 +932,142 @@ export default function App() {
         />
       ))}
 
-      {/* Optional Interactive Phone Group Chat Overlay */}
       <PhoneOverlay overlay={currentLine?.phoneOverlay} />
 
-      {/* Top VN HUD */}
-      {started && (
-        <header
-          onClick={(e) => e.stopPropagation()}
-          className="relative z-30 flex items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-b from-black/75 to-transparent cursor-default"
-        >
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
-            <button
-              type="button"
-              onClick={openLibrary}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md hover:bg-black/75 hover:text-white transition cursor-pointer"
-              title="Back to Inkwell Reveries"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
-              <span>Library</span>
-            </button>
+      <header
+        onClick={(e) => e.stopPropagation()}
+        className="relative z-30 flex items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-b from-black/75 to-transparent cursor-default"
+      >
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <button
+            type="button"
+            onClick={openLibrary}
+            className="inline-flex items-center gap-1.5 border border-white/20 bg-black/55 px-3 py-1.5 text-xs font-medium text-[#ece3d1] backdrop-blur-md hover:border-[#c9a86a] transition cursor-pointer"
+            title="Back to Inkwell Reveries"
+          >
+            <ChevronLeft className="w-3.5 h-3.5" />
+            <span>Library</span>
+          </button>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/15 bg-black/55 px-2.5 sm:px-3 py-1 sm:py-1.5 backdrop-blur-md">
-              <BookOpen className="w-3.5 h-3.5 text-[#d4a359]" />
-              <select
-                value={chapterIdx}
-                onChange={(e) => openBlueprintsChapter(Number(e.target.value), 0)}
-                aria-label="Select Chapter"
-                className="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer"
-              >
-                {chapters.map((ch, idx) => (
-                  <option key={ch.id} value={idx} className="bg-[#0d1117] text-white">
-                    Ch {ch.number}: {ch.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <span className="font-mono text-[10px] sm:text-[11px] text-slate-300/80">
-              {safeLineIdx + 1}/{chapter.lines.length}
-            </span>
+          <div className="flex items-center gap-1.5 sm:gap-2 border border-white/20 bg-black/55 px-2.5 sm:px-3 py-1 sm:py-1.5 backdrop-blur-md">
+            <BookOpen className="w-3.5 h-3.5 text-[#c9a86a]" />
+            <select
+              value={chapterIdx}
+              onChange={(e) => openBlueprintsChapter(Number(e.target.value), 0)}
+              aria-label="Select Chapter"
+              className="bg-transparent text-xs font-semibold text-[#ece3d1] focus:outline-none cursor-pointer"
+            >
+              {chapters.map((ch, idx) => (
+                <option key={ch.id} value={idx} className="bg-[#14120f] text-[#ece3d1]">
+                  Ch {ch.number}: {ch.title}
+                </option>
+              ))}
+            </select>
           </div>
+          <span className="font-mono text-[10px] sm:text-[11px] text-[#c9bfab]/85">
+            {safeLineIdx + 1}/{chapter.lines.length}
+          </span>
+        </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => setBpEngageOpen(true)}
-              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2.5 py-1.5 font-mono text-[11px] text-slate-200 hover:bg-white/10 backdrop-blur-md cursor-pointer"
-              title="Likes & Reader Comments"
-            >
-              <MessageSquare className="w-3 h-3 text-[#d4a359]" />
-              <span className="hidden sm:inline">Notes</span>
-            </button>
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => setBpEngageOpen(true)}
+            className="inline-flex items-center gap-1 border border-white/20 bg-black/50 px-2.5 py-1.5 font-mono text-[11px] text-[#ece3d1] hover:border-[#c9a86a] backdrop-blur-md cursor-pointer"
+            title="Likes & Reader Margin Notes"
+          >
+            <MessageSquare className="w-3 h-3 text-[#c9a86a]" />
+            <span className="hidden sm:inline">Notes</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setAutoPlay((a) => !a)}
-              className={`inline-flex items-center gap-1 rounded-full border px-2 sm:px-2.5 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer transition ${
-                autoPlay
-                  ? 'border-[#d4a359]/60 bg-[#d4a359]/20 text-[#edd3a8]'
-                  : 'border-white/15 bg-black/50 text-slate-200 hover:bg-white/10'
-              }`}
-            >
-              {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-              <span className="hidden sm:inline">Auto</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => setAutoPlay((a) => !a)}
+            className={`inline-flex items-center gap-1 border px-2 sm:px-2.5 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer transition ${
+              autoPlay
+                ? 'border-[#c9a86a] bg-[#c9a86a]/20 text-[#ece3d1]'
+                : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
+            }`}
+          >
+            {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            <span className="hidden sm:inline">Auto</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setLogOpen(true)}
-              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2 sm:px-2.5 py-1.5 font-mono text-[11px] text-slate-200 hover:bg-white/10 backdrop-blur-md cursor-pointer"
-            >
-              <History className="w-3 h-3" />
-              <span className="hidden sm:inline">Log</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => setLogOpen(true)}
+            className="inline-flex items-center gap-1 border border-white/20 bg-black/50 px-2 sm:px-2.5 py-1.5 font-mono text-[11px] text-[#ece3d1] hover:border-[#c9a86a] backdrop-blur-md cursor-pointer"
+          >
+            <History className="w-3 h-3" />
+            <span className="hidden sm:inline">Log</span>
+          </button>
 
+          <button
+            type="button"
+            onClick={() => {
+              const nextMuted = !muted;
+              setMuted(nextMuted);
+              soundEngine.setMuted(nextMuted);
+            }}
+            aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+            className="inline-flex items-center justify-center border border-white/20 bg-black/50 p-1.5 text-[#ece3d1] hover:border-[#c9a86a] backdrop-blur-md cursor-pointer"
+          >
+            {muted ? (
+              <VolumeX className="w-4 h-4 text-[#b06060]" />
+            ) : (
+              <Volume2 className="w-4 h-4 text-[#c9a86a]" />
+            )}
+          </button>
+
+          {IS_AUTHOR_MODE && (
             <button
               type="button"
               onClick={() => {
-                const nextMuted = !muted;
-                setMuted(nextMuted);
-                soundEngine.setMuted(nextMuted);
+                soundEngine.stopAll();
+                setMode('studio');
               }}
-              aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-black/50 p-1.5 text-slate-200 hover:bg-white/10 backdrop-blur-md cursor-pointer"
+              className="inline-flex items-center gap-1.5 border border-[#c9a86a]/60 bg-black/60 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#c9a86a] hover:bg-black/80 backdrop-blur-md cursor-pointer"
             >
-              {muted ? (
-                <VolumeX className="w-4 h-4 text-rose-300" />
-              ) : (
-                <Volume2 className="w-4 h-4 text-[#d4a359]" />
-              )}
+              <Edit3 className="w-3 h-3" />
+              <span>Studio</span>
             </button>
+          )}
+        </div>
+      </header>
 
-            {IS_AUTHOR_MODE && (
-              <button
-                type="button"
-                onClick={() => {
-                  soundEngine.stopAll();
-                  setMode('studio');
-                }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/45 bg-sky-500/20 px-3 py-1.5 font-mono text-[11px] font-semibold text-sky-200 hover:bg-sky-500/30 backdrop-blur-md cursor-pointer"
-              >
-                <Edit3 className="w-3 h-3" />
-                <span>Studio</span>
-              </button>
-            )}
-          </div>
-        </header>
-      )}
-
-      {/* Interactive Text Reader (centered when no character sprites) */}
-      {started && !hasStageChars && (
+      {!hasStageChars && (
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-8 pt-14 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-          <div className="pointer-events-auto w-full max-w-3xl rounded-2xl border border-white/10 bg-[#0c111b]/78 p-5 sm:p-9 backdrop-blur-md shadow-[0_24px_64px_rgba(0,0,0,0.55)]">
+          <div className="pointer-events-auto w-full max-w-3xl border border-[#4a4133] bg-[#14120f]/88 p-5 sm:p-9 backdrop-blur-md">
             {speakerMeta && (
               <div className="mb-3">
-                <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-200">
-                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: speakerMeta.color }} />
+                <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-[#ece3d1]">
+                  <span className="h-2 w-2" style={{ backgroundColor: speakerMeta.color }} />
                   {speakerMeta.name}
                 </span>
-                <div className="mt-2 h-px w-full bg-gradient-to-r from-white/25 via-white/10 to-transparent" />
+                <div className="mt-2 h-px w-full bg-gradient-to-r from-[#c9a86a]/45 via-white/10 to-transparent" />
               </div>
             )}
 
-            <p className="whitespace-pre-line font-story text-[16px] sm:text-xl text-slate-100 leading-relaxed min-h-[5rem] max-h-[55dvh] overflow-y-auto">
+            <p className="whitespace-pre-line font-story text-[17px] sm:text-[21px] text-[#ece3d1] leading-relaxed min-h-[5rem] max-h-[55dvh] overflow-y-auto">
               {visibleText}
               {isTyping && (
-                <span className="inline-block w-1.5 h-4 sm:h-5 ml-1 bg-[#d4a359]/80 animate-pulse align-middle" />
+                <span className="inline-block w-1.5 h-4 sm:h-5 ml-1 bg-[#c9a86a]/85 animate-pulse align-middle" />
               )}
             </p>
 
-            <div className="mt-5 flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <div className="mt-5 flex items-center justify-between text-[11px] font-mono text-[#968a76]">
               <button
                 type="button"
                 onClick={goBack}
                 disabled={safeLineIdx === 0}
-                className="inline-flex items-center gap-1 text-slate-300/80 hover:text-white disabled:opacity-25 cursor-pointer"
+                className="inline-flex items-center gap-1 text-[#c9bfab] hover:text-[#ece3d1] disabled:opacity-25 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Prev</span>
               </button>
 
               {!isLastLine ? (
-                <span className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] text-slate-300">
+                <span className="inline-flex items-center gap-1.5 border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] text-[#c9bfab]">
                   <span>{isTyping ? 'Tap to finish' : 'Tap / Space'}</span>
                   <ChevronRight className="w-3 h-3" />
                 </span>
@@ -656,16 +1076,16 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setBpEngageOpen(true)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#d4a359]/40 bg-[#d4a359]/15 px-2.5 py-1 text-xs text-[#edd3a8] hover:bg-[#d4a359]/25 cursor-pointer"
+                    className="inline-flex items-center gap-1 border border-[#c9a86a]/50 bg-[#c9a86a]/15 px-2.5 py-1 text-xs text-[#ece3d1] hover:bg-[#c9a86a]/25 cursor-pointer"
                   >
-                    <Heart className="w-3 h-3" />
-                    <span>Like & Comment</span>
+                    <Heart className="w-3 h-3 text-[#c9a86a]" />
+                    <span>Like &amp; Note</span>
                   </button>
                   {chapterIdx < chapters.length - 1 && (
                     <button
                       type="button"
                       onClick={() => openBlueprintsChapter(chapterIdx + 1, 0)}
-                      className="rounded-lg bg-[#d4a359] px-3 py-1 text-xs font-bold text-[#0d0f14] hover:bg-[#e1b570] cursor-pointer"
+                      className="bg-[#ece3d1] px-3 py-1 text-xs font-bold text-[#14120f] hover:bg-[#c9a86a] cursor-pointer"
                     >
                       Next: Chapter {chapters[chapterIdx + 1].number} →
                     </button>
@@ -676,7 +1096,7 @@ export default function App() {
                       setLineIdx(0);
                       setTypedChars(0);
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 text-xs text-white hover:bg-white/20 cursor-pointer"
+                    className="inline-flex items-center gap-1 border border-white/20 bg-white/10 px-2.5 py-1 text-xs text-[#ece3d1] hover:bg-white/20 cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" /> Replay
                   </button>
@@ -687,52 +1107,40 @@ export default function App() {
         </div>
       )}
 
-      {/* Bottom Cinematic Dialogue Overlay (when character sprites are on stage) */}
-      {started && hasStageChars && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#04060b] via-[#060911]/88 to-transparent pt-20 sm:pt-28 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      {hasStageChars && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#0f0d0b] via-[#14120f]/90 to-transparent pt-20 sm:pt-28 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <div className="pointer-events-auto mx-auto w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-4xl">
             {speakerMeta && (
               <div className="mb-2.5">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-sm sm:text-base font-bold tracking-wide text-white drop-shadow">
+                  <span className="text-sm sm:text-base font-bold tracking-wide text-[#ece3d1] drop-shadow">
                     {speakerMeta.name}
                   </span>
-                  <div className="flex items-end gap-[2px] h-3 opacity-80" aria-hidden="true">
-                    {[4, 9, 6, 11, 7, 10, 5, 8, 4, 6].map((h, i) => (
-                      <span
-                        key={i}
-                        className={`w-[2px] rounded-full bg-slate-200 transition-all ${
-                          isTyping ? 'animate-pulse' : 'opacity-45'
-                        }`}
-                        style={{ height: `${isTyping ? h : Math.max(2, Math.floor(h * 0.45))}px` }}
-                      />
-                    ))}
-                  </div>
                 </div>
-                <div className="h-px w-full bg-gradient-to-r from-white/40 via-white/20 to-transparent" />
+                <div className="h-px w-full bg-gradient-to-r from-[#c9a86a]/55 via-white/20 to-transparent" />
               </div>
             )}
 
-            <p className="font-sans text-[15px] sm:text-lg font-medium text-slate-100 leading-relaxed min-h-[3.6rem] sm:min-h-[4.2rem] max-h-[25dvh] sm:max-h-none overflow-y-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+            <p className="font-story text-[16px] sm:text-[19px] text-[#ece3d1] leading-relaxed min-h-[3.6rem] sm:min-h-[4.2rem] max-h-[25dvh] sm:max-h-none overflow-y-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
               {visibleText}
               {isTyping && (
-                <span className="inline-block w-1.5 h-4 sm:h-5 ml-1 bg-white/90 animate-pulse align-middle" />
+                <span className="inline-block w-1.5 h-4 sm:h-5 ml-1 bg-[#c9a86a] animate-pulse align-middle" />
               )}
             </p>
 
-            <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-[#968a76]">
               <button
                 type="button"
                 onClick={goBack}
                 disabled={safeLineIdx === 0}
-                className="inline-flex items-center gap-1 text-slate-300/80 hover:text-white disabled:opacity-25 cursor-pointer"
+                className="inline-flex items-center gap-1 text-[#c9bfab] hover:text-[#ece3d1] disabled:opacity-25 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Prev</span>
               </button>
 
               {!isLastLine ? (
-                <span className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] text-slate-300">
+                <span className="inline-flex items-center gap-1.5 border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] text-[#c9bfab]">
                   <span>{isTyping ? 'Tap to finish' : 'Tap / Space'}</span>
                   <ChevronRight className="w-3 h-3" />
                 </span>
@@ -741,16 +1149,16 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setBpEngageOpen(true)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#d4a359]/40 bg-[#d4a359]/15 px-2.5 py-1 text-xs text-[#edd3a8] hover:bg-[#d4a359]/25 cursor-pointer"
+                    className="inline-flex items-center gap-1 border border-[#c9a86a]/50 bg-[#c9a86a]/15 px-2.5 py-1 text-xs text-[#ece3d1] hover:bg-[#c9a86a]/25 cursor-pointer"
                   >
-                    <Heart className="w-3 h-3" />
-                    <span>Like & Comment</span>
+                    <Heart className="w-3 h-3 text-[#c9a86a]" />
+                    <span>Like &amp; Note</span>
                   </button>
                   {chapterIdx < chapters.length - 1 && (
                     <button
                       type="button"
                       onClick={() => openBlueprintsChapter(chapterIdx + 1, 0)}
-                      className="rounded-lg bg-[#d4a359] px-3 py-1 text-xs font-bold text-[#0d0f14] hover:bg-[#e1b570] cursor-pointer"
+                      className="bg-[#ece3d1] px-3 py-1 text-xs font-bold text-[#14120f] hover:bg-[#c9a86a] cursor-pointer"
                     >
                       Next: Chapter {chapters[chapterIdx + 1].number} →
                     </button>
@@ -761,266 +1169,14 @@ export default function App() {
                       setLineIdx(0);
                       setTypedChars(0);
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 text-xs text-white hover:bg-white/20 cursor-pointer"
+                    className="inline-flex items-center gap-1 border border-white/20 bg-white/10 px-2.5 py-1 text-xs text-[#ece3d1] hover:bg-white/20 cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" /> Replay
                   </button>
-                  {IS_AUTHOR_MODE && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        soundEngine.stopAll();
-                        setMode('studio');
-                      }}
-                      className="rounded-lg border border-sky-400/40 bg-sky-500/20 px-2.5 py-1 text-xs text-sky-200 hover:bg-sky-500/30 cursor-pointer"
-                    >
-                      Edit / Write Next
-                    </button>
-                  )}
                 </div>
               )}
             </div>
           </div>
-        </div>
-      )}
-
-      {/* INKWELL REVERIES — Classic Literary Library Home */}
-      {!started && (
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className={`absolute inset-0 z-40 overflow-y-auto transition-colors duration-200 cursor-default ${libPage}`}
-        >
-          {/* Editorial Masthead Bar */}
-          <nav
-            className={`sticky top-0 z-10 border-b backdrop-blur-md ${
-              isSepia ? 'border-[#ddd0bc] bg-[#f6efe2]/92' : 'border-white/10 bg-[#0d0f14]/90'
-            }`}
-          >
-            <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
-              <div className="flex items-center gap-2.5">
-                <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-full border ${
-                    isSepia
-                      ? 'border-[#8c3a18]/30 bg-[#8c3a18]/10 text-[#8c3a18]'
-                      : 'border-[#d4a359]/35 bg-[#d4a359]/10 text-[#d4a359]'
-                  }`}
-                >
-                  <Feather className="w-4 h-4" />
-                </span>
-                <div>
-                  <span className={`block font-story text-lg font-bold tracking-tight leading-none ${libHeading}`}>
-                    Inkwell Reveries
-                  </span>
-                  <span className={`font-mono text-[10px] uppercase tracking-[0.18em] ${libMuted}`}>
-                    Literary Folio
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  aria-label="Toggle Paper or Dark mode"
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium cursor-pointer ${libPill}`}
-                >
-                  {isSepia ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5 text-[#d4a359]" />}
-                  <span className="hidden sm:inline">{isSepia ? 'Ink' : 'Paper'}</span>
-                </button>
-
-                {user ? (
-                  <button
-                    type="button"
-                    onClick={handleSignOut}
-                    title={`Signed in as ${penName} (click to sign out)`}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium cursor-pointer ${libPill}`}
-                  >
-                    <User className="w-3.5 h-3.5" />
-                    <span className="max-w-[95px] truncate">{penName}</span>
-                    <LogOut className="w-3 h-3 opacity-70" />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handleOpenAuth()}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold cursor-pointer ${libPrimaryBtn}`}
-                  >
-                    <User className="w-3.5 h-3.5" />
-                    <span>Reader Pass</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          </nav>
-
-          {/* Main Library Content */}
-          <main className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
-            <header className="max-w-2xl">
-              <p className={`font-mono text-[11px] uppercase tracking-[0.22em] ${libAccent}`}>
-                Selected Works · Serialized Fiction
-              </p>
-              <h1 className={`mt-2.5 font-story text-4xl font-bold tracking-tight sm:text-5xl ${libHeading}`}>
-                Stories kept in ink &amp; quiet hours.
-              </h1>
-              <p className={`mt-3 font-story text-base sm:text-lg leading-relaxed ${libMuted}`}>
-                Two original works told in different forms — an atmospheric visual novel with original score, and an unhurried serialized novel built for long evenings.
-              </p>
-            </header>
-
-            {/* Saved Reading Bookmark Strip */}
-            {savedProgress && (
-              <div
-                className={`mt-7 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 ${libCard}`}
-              >
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm">
-                  <BookOpen className={`w-4 h-4 shrink-0 ${libAccent}`} />
-                  <span>
-                    <span className={libMuted}>Continue reading: </span>
-                    <strong className={libHeading}>{savedProgress.storyTitle}</strong>
-                    <span className={libMuted}> · Chapter {savedProgress.chapterNumber}</span>
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (savedProgress.storyId === 'xyz') {
-                      openXyzChapter(savedProgress.chapterIdx || 0);
-                    } else {
-                      openBlueprintsChapter(savedProgress.chapterIdx || 0, savedProgress.lineIdx || 0);
-                    }
-                  }}
-                  className={`rounded-full px-4 py-1.5 text-xs font-bold cursor-pointer ${libPrimaryBtn}`}
-                >
-                  Resume →
-                </button>
-              </div>
-            )}
-
-            <div className={`my-8 h-px w-full ${isSepia ? 'bg-[#d7c8b1]' : 'bg-white/10'}`} />
-
-            {/* Curated Story Editions */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Volume I: Blueprints for Tomorrow */}
-              <article
-                className={`flex flex-col justify-between rounded-2xl border border-l-[3px] p-6 sm:p-7 transition ${libCard} ${
-                  isSepia ? 'border-l-[#8c3a18]' : 'border-l-[#d4a359]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className={`font-mono text-[10px] uppercase tracking-[0.2em] ${libAccent}`}>
-                      Volume I · Audio Visual Novel
-                    </span>
-                    <span className={`font-mono text-[11px] ${libMuted}`}>
-                      {chapters.length} {chapters.length === 1 ? 'Chapter' : 'Chapters'}
-                    </span>
-                  </div>
-
-                  <h2 className={`mt-3 font-story text-2xl sm:text-3xl font-bold tracking-tight ${libHeading}`}>
-                    Blueprints for Tomorrow
-                  </h2>
-                  <p className={`mt-1 font-story italic text-sm ${libMuted}`}>
-                    {chapter.title} — {chapter.subtitle}
-                  </p>
-
-                  <p className={`mt-4 text-sm leading-relaxed ${libMuted}`}>
-                    An illustrated, scored reading experience with character portraits, ambient weather, and dialogue logs. Tap or press Space to turn pages.
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-current/10">
-                  <div className={`mb-4 flex items-center gap-4 font-mono text-[11px] ${libMuted}`}>
-                    <span className="inline-flex items-center gap-1">
-                      <Eye className="w-3.5 h-3.5" />
-                      {bpStats.views}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Heart className="w-3.5 h-3.5" />
-                      {bpStats.likes}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      {bpStats.comments}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => openBlueprintsChapter(chapterIdx, safeLineIdx)}
-                    className={`w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition cursor-pointer ${libPrimaryBtn}`}
-                  >
-                    <Volume2 className="w-4 h-4" />
-                    <span>
-                      {safeLineIdx > 0 || chapterIdx > 0
-                        ? `Resume Ch. ${chapter.number} (With Score)`
-                        : 'Open Edition (With Score)'}
-                    </span>
-                  </button>
-                </div>
-              </article>
-
-              {/* Volume II: Cold Filter Coffee */}
-              <article
-                className={`flex flex-col justify-between rounded-2xl border border-l-[3px] p-6 sm:p-7 transition ${libCard} ${
-                  isSepia ? 'border-l-[#274c77]' : 'border-l-[#7aa2d4]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`font-mono text-[10px] uppercase tracking-[0.2em] ${
-                        isSepia ? 'text-[#274c77]' : 'text-[#8db3e2]'
-                      }`}
-                    >
-                      Volume II · Serialized Novel
-                    </span>
-                    <span className={`font-mono text-[11px] ${libMuted}`}>
-                      {XYZ_NOVEL.chapters.length} Chapters
-                    </span>
-                  </div>
-
-                  <h2 className={`mt-3 font-story text-2xl sm:text-3xl font-bold tracking-tight ${libHeading}`}>
-                    Cold Filter Coffee
-                  </h2>
-                  <p className={`mt-1 font-story italic text-sm ${libMuted}`}>
-                    {XYZ_NOVEL.language} · {XYZ_NOVEL.status}
-                  </p>
-
-                  <p className={`mt-4 text-sm leading-relaxed ${libMuted}`}>{XYZ_NOVEL.synopsis}</p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-current/10">
-                  <div className={`mb-4 flex items-center gap-4 font-mono text-[11px] ${libMuted}`}>
-                    <span className="inline-flex items-center gap-1">
-                      <Eye className="w-3.5 h-3.5" />
-                      {xyzStats.views}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Heart className="w-3.5 h-3.5" />
-                      {xyzStats.likes}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      {xyzStats.comments}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={openXyzCover}
-                    className={`w-full inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition cursor-pointer ${libPill} hover:opacity-85`}
-                  >
-                    <BookOpen className="w-4 h-4" />
-                    <span>Open Table of Contents ({XYZ_NOVEL.chapters.length} Chapters)</span>
-                  </button>
-                </div>
-              </article>
-            </div>
-
-            <footer className={`mt-12 border-t pt-6 text-center font-mono text-[11px] ${libMuted} ${isSepia ? 'border-[#d7c8b1]' : 'border-white/10'}`}>
-              Inkwell Reveries · Original Stories · Sign in with your Reader Pass to leave chapter likes &amp; margin notes.
-            </footer>
-          </main>
         </div>
       )}
 
@@ -1035,14 +1191,16 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[80vh] flex flex-col rounded-2xl border border-white/15 bg-[#0e131d] p-5 shadow-2xl"
+            className="w-full max-w-2xl max-h-[80vh] flex flex-col border border-[#4a4133] bg-[#14120f] p-6"
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
-              <h2 className="font-bold text-white">Dialogue Log — Chapter {chapter.number}</h2>
+            <div className="flex items-center justify-between border-b border-[#332d25] pb-3 mb-3">
+              <h2 className="font-display text-2xl text-[#ece3d1]">
+                Dialogue Log — Chapter {chapter.number}
+              </h2>
               <button
                 type="button"
                 onClick={() => setLogOpen(false)}
-                className="p-1 text-slate-400 hover:text-white cursor-pointer"
+                className="p-1 text-[#968a76] hover:text-[#ece3d1] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1059,15 +1217,15 @@ export default function App() {
                       setTypedChars(9999);
                       setLogOpen(false);
                     }}
-                    className="w-full text-left rounded-xl border border-white/10 bg-white/[0.03] p-3 hover:border-[#d4a359]/40 cursor-pointer"
+                    className="w-full text-left border border-[#332d25] bg-[#1b1814] p-3 hover:border-[#c9a86a] cursor-pointer"
                   >
                     <span
                       className="block font-mono text-[10px] font-semibold uppercase mb-1"
-                      style={{ color: sp ? sp.color : '#94a3b8' }}
+                      style={{ color: sp ? sp.color : '#968a76' }}
                     >
                       {sp ? sp.name : 'Narration'}
                     </span>
-                    <p className="font-story text-sm text-slate-200">{l.text}</p>
+                    <p className="font-story text-base text-[#ece3d1]">{l.text}</p>
                   </button>
                 );
               })}
@@ -1083,49 +1241,51 @@ export default function App() {
             e.stopPropagation();
             setBpEngageOpen(false);
           }}
+          data-theme="night"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#0d0f14] p-5 sm:p-6 shadow-2xl cursor-default"
+            className="ir-framed-box w-full max-w-2xl max-h-[85vh] overflow-y-auto p-6 sm:p-8 cursor-default"
+            style={{ background: 'var(--paper)', color: 'var(--ink)' }}
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#d4a359]">
-                  Blueprints for Tomorrow
-                </span>
-                <h2 className="font-story text-xl font-bold text-white">
-                  Chapter {chapter.number}: {chapter.title}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setBpEngageOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-white cursor-pointer"
+            <div className="relative z-10">
+              <div
+                className="flex items-center justify-between pb-3"
+                style={{ borderBottom: '1px solid var(--rule)' }}
               >
-                <X className="w-4 h-4" />
-              </button>
+                <div>
+                  <span className="ir-small-caps" style={{ color: 'var(--gold)' }}>
+                    Blueprints for Tomorrow
+                  </span>
+                  <h2 className="ir-heading" style={{ fontSize: '1.65rem', margin: '0.2rem 0 0' }}>
+                    Chapter {toRoman(chapter.number)}: {chapter.title}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setBpEngageOpen(false)}
+                  className="ir-icon-btn"
+                  aria-label="Close margin notes"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <ChapterEngagement
+                key={`bp-${chapter.id}`}
+                storyId="blueprints"
+                chapterId={chapter.id}
+                chapterLabel={`Chapter ${toRoman(chapter.number)}`}
+                user={user}
+                onRequireAuth={(msg) => handleOpenAuth(msg)}
+                compact
+              />
             </div>
-            <ChapterEngagement
-              key={`bp-${chapter.id}`}
-              storyId="blueprints"
-              chapterId={chapter.id}
-              chapterLabel={`Chapter ${chapter.number}`}
-              user={user}
-              onRequireAuth={(msg) => handleOpenAuth(msg)}
-              themeKey="dark"
-              compact
-            />
           </div>
         </div>
       )}
 
-      <AuthModal
-        open={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        themeKey={started ? 'dark' : themeKey}
-        notice={authNotice}
-      />
+      <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} notice={authNotice} />
     </div>
   );
 }

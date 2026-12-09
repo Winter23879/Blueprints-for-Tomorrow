@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Feather, KeyRound, Mail, ShieldCheck, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
-export function AuthModal({ open, onClose, themeKey = 'dark', notice = '' }) {
+export function AuthModal({ open, onClose, notice = '' }) {
   const [tab, setTab] = useState('login'); // 'login' | 'signup' | 'otp-login' | 'verify-otp'
   const [otpType, setOtpType] = useState('signup'); // 'signup' | 'email'
   const [email, setEmail] = useState('');
@@ -14,18 +14,6 @@ export function AuthModal({ open, onClose, themeKey = 'dark', notice = '' }) {
   const [infoMsg, setInfoMsg] = useState('');
 
   if (!open) return null;
-
-  const isSepia = themeKey === 'sepia';
-  const surface = isSepia
-    ? 'bg-[#f7f1e5] text-[#1c1610] border-[#d6c8b2]'
-    : 'bg-[#11141c] text-slate-100 border-white/15';
-  const inputCls = isSepia
-    ? 'bg-[#efe5d3] border-[#cbbba2] text-[#1c1610] placeholder:text-[#7c6a56]'
-    : 'bg-[#0b0d12] border-white/15 text-slate-100 placeholder:text-slate-500';
-  const muted = isSepia ? 'text-[#5c4e3f]' : 'text-slate-400';
-  const primaryBtn = isSepia
-    ? 'bg-[#8c3a18] text-white hover:bg-[#702d11]'
-    : 'bg-[#d4a359] text-[#11141c] hover:bg-[#dfb36f]';
 
   const resetMessages = () => {
     setErrorMsg('');
@@ -82,7 +70,7 @@ export function AuthModal({ open, onClose, themeKey = 'dark', notice = '' }) {
       setOtpType('signup');
       setTab('verify-otp');
       setInfoMsg(
-        `We sent a verification OTP / link to ${cleanEmail}. Enter the 6-digit code below or click the email link.`
+        `A verification link and code have been dispatched to ${cleanEmail}. Click the email link or enter the 6-digit code below.`
       );
     } catch (err) {
       setErrorMsg(err.message || 'Could not create account.');
@@ -108,9 +96,7 @@ export function AuthModal({ open, onClose, themeKey = 'dark', notice = '' }) {
       if (error) throw error;
       setOtpType('email');
       setTab('verify-otp');
-      setInfoMsg(
-        `A one-time code has been sent to ${cleanEmail}. Check your inbox (and spam folder).`
-      );
+      setInfoMsg(`A sign-in email has been dispatched to ${cleanEmail}. Check your inbox.`);
     } catch (err) {
       setErrorMsg(err.message || 'Could not send OTP email.');
     } finally {
@@ -156,9 +142,9 @@ export function AuthModal({ open, onClose, themeKey = 'dark', notice = '' }) {
         });
         if (error) throw error;
       }
-      setInfoMsg(`A fresh OTP has been sent to ${cleanEmail}.`);
+      setInfoMsg(`A fresh email has been dispatched to ${cleanEmail}.`);
     } catch (err) {
-      setErrorMsg(err.message || 'Please wait a moment before requesting another OTP.');
+      setErrorMsg(err.message || 'Please wait a moment before requesting another email.');
     } finally {
       setLoading(false);
     }
@@ -167,280 +153,314 @@ export function AuthModal({ open, onClose, themeKey = 'dark', notice = '' }) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+      style={{ backgroundColor: 'rgba(20, 18, 15, 0.72)', backdropFilter: 'blur(4px)' }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-md rounded-2xl border p-6 sm:p-7 shadow-2xl ${surface}`}
+        className="ir-framed-box w-full max-w-md p-7 sm:p-9"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-dialog-title"
       >
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4a359]">
-              <Feather className="w-3.5 h-3.5" />
-              <span>Inkwell Reveries · Reader Pass</span>
-            </div>
-            <h2 className="mt-1.5 font-story text-2xl font-bold tracking-tight">
-              {tab === 'signup'
-                ? 'Create Your Reader Pass'
-                : tab === 'verify-otp'
-                ? 'Verify Your Email'
-                : tab === 'otp-login'
-                ? 'Sign In via Email OTP'
-                : 'Sign In to Inkwell Reveries'}
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close sign in dialog"
-            className={`rounded-full p-1.5 hover:opacity-75 cursor-pointer ${muted}`}
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        {notice && (
-          <p className="mt-3 rounded-lg border border-[#d4a359]/30 bg-[#d4a359]/10 px-3 py-2 text-xs">
-            {notice}
-          </p>
-        )}
-
-        {tab !== 'verify-otp' && (
-          <div className="mt-5 grid grid-cols-3 gap-1 rounded-xl border border-current/10 p-1 text-xs font-medium">
-            <button
-              type="button"
-              onClick={() => {
-                resetMessages();
-                setTab('login');
-              }}
-              className={`rounded-lg py-1.5 transition cursor-pointer ${
-                tab === 'login' ? primaryBtn + ' font-semibold' : muted
-              }`}
-            >
-              ID & Pass
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                resetMessages();
-                setTab('otp-login');
-              }}
-              className={`rounded-lg py-1.5 transition cursor-pointer ${
-                tab === 'otp-login' ? primaryBtn + ' font-semibold' : muted
-              }`}
-            >
-              Email OTP
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                resetMessages();
-                setTab('signup');
-              }}
-              className={`rounded-lg py-1.5 transition cursor-pointer ${
-                tab === 'signup' ? primaryBtn + ' font-semibold' : muted
-              }`}
-            >
-              Register
-            </button>
-          </div>
-        )}
-
-        {errorMsg && (
-          <p className="mt-4 rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
-            {errorMsg}
-          </p>
-        )}
-        {infoMsg && (
-          <p className="mt-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
-            {infoMsg}
-          </p>
-        )}
-
-        {tab === 'login' && (
-          <form onSubmit={handlePasswordLogin} className="mt-5 space-y-3.5">
+        <div className="relative z-10">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <label className={`block font-mono text-[11px] uppercase tracking-wider mb-1 ${muted}`}>
-                Email ID
-              </label>
-              <div className="relative">
-                <Mail className={`w-4 h-4 absolute left-3 top-3 ${muted}`} />
+              <p className="ir-eyebrow" style={{ marginBottom: '0.55rem' }}>
+                Reader Pass
+              </p>
+              <h2
+                id="auth-dialog-title"
+                className="ir-heading"
+                style={{ fontSize: '1.85rem', margin: 0 }}
+              >
+                {tab === 'signup'
+                  ? 'Register as a Reader'
+                  : tab === 'verify-otp'
+                  ? 'Verify Your Address'
+                  : tab === 'otp-login'
+                  ? 'Sign In by Email'
+                  : 'Sign In'}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close sign in dialog"
+              className="ir-icon-btn"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {notice && (
+            <p
+              style={{
+                borderLeft: '2px solid var(--gold)',
+                paddingLeft: '0.85rem',
+                color: 'var(--ink-soft)',
+                fontSize: '0.96rem',
+                fontStyle: 'italic',
+                marginTop: '1rem',
+              }}
+            >
+              {notice}
+            </p>
+          )}
+
+          {tab !== 'verify-otp' && (
+            <div
+              className="mt-5 grid grid-cols-3"
+              style={{ borderBottom: '1px solid var(--rule)' }}
+            >
+              {[
+                { id: 'login', label: 'ID & Pass' },
+                { id: 'otp-login', label: 'Email OTP' },
+                { id: 'signup', label: 'Register' },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    resetMessages();
+                    setTab(item.id);
+                  }}
+                  style={{
+                    fontFamily: 'var(--sans)',
+                    fontSize: '0.68rem',
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    padding: '0.7rem 0.4rem',
+                    background: 'transparent',
+                    border: 0,
+                    borderBottom: tab === item.id ? '2px solid var(--gold)' : '2px solid transparent',
+                    color: tab === item.id ? 'var(--ink)' : 'var(--ink-muted)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {errorMsg && (
+            <p
+              style={{
+                marginTop: '1rem',
+                border: '1px solid var(--oxblood)',
+                padding: '0.65rem 0.85rem',
+                color: 'var(--oxblood)',
+                fontSize: '0.92rem',
+              }}
+            >
+              {errorMsg}
+            </p>
+          )}
+
+          {infoMsg && (
+            <p
+              style={{
+                marginTop: '1rem',
+                border: '1px solid var(--gold)',
+                padding: '0.65rem 0.85rem',
+                color: 'var(--ink-soft)',
+                fontSize: '0.92rem',
+              }}
+            >
+              {infoMsg}
+            </p>
+          )}
+
+          {tab === 'login' && (
+            <form onSubmit={handlePasswordLogin} className="mt-5 space-y-4">
+              <div>
+                <label htmlFor="auth-login-email" className="ir-small-caps block mb-1.5">
+                  Email ID
+                </label>
                 <input
+                  id="auth-login-email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="reader@example.com"
-                  className={`w-full rounded-xl border pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#d4a359] ${inputCls}`}
+                  className="ir-input"
                 />
               </div>
-            </div>
-            <div>
-              <label className={`block font-mono text-[11px] uppercase tracking-wider mb-1 ${muted}`}>
-                Password
-              </label>
-              <div className="relative">
-                <KeyRound className={`w-4 h-4 absolute left-3 top-3 ${muted}`} />
+              <div>
+                <label htmlFor="auth-login-pass" className="ir-small-caps block mb-1.5">
+                  Password
+                </label>
                 <input
+                  id="auth-login-pass"
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className={`w-full rounded-xl border pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#d4a359] ${inputCls}`}
+                  placeholder="Your password"
+                  className="ir-input"
                 />
               </div>
-            </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className={`w-full rounded-xl py-2.5 text-sm font-bold transition cursor-pointer disabled:opacity-60 ${primaryBtn}`}
-            >
-              {loading ? 'Signing in...' : 'Sign In'}
-            </button>
-          </form>
-        )}
+              <button
+                type="submit"
+                disabled={loading}
+                className="ir-btn ir-btn--solid w-full"
+              >
+                <span>{loading ? 'Signing in…' : 'Sign In'}</span>
+                <span className="ir-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+          )}
 
-        {tab === 'signup' && (
-          <form onSubmit={handleSignUp} className="mt-5 space-y-3.5">
-            <div>
-              <label className={`block font-mono text-[11px] uppercase tracking-wider mb-1 ${muted}`}>
-                Pen Name / Reader ID
-              </label>
-              <input
-                type="text"
-                required
-                minLength={2}
-                maxLength={32}
-                value={penName}
-                onChange={(e) => setPenName(e.target.value)}
-                placeholder="e.g. Aarav_K"
-                className={`w-full rounded-xl border px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#d4a359] ${inputCls}`}
-              />
-            </div>
-            <div>
-              <label className={`block font-mono text-[11px] uppercase tracking-wider mb-1 ${muted}`}>
-                Email ID (OTP will be sent here)
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="reader@example.com"
-                className={`w-full rounded-xl border px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#d4a359] ${inputCls}`}
-              />
-            </div>
-            <div>
-              <label className={`block font-mono text-[11px] uppercase tracking-wider mb-1 ${muted}`}>
-                Password (min 6 characters)
-              </label>
-              <input
-                type="password"
-                required
-                minLength={6}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Create a password"
-                className={`w-full rounded-xl border px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#d4a359] ${inputCls}`}
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className={`w-full rounded-xl py-2.5 text-sm font-bold transition cursor-pointer disabled:opacity-60 ${primaryBtn}`}
-            >
-              {loading ? 'Sending OTP...' : 'Create Account & Send Email OTP'}
-            </button>
-          </form>
-        )}
-
-        {tab === 'otp-login' && (
-          <form onSubmit={handleSendLoginOtp} className="mt-5 space-y-3.5">
-            <div>
-              <label className={`block font-mono text-[11px] uppercase tracking-wider mb-1 ${muted}`}>
-                Email ID
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="reader@example.com"
-                className={`w-full rounded-xl border px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#d4a359] ${inputCls}`}
-              />
-            </div>
-            <div>
-              <label className={`block font-mono text-[11px] uppercase tracking-wider mb-1 ${muted}`}>
-                Pen Name (if new reader)
-              </label>
-              <input
-                type="text"
-                maxLength={32}
-                value={penName}
-                onChange={(e) => setPenName(e.target.value)}
-                placeholder="Optional display name"
-                className={`w-full rounded-xl border px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#d4a359] ${inputCls}`}
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className={`w-full rounded-xl py-2.5 text-sm font-bold transition cursor-pointer disabled:opacity-60 ${primaryBtn}`}
-            >
-              {loading ? 'Sending OTP...' : 'Send Login OTP to Email'}
-            </button>
-          </form>
-        )}
-
-        {tab === 'verify-otp' && (
-          <form onSubmit={handleVerifyOtp} className="mt-5 space-y-3.5">
-            <div>
-              <label className={`block font-mono text-[11px] uppercase tracking-wider mb-1 ${muted}`}>
-                6-Digit Email OTP
-              </label>
-              <div className="relative">
-                <ShieldCheck className={`w-4 h-4 absolute left-3 top-3 ${muted}`} />
+          {tab === 'signup' && (
+            <form onSubmit={handleSignUp} className="mt-5 space-y-4">
+              <div>
+                <label htmlFor="auth-signup-pen" className="ir-small-caps block mb-1.5">
+                  Pen Name / Reader ID
+                </label>
                 <input
+                  id="auth-signup-pen"
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={32}
+                  value={penName}
+                  onChange={(e) => setPenName(e.target.value)}
+                  placeholder="e.g. Aarav K."
+                  className="ir-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="auth-signup-email" className="ir-small-caps block mb-1.5">
+                  Email ID (OTP / Link sent here)
+                </label>
+                <input
+                  id="auth-signup-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="reader@example.com"
+                  className="ir-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="auth-signup-pass" className="ir-small-caps block mb-1.5">
+                  Password (min 6 characters)
+                </label>
+                <input
+                  id="auth-signup-pass"
+                  type="password"
+                  required
+                  minLength={6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Choose a password"
+                  className="ir-input"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="ir-btn ir-btn--solid w-full"
+              >
+                <span>{loading ? 'Sending…' : 'Register & Send Email'}</span>
+                <span className="ir-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+          )}
+
+          {tab === 'otp-login' && (
+            <form onSubmit={handleSendLoginOtp} className="mt-5 space-y-4">
+              <div>
+                <label htmlFor="auth-otp-email" className="ir-small-caps block mb-1.5">
+                  Email ID
+                </label>
+                <input
+                  id="auth-otp-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="reader@example.com"
+                  className="ir-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="auth-otp-pen" className="ir-small-caps block mb-1.5">
+                  Pen Name (for new readers)
+                </label>
+                <input
+                  id="auth-otp-pen"
+                  type="text"
+                  maxLength={32}
+                  value={penName}
+                  onChange={(e) => setPenName(e.target.value)}
+                  placeholder="Optional display name"
+                  className="ir-input"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="ir-btn ir-btn--solid w-full"
+              >
+                <span>{loading ? 'Dispatching…' : 'Send Email OTP / Link'}</span>
+                <span className="ir-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+          )}
+
+          {tab === 'verify-otp' && (
+            <form onSubmit={handleVerifyOtp} className="mt-5 space-y-4">
+              <div>
+                <label htmlFor="auth-verify-code" className="ir-small-caps block mb-1.5">
+                  6-Digit Verification Code
+                </label>
+                <input
+                  id="auth-verify-code"
                   type="text"
                   inputMode="numeric"
                   required
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value)}
                   placeholder="123456"
-                  className={`w-full rounded-xl border pl-9 pr-3 py-2.5 font-mono text-base tracking-[0.25em] focus:outline-none focus:ring-1 focus:ring-[#d4a359] ${inputCls}`}
+                  className="ir-input"
+                  style={{ letterSpacing: '0.28em' }}
                 />
               </div>
-            </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className={`w-full rounded-xl py-2.5 text-sm font-bold transition cursor-pointer disabled:opacity-60 ${primaryBtn}`}
-            >
-              {loading ? 'Verifying...' : 'Verify OTP & Continue'}
-            </button>
-            <div className="flex items-center justify-between text-xs pt-1">
               <button
-                type="button"
-                onClick={handleResendOtp}
+                type="submit"
                 disabled={loading}
-                className="underline hover:opacity-80 cursor-pointer"
+                className="ir-btn ir-btn--solid w-full"
               >
-                Resend OTP
+                <span>{loading ? 'Verifying…' : 'Verify & Continue'}</span>
+                <span className="ir-arrow" aria-hidden="true">→</span>
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  resetMessages();
-                  setTab('login');
-                }}
-                className={`hover:underline cursor-pointer ${muted}`}
-              >
-                ← Back to sign in
-              </button>
-            </div>
-          </form>
-        )}
+              <div className="flex items-center justify-between pt-2">
+                <button
+                  type="button"
+                  onClick={handleResendOtp}
+                  disabled={loading}
+                  className="ir-section-link"
+                >
+                  Resend email
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetMessages();
+                    setTab('login');
+                  }}
+                  className="ir-section-link"
+                >
+                  ← Back to sign in
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
       </div>
     </div>
   );

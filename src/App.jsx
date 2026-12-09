@@ -26,6 +26,7 @@ import { PhoneOverlay } from './components/PhoneOverlay';
 import { StoryStudio } from './components/StoryStudio';
 import { PlainNovelReader } from './components/PlainNovelReader';
 import { AuthModal } from './components/AuthModal';
+import { AccountModal } from './components/AccountModal';
 import { ChapterEngagement } from './components/ChapterEngagement';
 import { XYZ_NOVEL } from './data/xyzStory';
 import { supabase } from './lib/supabase';
@@ -33,6 +34,7 @@ import { fetchAllStatsSummary } from './lib/storyMetrics';
 import { toRoman } from './lib/roman';
 import { BrandMark } from './components/BrandMark';
 import coldFilterCover from './assets/cold-filter-coffee-cover.png';
+import blueprintsCover from './assets/blueprints-for-tomorrow-cover.jpg';
 
 const STORAGE_KEY = 'verma_story_vn_v1';
 const PROGRESS_KEY = 'inkwell_reading_progress_v1';
@@ -206,6 +208,7 @@ export default function App() {
   // Supabase Auth & Library stats
   const [user, setUser] = useState(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [authNotice, setAuthNotice] = useState('');
   const [statsSummary, setStatsSummary] = useState({});
   const [guidelinesOpen, setGuidelinesOpen] = useState(false);
@@ -534,11 +537,18 @@ export default function App() {
           onBackToLibrary={openLibrary}
           user={user}
           onOpenAuth={handleOpenAuth}
-          onSignOut={handleSignOut}
+          onOpenAccount={() => setAccountModalOpen(true)}
           themeKey={themeKey}
           onToggleTheme={toggleTheme}
         />
         <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} notice={authNotice} />
+        <AccountModal
+          key={user?.id || 'guest'}
+          open={accountModalOpen}
+          onClose={() => setAccountModalOpen(false)}
+          user={user}
+          onSignOut={handleSignOut}
+        />
       </>
     );
   }
@@ -630,8 +640,8 @@ export default function App() {
               {user ? (
                 <button
                   type="button"
-                  onClick={handleSignOut}
-                  title={`Signed in as ${penName} (click to sign out)`}
+                  onClick={() => setAccountModalOpen(true)}
+                  title={`Signed in as ${penName} (manage Reader Pass)`}
                   className="ir-icon-btn ir-icon-btn--bordered"
                 >
                   <span className="max-w-[90px] truncate">{penName}</span>
@@ -821,14 +831,11 @@ export default function App() {
                   onClick={() => openBlueprintsChapter(chapterIdx, safeLineIdx)}
                   className="ir-story-card"
                 >
-                  <div className="ir-story-card__cover ir-cover-b">
-                    <div className="ir-story-card__cover-inner">
-                      <p className="ir-story-card__genre">Interactive Visual Novel · Audio</p>
-                      <h3 className="ir-story-card__title">Blueprints for Tomorrow</h3>
-                      <p className="ir-story-card__author">
-                        by {XYZ_NOVEL.author}
-                      </p>
-                    </div>
+                  <div className="ir-story-card__cover ir-story-card__cover--art">
+                    <img
+                      src={blueprintsCover}
+                      alt="Blueprints for Tomorrow book cover by Winter"
+                    />
                   </div>
                   <div className="ir-story-card__body">
                     <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
@@ -921,17 +928,17 @@ export default function App() {
                   onClick={() => setGuidelinesOpen(true)}
                   className="ir-section-link"
                 >
-                  Submit a story
+                  Submissions closed
                 </button>
               </div>
 
               <div className="ir-feature">
                 <div className="ir-feature__body">
                   <p className="ir-feature__text" style={{ maxWidth: '44ch' }}>
-                    Inkwell Reveries is open to serial fiction in any genre, so long as it is patient with its people. We publish in seasons, edit closely, and pay a flat rate per chapter — no algorithm, no word-count games, no cover contests.
+                    Inkwell Reveries is a small press for patient serial fiction — edited closely, published in chapters, with no algorithm or word-count games.
                   </p>
                   <p className="ir-feature__text" style={{ maxWidth: '44ch', marginTop: '1rem' }}>
-                    Send the first two chapters and a one-page outline. We read everything, and we answer.
+                    We are <strong>currently not taking any submissions</strong> while we finish our ongoing serials. When the next reading window opens, guidelines and submission details will be posted here.
                   </p>
                   <div className="ir-hero__actions" style={{ marginTop: '2rem' }}>
                     <button
@@ -948,6 +955,19 @@ export default function App() {
                 <div className="ir-feature__body ir-writers-meta">
                   <dl style={{ margin: 0, display: 'grid', gap: '1.25rem' }}>
                     <div>
+                      <dt className="ir-small-caps">Submissions</dt>
+                      <dd
+                        style={{
+                          margin: '0.3rem 0 0',
+                          fontFamily: 'var(--display)',
+                          fontSize: '1.35rem',
+                          color: 'var(--oxblood)',
+                        }}
+                      >
+                        Currently closed
+                      </dd>
+                    </div>
+                    <div>
                       <dt className="ir-small-caps">Reading period</dt>
                       <dd
                         style={{
@@ -957,7 +977,7 @@ export default function App() {
                           color: 'var(--ink)',
                         }}
                       >
-                        January — April
+                        January — April (paused)
                       </dd>
                     </div>
                     <div>
@@ -983,7 +1003,7 @@ export default function App() {
                           color: 'var(--ink)',
                         }}
                       >
-                        Six weeks, always
+                        Six weeks, when open
                       </dd>
                     </div>
                   </dl>
@@ -1107,9 +1127,9 @@ export default function App() {
                   <li>
                     <button
                       type="button"
-                      onClick={() => (user ? handleSignOut() : handleOpenAuth())}
+                      onClick={() => (user ? setAccountModalOpen(true) : handleOpenAuth())}
                     >
-                      {user ? `Sign out (${penName})` : 'Reader Pass'}
+                      {user ? `Account (${penName})` : 'Reader Pass'}
                     </button>
                   </li>
                 </ul>
@@ -1173,11 +1193,14 @@ export default function App() {
                   </button>
                 </div>
                 <div className="mt-5 space-y-3" style={{ color: 'var(--ink-soft)' }}>
-                  <p>
-                    We read serialised fiction in English and Hinglish with strong sense of place and character. Send your opening two chapters (2,500–5,000 words total) along with a one-page arc outline.
+                  <p style={{ borderLeft: '2px solid var(--oxblood)', paddingLeft: '0.85rem', color: 'var(--ink)' }}>
+                    <strong>Status:</strong> Currently not taking any submissions.
                   </p>
                   <p>
-                    Reading windows open January through April. Every submission receives a personal response within six weeks.
+                    When reading windows reopen, we read serialised fiction in English and Hinglish with strong sense of place and character — opening two chapters (2,500–5,000 words total) along with a one-page outline.
+                  </p>
+                  <p>
+                    Subscribe to <em>The Thursday Letter</em> below to be notified whenever our next submission window opens.
                   </p>
                 </div>
                 <div className="mt-6 flex justify-end">
@@ -1195,6 +1218,13 @@ export default function App() {
         )}
 
         <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} notice={authNotice} />
+        <AccountModal
+          key={user?.id || 'guest'}
+          open={accountModalOpen}
+          onClose={() => setAccountModalOpen(false)}
+          user={user}
+          onSignOut={handleSignOut}
+        />
       </div>
     );
   }

@@ -40,7 +40,7 @@ export function PlainNovelReader({
   onBackToLibrary,
   user,
   onOpenAuth,
-  onSignOut,
+  onOpenAccount,
   themeKey,
   onToggleTheme,
 }) {
@@ -233,8 +233,8 @@ export function PlainNovelReader({
             {user ? (
               <button
                 type="button"
-                onClick={onSignOut}
-                title={`Signed in as ${penName} (click to sign out)`}
+                onClick={onOpenAccount}
+                title={`Signed in as ${penName} (manage Reader Pass)`}
                 className="ir-icon-btn ir-icon-btn--bordered"
               >
                 <span className="max-w-[75px] truncate">{penName}</span>

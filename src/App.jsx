@@ -42,7 +42,7 @@ const ROTATING_QUOTES = [
   {
     text: '“Zindagi sirf apne liye bachane ka naam nahi hai — kabhi-kabhi kisi ek ko poori tarah thaam lena hi sabse bada dharm hota hai.”',
     story: 'Cold Filter Coffee',
-    chapterLabel: 'Chapter XXVIII · Walls Made of Paper, Promises Made of Stone',
+    chapterLabel: 'Chapter XXVIII · The Trust Office',
     storyId: 'xyz',
     chapterIdx: 27,
   },
@@ -56,7 +56,7 @@ const ROTATING_QUOTES = [
   {
     text: '“Kya farak padta hai ab, Swetha? Usko job mil gayi. Woh khush hai. Baat khatam.”',
     story: 'Cold Filter Coffee',
-    chapterLabel: 'Chapter I',
+    chapterLabel: 'Chapter I · The Third Step',
     storyId: 'xyz',
     chapterIdx: 0,
   },
@@ -70,14 +70,14 @@ const ROTATING_QUOTES = [
   {
     text: '“Bas apna khayal rakhna, beta. Waqt jab palatta hai na, toh pehle se bata ke nahi aata.”',
     story: 'Cold Filter Coffee',
-    chapterLabel: 'Chapter XV',
+    chapterLabel: 'Chapter XV · Six Clay Pots',
     storyId: 'xyz',
     chapterIdx: 14,
   },
   {
     text: '“Thoda waqt lagega, thodi padhai aur papers poore karne honge… par main tumhe apne ghar le jaunga. Pakka.”',
     story: 'Cold Filter Coffee',
-    chapterLabel: 'Chapter XXVIII · Walls Made of Paper, Promises Made of Stone',
+    chapterLabel: 'Chapter XXVIII · The Trust Office',
     storyId: 'xyz',
     chapterIdx: 27,
   },
@@ -751,7 +751,7 @@ export default function App() {
 
                   <blockquote className="ir-feature__quote">
                     “Swapna ke paas is duniya mein koi nahi hai—aur mere paas ek chhat, ek steady naukri, aur itni himmat hai ki main uska bhavishya bana sakoon.”
-                    <cite>Chapter Twenty-Nine — Shockwaves at the Old Table</cite>
+                    <cite>Chapter Twenty-Nine — Monday Night</cite>
                   </blockquote>
 
                   <ol className="ir-chapter-list">

@@ -11,7 +11,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch1',
       number: '01',
-      title: 'Chapter 1',
+      title: 'The Third Step',
       authorNote:
         'Thank you for reading the first chapter of Cold Filter Coffee. Chapter 2 is on the way.',
       paragraphs: [
@@ -96,7 +96,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch2',
       number: '02',
-      title: 'Chapter 2',
+      title: 'Five Forty-Five',
       authorNote:
         'Chapter 2 of Cold Filter Coffee is up. Thank you for reading—Chapter 3 is coming next.',
       paragraphs: [
@@ -334,7 +334,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch5',
       number: '05',
-      title: 'Chapter 5',
+      title: 'Fifty Rupees',
       authorNote:
         'Chapter 5 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -405,7 +405,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch6',
       number: '06',
-      title: 'Chapter 6',
+      title: 'Three Days',
       authorNote:
         'Chapter 6 of Cold Filter Coffee is up. Thank you for reading—Chapter 7 is coming soon.',
       paragraphs: [
@@ -497,7 +497,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch7',
       number: '07',
-      title: 'Chapter 7',
+      title: 'The Hospital Tea',
       authorNote:
         'Chapter 7 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -559,7 +559,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch8',
       number: '08',
-      title: 'Chapter 8',
+      title: 'The Offer Letter',
       authorNote:
         'Chapter 8 of Cold Filter Coffee is up. Thank you for reading—Chapter 9 is coming soon.',
       paragraphs: [
@@ -629,7 +629,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch9',
       number: '09',
-      title: 'Chapter 9',
+      title: 'Two Weeks Quiet',
       authorNote:
         'Chapter 9 of Cold Filter Coffee is up. Thank you for reading—Chapter 10 is coming soon.',
       paragraphs: [
@@ -742,7 +742,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch10',
       number: '10',
-      title: 'Chapter 10',
+      title: 'First Salary',
       authorNote:
         'Chapter 10 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -829,7 +829,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch11',
       number: '11',
-      title: 'Chapter 11',
+      title: 'Paid in Full',
       authorNote:
         'Chapter 11 of Cold Filter Coffee is up. Thank you for reading—Chapter 12 is coming soon.',
       paragraphs: [
@@ -890,7 +890,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch12',
       number: '12',
-      title: 'Chapter 12',
+      title: 'The 1BHK in Perungudi',
       authorNote:
         'Chapter 12 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -970,7 +970,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch13',
       number: '13',
-      title: 'Chapter 13',
+      title: 'Six Months',
       authorNote:
         'Chapter 13 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1062,7 +1062,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch14',
       number: '14',
-      title: 'Chapter 14',
+      title: 'The 21G Bus',
       authorNote:
         'Chapter 14 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1121,7 +1121,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch15',
       number: '15',
-      title: 'Chapter 15',
+      title: 'Six Clay Pots',
       authorNote:
         'Chapter 15 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1176,7 +1176,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch16',
       number: '16',
-      title: 'Chapter 16',
+      title: 'Twenty-Seven',
       authorNote:
         'Chapter 16 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1220,7 +1220,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch17',
       number: '17',
-      title: 'Chapter 17',
+      title: 'One Chance',
       authorNote:
         'Chapter 17 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1360,7 +1360,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch18',
       number: '18',
-      title: 'Chapter 18',
+      title: 'OMR Traffic',
       authorNote:
         'Chapter 18 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1448,7 +1448,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch19',
       number: '19',
-      title: 'Chapter 19',
+      title: 'Five Fifteen',
       authorNote:
         'Chapter 19 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1588,7 +1588,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch20',
       number: '20',
-      title: 'Chapter 20',
+      title: 'Five Days After',
       authorNote:
         'Chapter 20 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1686,7 +1686,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch21',
       number: '21',
-      title: 'Chapter 21',
+      title: 'Tenth Day',
       authorNote:
         'Chapter 21 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1770,7 +1770,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch22',
       number: '22',
-      title: 'Chapter 22',
+      title: 'Rain on the Banyan Tree',
       authorNote:
         'Chapter 22 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1829,7 +1829,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch23',
       number: '23',
-      title: 'Chapter 23',
+      title: 'Adyar',
       authorNote:
         'Chapter 23 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1897,7 +1897,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch24',
       number: '24',
-      title: 'Chapter 24',
+      title: 'Fifty Minutes',
       authorNote:
         'Chapter 24 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1948,7 +1948,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch25',
       number: '25',
-      title: 'Chapter 25',
+      title: 'Close Friends',
       authorNote:
         'Chapter 25 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -2009,7 +2009,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch26',
       number: '26',
-      title: 'Chapter 26',
+      title: 'Ambattur',
       authorNote:
         'Chapter 26 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -2168,7 +2168,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch28',
       number: '28',
-      title: 'Walls Made of Paper, Promises Made of Stone',
+      title: 'The Trust Office',
       authorNote:
         'Chapter 28 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -2315,7 +2315,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch29',
       number: '29',
-      title: 'Shockwaves at the Old Table',
+      title: 'Monday Night',
       authorNote:
         'Chapter 29 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -2389,7 +2389,7 @@ export const XYZ_NOVEL = {
     {
       id: 'xyz-ch30',
       number: '30',
-      title: 'Truth in the Rearview Mirror',
+      title: 'Two Suitcases',
       authorNote:
         'Chapter 30 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [

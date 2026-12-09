@@ -1,45 +1,63 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowUp, BookOpen, Clock, FileText, Moon, Sun } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowUp,
+  BookOpen,
+  Clock,
+  Eye,
+  Feather,
+  FileText,
+  Heart,
+  LogOut,
+  MessageSquare,
+  Moon,
+  Sun,
+  User,
+} from 'lucide-react';
 import { XYZ_NOVEL } from '../data/xyzStory';
+import { ChapterEngagement } from './ChapterEngagement';
+import { fetchStoryStats } from '../lib/storyMetrics';
 
 const THEMES = {
   dark: {
-    page: 'bg-[#0b0e14] text-slate-200',
-    header: 'border-white/10 bg-[#0b0e14]/90',
-    card: 'border-white/10 bg-white/[0.03]',
-    heading: 'text-white',
+    page: 'bg-[#0d0f14] text-slate-200',
+    header: 'border-white/10 bg-[#0d0f14]/92',
+    card: 'border-white/10 bg-[#141720]/90',
+    heading: 'text-[#f8f5ee]',
     muted: 'text-slate-400',
-    body: 'text-slate-200',
-    accent: 'text-amber-300',
-    accentBadge: 'bg-amber-400/20 text-amber-200',
-    dropCap: 'first-letter:text-amber-300',
-    lyric: 'border-amber-300/45 text-slate-300',
-    monologue: 'border-l-2 border-sky-300/40 bg-sky-500/[0.05] pl-4 pr-3 py-2.5 rounded-r-xl text-sky-100/90 italic',
-    inlineThought: 'italic text-sky-200/90',
-    hindiDialogue: 'italic text-amber-100/95',
-    pill: 'border-white/15 bg-white/5 text-slate-200',
-    primaryBtn: 'bg-amber-400 text-slate-950 hover:bg-amber-300',
-    progressFill: 'bg-amber-400',
-    selectOpt: 'bg-[#0d1117] text-white',
+    body: 'text-[#e5e0d5]',
+    accent: 'text-[#d4a359]',
+    accentBadge: 'bg-[#d4a359]/15 text-[#e6be7a] border border-[#d4a359]/30',
+    dropCap: 'first-letter:text-[#d4a359]',
+    lyric: 'border-[#d4a359]/45 text-slate-300',
+    monologue:
+      'border-l-2 border-[#7aa2d4]/45 bg-[#7aa2d4]/[0.06] pl-4 pr-3 py-2.5 rounded-r-xl text-[#dbe7f5] italic',
+    inlineThought: 'italic text-[#b6cef0]',
+    hindiDialogue: 'italic text-[#edd3a8]',
+    pill: 'border-white/15 bg-white/[0.04] text-slate-200',
+    primaryBtn: 'bg-[#d4a359] text-[#0d0f14] hover:bg-[#e1b570]',
+    progressFill: 'bg-[#d4a359]',
+    selectOpt: 'bg-[#11141c] text-white',
   },
   sepia: {
-    page: 'bg-[#f7f1e5] text-[#1c1610]',
-    header: 'border-[#dcd0bc] bg-[#f7f1e5]/95',
-    card: 'border-[#d6c8b2] bg-[#efe5d3]',
-    heading: 'text-[#140f0a]',
-    muted: 'text-[#5c4e3f]',
-    body: 'text-[#1c1610]',
-    accent: 'text-[#9a3412]',
-    accentBadge: 'bg-[#9a3412]/15 text-[#7c2d12]',
-    dropCap: 'first-letter:text-[#9a3412]',
-    lyric: 'border-[#9a3412]/50 text-[#3d2e20]',
-    monologue: 'border-l-2 border-[#1d4ed8]/50 bg-[#1d4ed8]/[0.06] pl-4 pr-3 py-2.5 rounded-r-xl text-[#1e3a5f] italic',
-    inlineThought: 'italic text-[#1e3a5f]',
-    hindiDialogue: 'italic text-[#5c2b0e]',
+    page: 'bg-[#f6efe2] text-[#221a12]',
+    header: 'border-[#ddd0bc] bg-[#f6efe2]/95',
+    card: 'border-[#d7c8b1] bg-[#efe5d3]',
+    heading: 'text-[#16100a]',
+    muted: 'text-[#665543]',
+    body: 'text-[#221a12]',
+    accent: 'text-[#8c3a18]',
+    accentBadge: 'bg-[#8c3a18]/12 text-[#732d10] border border-[#8c3a18]/25',
+    dropCap: 'first-letter:text-[#8c3a18]',
+    lyric: 'border-[#8c3a18]/50 text-[#3f3021]',
+    monologue:
+      'border-l-2 border-[#274c77]/50 bg-[#274c77]/[0.06] pl-4 pr-3 py-2.5 rounded-r-xl text-[#1e3550] italic',
+    inlineThought: 'italic text-[#223e5e]',
+    hindiDialogue: 'italic text-[#5e290d]',
     pill: 'border-[#cbbba2] bg-[#eadfcb] text-[#2b2015]',
-    primaryBtn: 'bg-[#9a3412] text-white hover:bg-[#7c2d12]',
-    progressFill: 'bg-[#9a3412]',
-    selectOpt: 'bg-[#f7f1e5] text-[#1c1610]',
+    primaryBtn: 'bg-[#8c3a18] text-white hover:bg-[#702d11]',
+    progressFill: 'bg-[#8c3a18]',
+    selectOpt: 'bg-[#f6efe2] text-[#221a12]',
   },
 };
 
@@ -68,15 +86,32 @@ function getChapterStats(ch) {
   return { words, readMins: Math.max(1, Math.ceil(words / 200)) };
 }
 
-export function PlainNovelReader({ onBackToLibrary }) {
-  const [view, setView] = useState('cover'); // 'cover' | 'chapter'
-  const [chapterIdx, setChapterIdx] = useState(0);
-  const [themeKey, setThemeKey] = useState('dark');
-  const [fontSize, setFontSize] = useState(19);
+export function PlainNovelReader({
+  view,
+  chapterIdx,
+  onNavigateCover,
+  onNavigateChapter,
+  onBackToLibrary,
+  user,
+  onOpenAuth,
+  onSignOut,
+  themeKey,
+  onToggleTheme,
+}) {
+  const [fontSize, setFontSize] = useState(() => {
+    try {
+      const saved = Number(localStorage.getItem('inkwell_font_size'));
+      return saved >= 15 && saved <= 24 ? saved : 19;
+    } catch {
+      return 19;
+    }
+  });
   const [scrollPct, setScrollPct] = useState(0);
+  const [chapterStatsMap, setChapterStatsMap] = useState({});
+  const restoredChapterRef = useRef('');
 
   const chapter = XYZ_NOVEL.chapters[chapterIdx] || XYZ_NOVEL.chapters[0];
-  const theme = THEMES[themeKey];
+  const theme = THEMES[themeKey] || THEMES.dark;
 
   const stats = useMemo(() => getChapterStats(chapter), [chapter]);
   const totalWords = useMemo(
@@ -85,28 +120,69 @@ export function PlainNovelReader({ onBackToLibrary }) {
   );
 
   useEffect(() => {
-    if (view !== 'chapter') return undefined;
+    try {
+      localStorage.setItem('inkwell_font_size', String(fontSize));
+    } catch {
+      // ignore
+    }
+  }, [fontSize]);
+
+  // Load chapter views/likes/comments counts when viewing cover
+  useEffect(() => {
+    if (view !== 'cover') return;
+    let cancelled = false;
+    fetchStoryStats('xyz').then((map) => {
+      if (!cancelled) setChapterStatsMap(map);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [view]);
+
+  // Restore saved scroll position on reload, and persist scroll position per chapter
+  useEffect(() => {
+    if (view !== 'chapter') {
+      restoredChapterRef.current = '';
+      return undefined;
+    }
+
+    const scrollKey = `inkwell_scroll_xyz_${chapter.id}`;
+    if (restoredChapterRef.current !== chapter.id) {
+      restoredChapterRef.current = chapter.id;
+      try {
+        const savedY = Number(localStorage.getItem(scrollKey) || 0);
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: savedY > 40 ? savedY : 0, behavior: 'instant' });
+        });
+      } catch {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    let saveTimer = null;
     const onScroll = () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
       setScrollPct(max > 0 ? Math.min(100, Math.round((doc.scrollTop / max) * 100)) : 0);
+
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(scrollKey, String(Math.round(window.scrollY || doc.scrollTop || 0)));
+        } catch {
+          // ignore
+        }
+      }, 200);
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [view]);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (saveTimer) clearTimeout(saveTimer);
+    };
+  }, [view, chapter.id]);
 
-  const openCover = () => {
-    setScrollPct(0);
-    setView('cover');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
-
-  const openChapter = (idx) => {
-    setScrollPct(0);
-    setChapterIdx(idx);
-    setView('chapter');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
+  const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
 
   return (
     <div className={`min-h-[100dvh] w-full transition-colors duration-200 ${theme.page}`}>
@@ -120,15 +196,16 @@ export function PlainNovelReader({ onBackToLibrary }) {
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium hover:opacity-90 cursor-pointer ${theme.pill}`}
             >
               <ArrowLeft className="w-3 h-3" />
-              <span>All Stories</span>
+              <span className="hidden sm:inline">Inkwell Reveries</span>
+              <span className="sm:hidden">Library</span>
             </button>
 
             {view === 'chapter' && (
               <select
                 value={chapterIdx}
-                onChange={(e) => openChapter(Number(e.target.value))}
+                onChange={(e) => onNavigateChapter(Number(e.target.value))}
                 aria-label="Jump to Chapter"
-                className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold focus:outline-none cursor-pointer ${theme.pill}`}
+                className={`max-w-[175px] sm:max-w-xs truncate rounded-full border px-2.5 py-1 text-[11px] font-semibold focus:outline-none cursor-pointer ${theme.pill}`}
               >
                 {XYZ_NOVEL.chapters.map((ch, idx) => (
                   <option key={ch.id} value={idx} className={theme.selectOpt}>
@@ -163,20 +240,49 @@ export function PlainNovelReader({ onBackToLibrary }) {
 
             <button
               type="button"
-              onClick={() => setThemeKey((t) => (t === 'dark' ? 'sepia' : 'dark'))}
+              onClick={onToggleTheme}
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${theme.pill}`}
               aria-label="Toggle reading theme"
             >
-              {themeKey === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-300" /> : <Moon className="w-3.5 h-3.5" />}
-              <span>{themeKey === 'dark' ? 'Paper' : 'Dark'}</span>
+              {themeKey === 'dark' ? (
+                <Sun className="w-3.5 h-3.5 text-[#d4a359]" />
+              ) : (
+                <Moon className="w-3.5 h-3.5" />
+              )}
+              <span className="hidden sm:inline">{themeKey === 'dark' ? 'Paper' : 'Dark'}</span>
             </button>
+
+            {user ? (
+              <button
+                type="button"
+                onClick={onSignOut}
+                title={`Signed in as ${penName} (click to sign out)`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${theme.pill}`}
+              >
+                <User className="w-3 h-3" />
+                <span className="max-w-[78px] truncate">{penName}</span>
+                <LogOut className="w-3 h-3 opacity-70" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onOpenAuth()}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold cursor-pointer ${theme.primaryBtn}`}
+              >
+                <User className="w-3 h-3" />
+                <span>Sign In</span>
+              </button>
+            )}
           </div>
         </div>
 
         {/* Reading Progress Bar */}
         {view === 'chapter' && (
           <div className="h-[2px] w-full bg-black/10">
-            <div className={`h-full transition-all duration-150 ${theme.progressFill}`} style={{ width: `${scrollPct}%` }} />
+            <div
+              className={`h-full transition-all duration-150 ${theme.progressFill}`}
+              style={{ width: `${scrollPct}%` }}
+            />
           </div>
         )}
       </header>
@@ -185,14 +291,22 @@ export function PlainNovelReader({ onBackToLibrary }) {
       {view === 'cover' ? (
         <main className="mx-auto max-w-2xl px-5 py-8 sm:px-6 sm:py-14">
           <div className={`rounded-2xl border p-6 sm:p-10 ${theme.card}`}>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${theme.accentBadge}`}>
-                {XYZ_NOVEL.status}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${theme.accentBadge}`}
+                >
+                  {XYZ_NOVEL.status}
+                </span>
+                <span className={`font-mono text-[11px] ${theme.muted}`}>{XYZ_NOVEL.language}</span>
+              </div>
+              <span className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest ${theme.muted}`}>
+                <Feather className="w-3 h-3" />
+                Inkwell Reveries Edition
               </span>
-              <span className={`font-mono text-[11px] ${theme.muted}`}>{XYZ_NOVEL.language}</span>
             </div>
 
-            <h1 className={`mt-4 text-4xl font-bold tracking-tight sm:text-5xl ${theme.heading}`}>
+            <h1 className={`mt-4 font-story text-4xl font-bold tracking-tight sm:text-5xl ${theme.heading}`}>
               {XYZ_NOVEL.title}
             </h1>
 
@@ -204,7 +318,7 @@ export function PlainNovelReader({ onBackToLibrary }) {
               ))}
             </div>
 
-            <div className={`mt-6 border-t pt-5 ${themeKey === 'dark' ? 'border-white/10' : 'border-[#d6c8b2]'}`}>
+            <div className={`mt-6 border-t pt-5 ${themeKey === 'dark' ? 'border-white/10' : 'border-[#d7c8b1]'}`}>
               <h2 className={`font-mono text-[11px] uppercase tracking-widest ${theme.muted}`}>Synopsis</h2>
               <p className={`mt-2 font-story text-[17px] leading-relaxed ${theme.body}`}>
                 {XYZ_NOVEL.synopsis}
@@ -214,26 +328,36 @@ export function PlainNovelReader({ onBackToLibrary }) {
             <div className={`mt-6 flex flex-wrap items-center gap-4 text-xs ${theme.muted}`}>
               <span className="inline-flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5" />
-                {XYZ_NOVEL.chapters.length}{' '}
-                {XYZ_NOVEL.chapters.length === 1 ? 'Chapter Published' : 'Chapters Published'}
+                {XYZ_NOVEL.chapters.length} Chapters Published
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5" />
-                {totalWords} words total
+                {totalWords.toLocaleString()} words total
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />~{Math.max(1, Math.ceil(totalWords / 200))} min total
               </span>
             </div>
 
-            <div className="mt-7">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => openChapter(0)}
+                onClick={() => onNavigateChapter(chapterIdx)}
                 className={`w-full sm:w-auto rounded-full px-7 py-3 text-sm font-bold cursor-pointer ${theme.primaryBtn}`}
               >
-                Start Reading · {chapter.title}
+                {chapterIdx > 0
+                  ? `Continue · Chapter ${chapter.number}`
+                  : `Start Reading · ${chapter.title}`}
               </button>
+              {chapterIdx > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateChapter(0)}
+                  className={`w-full sm:w-auto rounded-full border px-5 py-3 text-xs font-semibold cursor-pointer ${theme.pill}`}
+                >
+                  From Chapter 1
+                </button>
+              )}
             </div>
           </div>
 
@@ -245,18 +369,37 @@ export function PlainNovelReader({ onBackToLibrary }) {
             <div className="space-y-2">
               {XYZ_NOVEL.chapters.map((ch, idx) => {
                 const chStats = getChapterStats(ch);
+                const remote = chapterStatsMap[ch.id];
                 return (
                   <button
                     key={ch.id}
                     type="button"
-                    onClick={() => openChapter(idx)}
-                    className={`flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left hover:opacity-95 cursor-pointer ${theme.card}`}
+                    onClick={() => onNavigateChapter(idx)}
+                    className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left hover:opacity-95 cursor-pointer ${theme.card}`}
                   >
-                    <div>
+                    <div className="min-w-0">
                       <span className={`font-mono text-[11px] font-bold ${theme.accent}`}>CH {ch.number}</span>
-                      <p className={`text-sm font-semibold ${theme.heading}`}>{ch.title}</p>
+                      <p className={`truncate font-story text-base font-semibold ${theme.heading}`}>{ch.title}</p>
                     </div>
-                    <span className={`font-mono text-xs ${theme.muted}`}>{chStats.words} words →</span>
+                    <div className={`shrink-0 flex items-center gap-3 font-mono text-[11px] ${theme.muted}`}>
+                      {remote && (
+                        <>
+                          <span className="hidden sm:inline-flex items-center gap-1">
+                            <Eye className="w-3 h-3" />
+                            {remote.views}
+                          </span>
+                          <span className="hidden sm:inline-flex items-center gap-1">
+                            <Heart className="w-3 h-3" />
+                            {remote.likes}
+                          </span>
+                          <span className="hidden sm:inline-flex items-center gap-1">
+                            <MessageSquare className="w-3 h-3" />
+                            {remote.comments}
+                          </span>
+                        </>
+                      )}
+                      <span>{chStats.words} w →</span>
+                    </div>
                   </button>
                 );
               })}
@@ -268,18 +411,22 @@ export function PlainNovelReader({ onBackToLibrary }) {
         <main className="mx-auto max-w-[65ch] px-5 py-10 sm:px-6 sm:py-14">
           <button
             type="button"
-            onClick={openCover}
+            onClick={onNavigateCover}
             className={`mb-6 inline-flex items-center gap-1.5 font-mono text-xs hover:underline cursor-pointer ${theme.muted}`}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to {XYZ_NOVEL.title} Contents
           </button>
 
-          <header className={`mb-10 border-b pb-6 text-center ${themeKey === 'dark' ? 'border-white/10' : 'border-[#d6c8b2]'}`}>
+          <header
+            className={`mb-10 border-b pb-6 text-center ${
+              themeKey === 'dark' ? 'border-white/10' : 'border-[#d7c8b1]'
+            }`}
+          >
             <span className={`font-mono text-[11px] font-bold uppercase tracking-[0.22em] ${theme.accent}`}>
               {XYZ_NOVEL.title} · Chapter {chapter.number}
             </span>
-            <h1 className={`mt-2 text-3xl font-bold tracking-tight sm:text-4xl ${theme.heading}`}>
+            <h1 className={`mt-2 font-story text-3xl font-bold tracking-tight sm:text-4xl ${theme.heading}`}>
               {chapter.title}
             </h1>
             <p className={`mt-2 font-mono text-[11px] ${theme.muted}`}>
@@ -301,10 +448,7 @@ export function PlainNovelReader({ onBackToLibrary }) {
               }
               if (p.type === 'lyric') {
                 return (
-                  <p
-                    key={idx}
-                    className={`whitespace-pre-line border-l-2 pl-4 italic ${theme.lyric}`}
-                  >
+                  <p key={idx} className={`whitespace-pre-line border-l-2 pl-4 italic ${theme.lyric}`}>
                     {p.text}
                   </p>
                 );
@@ -341,7 +485,9 @@ export function PlainNovelReader({ onBackToLibrary }) {
           </article>
 
           {/* End of Chapter Section */}
-          <footer className={`mt-14 border-t pt-8 ${themeKey === 'dark' ? 'border-white/10' : 'border-[#d6c8b2]'}`}>
+          <footer
+            className={`mt-14 border-t pt-8 ${themeKey === 'dark' ? 'border-white/10' : 'border-[#d7c8b1]'}`}
+          >
             <p className={`text-center font-mono text-xs uppercase tracking-[0.25em] ${theme.muted}`}>
               — End of {chapter.title} —
             </p>
@@ -361,7 +507,7 @@ export function PlainNovelReader({ onBackToLibrary }) {
               <button
                 type="button"
                 disabled={chapterIdx === 0}
-                onClick={() => openChapter(chapterIdx - 1)}
+                onClick={() => onNavigateChapter(chapterIdx - 1)}
                 className={`rounded-full border px-4 py-2 font-mono text-xs disabled:opacity-35 cursor-pointer ${theme.pill}`}
               >
                 ← Prev Chapter
@@ -379,7 +525,7 @@ export function PlainNovelReader({ onBackToLibrary }) {
               {chapterIdx < XYZ_NOVEL.chapters.length - 1 ? (
                 <button
                   type="button"
-                  onClick={() => openChapter(chapterIdx + 1)}
+                  onClick={() => onNavigateChapter(chapterIdx + 1)}
                   className={`rounded-full px-4 py-2 font-mono text-xs font-bold cursor-pointer ${theme.primaryBtn}`}
                 >
                   Next Chapter →
@@ -390,6 +536,17 @@ export function PlainNovelReader({ onBackToLibrary }) {
                 </span>
               )}
             </div>
+
+            {/* Permanent Views, Likes & Comments */}
+            <ChapterEngagement
+              key={`xyz-${chapter.id}`}
+              storyId="xyz"
+              chapterId={chapter.id}
+              chapterLabel={`Chapter ${chapter.number}`}
+              user={user}
+              onRequireAuth={onOpenAuth}
+              themeKey={themeKey}
+            />
           </footer>
         </main>
       )}

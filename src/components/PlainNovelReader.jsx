@@ -5,6 +5,7 @@ import { ChapterEngagement } from './ChapterEngagement';
 import { fetchStoryStats } from '../lib/storyMetrics';
 import { toRoman } from '../lib/roman';
 import { BrandMark } from './BrandMark';
+import coldFilterCover from '../assets/cold-filter-coffee-cover.png';
 
 const HINDI_DIALOGUE_PATTERN =
   /^(\u201C(?:Dev|Rakesh|Swetha)[,!]\u201D)$|\b(tu|tera|teri|tere|tujhe|tum|tumhara|tumhare|tumne|hum|humne|humein|main|maine|mera|meri|mere|mujhe|yahan|wahan|abhi|kya|kyun|kaise|kaunsa|nahi|haan|theek|hai|hain|ho|tha|thi|the|hoon|kar|karo|karna|raha|rahi|rahe|bolo|bol|chup|chal|uth|ruk|shukriya|aiyo|arey|bhai|dada|dadi|dadaji|mama|beta|ghar|paani|khana|chai|kutta|bartan|zindagi|aaj|kal|subah|raat|baat|dil|dimaag|papa|mummy|nawabzada|majdoor|gawar|ban ke|khushboo|udaa|chalke|waise|chill|sahi|galti|apply|promise|goodnight|muh|nikal|kasam|gaya|aage|dhyaan|rakhunga|oye|kha|pehle|bahar|ko|kab|aane|lagi|toh|bas|pakdi)\b/i;
@@ -268,21 +269,18 @@ export function PlainNovelReader({
 
               <div className="ir-feature">
                 <div className="ir-feature__cover">
-                  <div className="ir-plate">
-                    <span className="ir-small-caps">Edition in print</span>
-                    <p className="ir-plate__num">{toRoman(XYZ_NOVEL.chapters.length)}</p>
-                    <div className="ir-ornament" aria-hidden="true">
-                      ❦
-                    </div>
-                    <p className="ir-plate__title">{XYZ_NOVEL.title}</p>
-                    <p className="ir-plate__meta">
-                      {XYZ_NOVEL.chapters.length} chapters · ~
-                      {Math.max(1, Math.ceil(totalWords / 200))} min total
-                    </p>
+                  <div className="border border-[var(--rule-strong)]">
+                    <img
+                      src={coldFilterCover}
+                      alt="Cold Filter Coffee book cover by Winter"
+                      className="block w-full aspect-[2/3] object-cover"
+                    />
+                  </div>
+                  <div className="mt-4 space-y-2">
                     <button
                       type="button"
                       onClick={() => onNavigateChapter(chapterIdx)}
-                      className="ir-btn ir-btn--solid"
+                      className="ir-btn ir-btn--solid w-full"
                     >
                       <span>
                         {chapterIdx > 0
@@ -293,6 +291,15 @@ export function PlainNovelReader({
                         →
                       </span>
                     </button>
+                    {chapterIdx > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => onNavigateChapter(0)}
+                        className="ir-btn ir-btn--ghost ir-btn--sm w-full"
+                      >
+                        From Chapter I
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -302,7 +309,7 @@ export function PlainNovelReader({
                   </p>
                   <h2>{XYZ_NOVEL.title}</h2>
                   <p className="ir-feature__byline">
-                    {XYZ_NOVEL.status} · {XYZ_NOVEL.language} · {totalWords.toLocaleString()} words
+                    by {XYZ_NOVEL.author} · {XYZ_NOVEL.status} · {XYZ_NOVEL.language} · {totalWords.toLocaleString()} words
                   </p>
                   <p className="ir-feature__text">{XYZ_NOVEL.synopsis}</p>
 
@@ -366,6 +373,8 @@ export function PlainNovelReader({
                 <h1>{chapter.title}</h1>
                 <div className="ir-chapter-head__meta">
                   <span>{XYZ_NOVEL.title}</span>
+                  <span>·</span>
+                  <span>by {XYZ_NOVEL.author}</span>
                   <span>·</span>
                   <span>{stats.readMins} minute read</span>
                   <span>·</span>

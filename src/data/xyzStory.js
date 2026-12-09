@@ -1,6 +1,7 @@
 export const XYZ_NOVEL = {
   id: 'xyz',
   title: 'Cold Filter Coffee',
+  author: 'Winter',
   status: 'Ongoing',
   language: 'English · Hinglish Dialogue',
   tags: ['Campus Drama', 'Slice of Life', 'Emotional'],

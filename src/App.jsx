@@ -32,6 +32,7 @@ import { supabase } from './lib/supabase';
 import { fetchAllStatsSummary } from './lib/storyMetrics';
 import { toRoman } from './lib/roman';
 import { BrandMark } from './components/BrandMark';
+import coldFilterCover from './assets/cold-filter-coffee-cover.png';
 
 const STORAGE_KEY = 'verma_story_vn_v1';
 const PROGRESS_KEY = 'inkwell_reading_progress_v1';
@@ -687,22 +688,13 @@ export default function App() {
                   <button
                     type="button"
                     onClick={openXyzCover}
-                    className="ir-cover"
-                    aria-label="Open Cold Filter Coffee, table of contents"
+                    className="ir-cover-frame"
+                    aria-label="Open Cold Filter Coffee by Winter, table of contents"
                   >
-                    <div className="ir-cover__inner">
-                      <p className="ir-cover__imprint">Inkwell Reveries</p>
-                      <p className="ir-cover__diamond" aria-hidden="true">✦ ✦ ✦</p>
-                      <h2 className="ir-cover__title">
-                        Cold
-                        <br />
-                        Filter
-                        <br />
-                        Coffee
-                      </h2>
-                      <p className="ir-cover__sub">A novel in {XYZ_NOVEL.chapters.length} chapters</p>
-                      <p className="ir-cover__author">Chennai · Bengaluru</p>
-                    </div>
+                    <img
+                      src={coldFilterCover}
+                      alt="Cold Filter Coffee book cover — a novel in thirty chapters by Winter"
+                    />
                   </button>
                 </div>
               </div>
@@ -753,7 +745,7 @@ export default function App() {
                   <p className="ir-eyebrow">{XYZ_NOVEL.tags.join(' · ')}</p>
                   <h3>A quiet reckoning in Chennai, told one evening at a time.</h3>
                   <p className="ir-feature__byline">
-                    {XYZ_NOVEL.chapters.length} chapters · {xyzStats.views.toLocaleString()} views · {xyzStats.likes.toLocaleString()} likes · {xyzStats.comments.toLocaleString()} notes
+                    by {XYZ_NOVEL.author} · {XYZ_NOVEL.chapters.length} chapters · {xyzStats.views.toLocaleString()} views · {xyzStats.likes.toLocaleString()} likes · {xyzStats.comments.toLocaleString()} notes
                   </p>
                   <p className="ir-feature__text">{XYZ_NOVEL.synopsis}</p>
 
@@ -804,14 +796,16 @@ export default function App() {
                   onClick={openXyzCover}
                   className="ir-story-card"
                 >
-                  <div className="ir-story-card__cover ir-cover-a">
-                    <div className="ir-story-card__cover-inner">
-                      <p className="ir-story-card__genre">Serialised Novel · {XYZ_NOVEL.status}</p>
-                      <h3 className="ir-story-card__title">Cold Filter Coffee</h3>
-                      <p className="ir-story-card__author">{XYZ_NOVEL.language}</p>
-                    </div>
+                  <div className="ir-story-card__cover ir-story-card__cover--art">
+                    <img
+                      src={coldFilterCover}
+                      alt="Cold Filter Coffee book cover by Winter"
+                    />
                   </div>
                   <div className="ir-story-card__body">
+                    <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
+                      Cold Filter Coffee — by {XYZ_NOVEL.author}
+                    </p>
                     <p>{XYZ_NOVEL.synopsis}</p>
                     <div className="ir-story-card__meta">
                       <span className="ir-small-caps">{XYZ_NOVEL.chapters.length} chapters</span>
@@ -832,11 +826,14 @@ export default function App() {
                       <p className="ir-story-card__genre">Interactive Visual Novel · Audio</p>
                       <h3 className="ir-story-card__title">Blueprints for Tomorrow</h3>
                       <p className="ir-story-card__author">
-                        {chapter.title} — {chapter.subtitle}
+                        by {XYZ_NOVEL.author}
                       </p>
                     </div>
                   </div>
                   <div className="ir-story-card__body">
+                    <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
+                      Blueprints for Tomorrow — by {XYZ_NOVEL.author}
+                    </p>
                     <p>
                       An illustrated, scored edition with character portraits, ambient weather, and scene-by-scene dialogue. Tap or press Space to read.
                     </p>

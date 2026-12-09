@@ -660,6 +660,11 @@
   top: 6.5rem;
 }
 
+.ir-writers-meta {
+  border-left: 1px solid var(--rule);
+  padding-left: clamp(1.5rem, 4vw, 3rem);
+}
+
 .ir-feature__body > .ir-eyebrow {
   margin-bottom: 1rem;
 }
@@ -1309,6 +1314,72 @@
   cursor: pointer;
 }
 
+/* ---------- newsletter ---------- */
+
+.ir-newsletter {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+
+.ir-newsletter__box {
+  border: 1px solid var(--rule-strong);
+  padding: clamp(2rem, 5vw, 3.75rem);
+  background: var(--paper-raised);
+  position: relative;
+  text-align: center;
+}
+
+.ir-newsletter__box::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid var(--rule);
+  pointer-events: none;
+}
+
+.ir-newsletter__box h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.08;
+  font-size: clamp(1.8rem, 1vw + 1.5rem, 2.4rem);
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+
+.ir-newsletter__box p.ir-newsletter__copy {
+  margin: 0 auto 1.75rem;
+  max-width: 46ch;
+  color: var(--ink-soft);
+}
+
+.ir-subscribe {
+  display: flex;
+  gap: 0.6rem;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.ir-subscribe input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 1px;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.ir-subscribe input::placeholder {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.ir-subscribe input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
 /* ---------- footer ---------- */
 
 .ir-footer {
@@ -1319,7 +1390,7 @@
 
 .ir-footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr repeat(2, minmax(0, 0.8fr));
+  grid-template-columns: 1.4fr repeat(3, minmax(0, 0.8fr));
   gap: 2.5rem;
 }
 
@@ -1396,6 +1467,12 @@
   .ir-feature {
     grid-template-columns: 1fr;
   }
+  .ir-writers-meta {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-left: 0;
+    padding-top: 2rem;
+  }
   .ir-feature__cover {
     position: static;
     max-width: 20rem;
@@ -1432,6 +1509,9 @@
   }
   .ir-chapter-nav button.ir-next {
     text-align: left;
+  }
+  .ir-subscribe {
+    flex-direction: column;
   }
   .ir-footer-grid {
     grid-template-columns: 1fr;

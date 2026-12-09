@@ -125,7 +125,6 @@ export default function App() {
   const [route, setRoute] = useState(() =>
     parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '', INITIAL_CHAPTERS)
   );
-  const [savedProgress, setSavedProgress] = useState(() => loadSavedProgress());
 
   const [mode, setMode] = useState('player'); // 'player' | 'studio'
   const [chapterIdx, setChapterIdx] = useState(() => {
@@ -163,6 +162,10 @@ export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authNotice, setAuthNotice] = useState('');
   const [statsSummary, setStatsSummary] = useState({});
+  const [guidelinesOpen, setGuidelinesOpen] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterStatus, setNewsletterStatus] = useState('idle'); // 'idle' | 'submitting' | 'done' | 'error'
+  const [newsletterMsg, setNewsletterMsg] = useState('');
 
   const activeStory =
     route.screen === 'xyz-cover' || route.screen === 'xyz-chapter' ? 'xyz' : 'blueprints';
@@ -232,9 +235,6 @@ export default function App() {
       if (next.screen === 'xyz-chapter') {
         setXyzChapterIdx(next.chapterIdx);
       }
-      if (next.screen === 'library') {
-        setSavedProgress(loadSavedProgress());
-      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -281,7 +281,6 @@ export default function App() {
         hash: `#/cold-filter-coffee/ch/${Number(target.number)}`,
       };
       saveProgress(progress);
-      setSavedProgress(progress);
       navigateHash(progress.hash);
     },
     [navigateHash]
@@ -304,7 +303,6 @@ export default function App() {
         hash: `#/blueprints-for-tomorrow/ch/${Number(target.number)}`,
       };
       saveProgress(progress);
-      setSavedProgress(progress);
       navigateHash(progress.hash);
     },
     [chapters, navigateHash]
@@ -436,6 +434,28 @@ export default function App() {
     await supabase.auth.signOut();
   }, []);
 
+  const handleSubscribeNewsletter = async (e) => {
+    e.preventDefault();
+    const clean = newsletterEmail.trim().toLowerCase();
+    if (!clean) return;
+    setNewsletterStatus('submitting');
+    setNewsletterMsg('');
+    try {
+      const { error } = await supabase
+        .from('newsletter_subscribers')
+        .insert({ email: clean });
+      if (error && error.code !== '23505') {
+        throw error;
+      }
+      setNewsletterStatus('done');
+      setNewsletterEmail('');
+      setNewsletterMsg('Thank you — check your inbox on Thursday.');
+    } catch {
+      setNewsletterStatus('error');
+      setNewsletterMsg('Could not subscribe right now. Please try again.');
+    }
+  };
+
   const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
 
   if (activeStory === 'xyz') {
@@ -516,12 +536,12 @@ export default function App() {
             </button>
 
             <nav className="ir-nav" aria-label="Primary">
-              <a href="#main" aria-current="page">
+              <a href="#library" aria-current="page">
                 Library
               </a>
-              <a href="#featured">Featured</a>
-              <a href="#library">Editions</a>
-              <a href="#press">The Press</a>
+              <a href="#featured">Chapters</a>
+              <a href="#writers">Writers</a>
+              <a href="#about">About</a>
             </nav>
 
             <div className="ir-header-tools">
@@ -568,34 +588,6 @@ export default function App() {
           {/* Hero */}
           <section className="ir-hero">
             <div className="ir-wrap">
-              {savedProgress && (
-                <div className="ir-resume-bar">
-                  <span style={{ color: 'var(--ink-soft)', fontSize: '0.98rem' }}>
-                    <span className="ir-small-caps" style={{ color: 'var(--gold)', marginRight: '0.6rem' }}>
-                      Bookmark
-                    </span>
-                    <strong style={{ color: 'var(--ink)', fontWeight: 500 }}>
-                      {savedProgress.storyTitle}
-                    </strong>{' '}
-                    · Chapter {toRoman(savedProgress.chapterNumber)}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (savedProgress.storyId === 'xyz') {
-                        openXyzChapter(savedProgress.chapterIdx || 0);
-                      } else {
-                        openBlueprintsChapter(savedProgress.chapterIdx || 0, savedProgress.lineIdx || 0);
-                      }
-                    }}
-                    className="ir-btn ir-btn--ghost ir-btn--sm"
-                  >
-                    <span>Continue reading</span>
-                    <span className="ir-arrow" aria-hidden="true">→</span>
-                  </button>
-                </div>
-              )}
-
               <div className="ir-hero__grid">
                 <div>
                   <p className="ir-eyebrow">A journal of serialised fiction</p>
@@ -809,34 +801,139 @@ export default function App() {
             </div>
           </section>
 
-          {/* Reader Pass Notice Box */}
-          <section className="ir-section" id="press">
+          {/* Writers */}
+          <section className="ir-section" id="writers">
             <div className="ir-wrap">
-              <div className="ir-framed-box p-8 sm:p-12 text-center">
-                <div className="relative z-10 max-w-lg mx-auto">
-                  <p className="ir-eyebrow ir-eyebrow--centered">Reader Pass</p>
-                  <h2
-                    className="ir-heading"
-                    style={{ fontSize: 'clamp(1.8rem, 1vw + 1.5rem, 2.4rem)', marginBottom: '0.85rem' }}
-                  >
-                    Leave your mark in the margins.
-                  </h2>
-                  <p style={{ color: 'var(--ink-soft)', margin: '0 auto 1.75rem' }}>
-                    Register once with your email and password (or sign in by email OTP) to like chapters and keep margin notes under every installment.
+              <div className="ir-section-head">
+                <div>
+                  <p className="ir-eyebrow">The writers&apos; room</p>
+                  <h2>Write here, slowly</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGuidelinesOpen(true)}
+                  className="ir-section-link"
+                >
+                  Submit a story
+                </button>
+              </div>
+
+              <div className="ir-feature">
+                <div className="ir-feature__body">
+                  <p className="ir-feature__text" style={{ maxWidth: '44ch' }}>
+                    Inkwell Reveries is open to serial fiction in any genre, so long as it is patient with its people. We publish in seasons, edit closely, and pay a flat rate per chapter — no algorithm, no word-count games, no cover contests.
                   </p>
-                  {user ? (
-                    <p className="ir-small-caps" style={{ color: 'var(--gold)' }}>
-                      Signed in as {penName}
-                    </p>
-                  ) : (
+                  <p className="ir-feature__text" style={{ maxWidth: '44ch', marginTop: '1rem' }}>
+                    Send the first two chapters and a one-page outline. We read everything, and we answer.
+                  </p>
+                  <div className="ir-hero__actions" style={{ marginTop: '2rem' }}>
                     <button
                       type="button"
-                      onClick={() => handleOpenAuth()}
+                      onClick={() => setGuidelinesOpen(true)}
                       className="ir-btn ir-btn--solid"
                     >
-                      <span>Open Reader Pass</span>
+                      <span>Read the guidelines</span>
                       <span className="ir-arrow" aria-hidden="true">→</span>
                     </button>
+                  </div>
+                </div>
+
+                <div className="ir-feature__body ir-writers-meta">
+                  <dl style={{ margin: 0, display: 'grid', gap: '1.25rem' }}>
+                    <div>
+                      <dt className="ir-small-caps">Reading period</dt>
+                      <dd
+                        style={{
+                          margin: '0.3rem 0 0',
+                          fontFamily: 'var(--display)',
+                          fontSize: '1.35rem',
+                          color: 'var(--ink)',
+                        }}
+                      >
+                        January — April
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="ir-small-caps">Rate</dt>
+                      <dd
+                        style={{
+                          margin: '0.3rem 0 0',
+                          fontFamily: 'var(--display)',
+                          fontSize: '1.35rem',
+                          color: 'var(--ink)',
+                        }}
+                      >
+                        ₹4,000 per chapter
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="ir-small-caps">Response time</dt>
+                      <dd
+                        style={{
+                          margin: '0.3rem 0 0',
+                          fontFamily: 'var(--display)',
+                          fontSize: '1.35rem',
+                          color: 'var(--ink)',
+                        }}
+                      >
+                        Six weeks, always
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Newsletter */}
+          <section className="ir-newsletter" id="about">
+            <div className="ir-wrap">
+              <div className="ir-newsletter__box">
+                <div className="relative z-10">
+                  <p className="ir-eyebrow ir-eyebrow--centered">The Thursday Letter</p>
+                  <h2>One chapter. One letter. No noise.</h2>
+                  <p className="ir-newsletter__copy">
+                    Every Thursday morning, the next chapter of whatever we are serialising, and a short note from the editor about what we were thinking.
+                  </p>
+                  <form className="ir-subscribe" onSubmit={handleSubscribeNewsletter}>
+                    <label
+                      htmlFor="newsletter-email"
+                      className="ir-small-caps"
+                      style={{ position: 'absolute', left: '-9999px' }}
+                    >
+                      Email address
+                    </label>
+                    <input
+                      id="newsletter-email"
+                      type="email"
+                      name="email"
+                      value={newsletterEmail}
+                      onChange={(e) => setNewsletterEmail(e.target.value)}
+                      placeholder={
+                        newsletterStatus === 'done'
+                          ? 'Thank you — check your inbox.'
+                          : 'your@email.com'
+                      }
+                      required
+                    />
+                    <button
+                      className="ir-btn ir-btn--solid"
+                      type="submit"
+                      disabled={newsletterStatus === 'submitting'}
+                    >
+                      {newsletterStatus === 'submitting' ? 'Subscribing…' : 'Subscribe'}
+                    </button>
+                  </form>
+                  {newsletterMsg && (
+                    <p
+                      className="ir-small-caps"
+                      style={{
+                        marginTop: '1rem',
+                        color: newsletterStatus === 'error' ? 'var(--oxblood)' : 'var(--gold)',
+                      }}
+                    >
+                      {newsletterMsg}
+                    </p>
                   )}
                 </div>
               </div>
@@ -858,16 +955,14 @@ export default function App() {
               </div>
 
               <div className="ir-footer-col">
-                <h3>Editions</h3>
+                <h3>Library</h3>
                 <ul>
+                  <li>
+                    <a href="#library">All stories</a>
+                  </li>
                   <li>
                     <button type="button" onClick={openXyzCover}>
                       Cold Filter Coffee
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" onClick={() => openXyzChapter(latestXyzIdx)}>
-                      Latest Chapter ({toRoman(latestXyz.number)})
                     </button>
                   </li>
                   <li>
@@ -878,24 +973,54 @@ export default function App() {
                       Blueprints for Tomorrow
                     </button>
                   </li>
+                  <li>
+                    <button type="button" onClick={() => openXyzChapter(latestXyzIdx)}>
+                      Latest chapter ({toRoman(latestXyz.number)})
+                    </button>
+                  </li>
                 </ul>
               </div>
 
               <div className="ir-footer-col">
-                <h3>Reader</h3>
+                <h3>The press</h3>
                 <ul>
+                  <li>
+                    <a href="#about">About us</a>
+                  </li>
+                  <li>
+                    <button type="button" onClick={() => setGuidelinesOpen(true)}>
+                      Submit
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={() => setGuidelinesOpen(true)}>
+                      Editorial standards
+                    </button>
+                  </li>
                   <li>
                     <button
                       type="button"
                       onClick={() => (user ? handleSignOut() : handleOpenAuth())}
                     >
-                      {user ? `Sign out (${penName})` : 'Sign in / Register'}
+                      {user ? `Sign out (${penName})` : 'Reader Pass'}
                     </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="ir-footer-col">
+                <h3>Elsewhere</h3>
+                <ul>
+                  <li>
+                    <a href="#about">The Thursday Letter</a>
                   </li>
                   <li>
                     <button type="button" onClick={toggleTheme}>
                       {themeKey === 'night' ? 'Paper theme' : 'Night theme'}
                     </button>
+                  </li>
+                  <li>
+                    <a href="#writers">Writers&apos; Room</a>
                   </li>
                 </ul>
               </div>
@@ -903,10 +1028,64 @@ export default function App() {
 
             <div className="ir-footer-base">
               <span>© 2026 Inkwell Reveries</span>
-              <span>Type set in Cormorant &amp; EB Garamond</span>
+              <span>Set in Cormorant &amp; EB Garamond</span>
             </div>
           </div>
         </footer>
+
+        {guidelinesOpen && (
+          <div
+            onClick={() => setGuidelinesOpen(false)}
+            style={{ backgroundColor: 'rgba(20, 18, 15, 0.72)', backdropFilter: 'blur(4px)' }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="ir-framed-box w-full max-w-lg p-7 sm:p-9"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="guidelines-title"
+            >
+              <div className="relative z-10">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="ir-eyebrow" style={{ marginBottom: '0.5rem' }}>
+                      The Writers&apos; Room
+                    </p>
+                    <h2 id="guidelines-title" className="ir-heading" style={{ fontSize: '1.9rem' }}>
+                      Submission Guidelines
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setGuidelinesOpen(false)}
+                    aria-label="Close submission guidelines"
+                    className="ir-icon-btn"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="mt-5 space-y-3" style={{ color: 'var(--ink-soft)' }}>
+                  <p>
+                    We read serialised fiction in English and Hinglish with strong sense of place and character. Send your opening two chapters (2,500–5,000 words total) along with a one-page arc outline.
+                  </p>
+                  <p>
+                    Reading windows open January through April. Every submission receives a personal response within six weeks.
+                  </p>
+                </div>
+                <div className="mt-6 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setGuidelinesOpen(false)}
+                    className="ir-btn ir-btn--solid ir-btn--sm"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} notice={authNotice} />
       </div>

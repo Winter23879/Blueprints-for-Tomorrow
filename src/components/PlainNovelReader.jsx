@@ -1,8 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { Bookmark, Highlighter, Moon, Sun } from 'lucide-react';
 import { XYZ_NOVEL } from '../data/xyzStory';
 import { ChapterEngagement } from './ChapterEngagement';
-import { fetchStoryStats } from '../lib/storyMetrics';
+import {
+  fetchChapterHighlights,
+  fetchReaderBookmark,
+  fetchStoryStats,
+  saveReaderBookmark,
+  toggleParagraphHighlight,
+} from '../lib/storyMetrics';
 import { toRoman } from '../lib/roman';
 import { BrandMark } from './BrandMark';
 import coldFilterCover from '../assets/cold-filter-coffee-cover.png';
@@ -54,6 +60,10 @@ export function PlainNovelReader({
   });
   const [scrollPct, setScrollPct] = useState(0);
   const [chapterStatsMap, setChapterStatsMap] = useState({});
+  const [highlightedIdxs, setHighlightedIdxs] = useState(() => new Set());
+  const [bookmark, setBookmark] = useState(null);
+  const [selectedLineIdx, setSelectedLineIdx] = useState(null);
+  const pendingScrollParaRef = useRef(null);
   const restoredChapterRef = useRef('');
 
   const chapter = XYZ_NOVEL.chapters[chapterIdx] || XYZ_NOVEL.chapters[0];
@@ -82,6 +92,36 @@ export function PlainNovelReader({
       cancelled = true;
     };
   }, [view]);
+
+  // Load logged-in reader's highlights & saved bookmark line
+  useEffect(() => {
+    if (!user?.id) return undefined;
+    let cancelled = false;
+    Promise.all([
+      view === 'chapter'
+        ? fetchChapterHighlights('xyz', chapter.id, user.id)
+        : Promise.resolve([]),
+      fetchReaderBookmark('xyz', user.id),
+    ]).then(([hlRows, bm]) => {
+      if (cancelled) return;
+      setHighlightedIdxs(new Set(hlRows.map((r) => r.paragraph_idx)));
+      setBookmark(bm);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id, view, chapter.id]);
+
+  // Scroll to saved bookmark line when explicitly jumped to
+  useEffect(() => {
+    if (view !== 'chapter' || pendingScrollParaRef.current === null) return;
+    const targetIdx = pendingScrollParaRef.current;
+    const el = document.querySelector(`[data-para-idx="${targetIdx}"]`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      pendingScrollParaRef.current = null;
+    }
+  }, [view, chapter.id]);
 
   useEffect(() => {
     if (view !== 'chapter') {
@@ -129,6 +169,69 @@ export function PlainNovelReader({
   const prevChapter = chapterIdx > 0 ? XYZ_NOVEL.chapters[chapterIdx - 1] : null;
   const nextChapter =
     chapterIdx < XYZ_NOVEL.chapters.length - 1 ? XYZ_NOVEL.chapters[chapterIdx + 1] : null;
+
+  const activeHighlights = useMemo(
+    () => (user?.id ? highlightedIdxs : new Set()),
+    [user?.id, highlightedIdxs]
+  );
+  const activeBookmark = user?.id ? bookmark : null;
+
+  const bookmarkedChapterIdx = activeBookmark
+    ? XYZ_NOVEL.chapters.findIndex((c) => c.id === activeBookmark.chapter_id)
+    : -1;
+  const bookmarkedChapter =
+    bookmarkedChapterIdx >= 0 ? XYZ_NOVEL.chapters[bookmarkedChapterIdx] : null;
+
+  const handleToggleHighlight = async (idx, text) => {
+    if (!user) {
+      onOpenAuth('Sign in with your Reader Pass to highlight passages.');
+      return;
+    }
+    const isHl = activeHighlights.has(idx);
+    setHighlightedIdxs((prev) => {
+      const next = new Set(prev);
+      if (isHl) next.delete(idx);
+      else next.add(idx);
+      return next;
+    });
+    try {
+      await toggleParagraphHighlight('xyz', chapter.id, idx, text, user.id, isHl);
+    } catch {
+      setHighlightedIdxs((prev) => {
+        const next = new Set(prev);
+        if (isHl) next.add(idx);
+        else next.delete(idx);
+        return next;
+      });
+    }
+  };
+
+  const handleSaveBookmark = async (idx) => {
+    if (!user) {
+      onOpenAuth('Sign in with your Reader Pass to save your reading line.');
+      return;
+    }
+    const nextBm = { chapter_id: chapter.id, paragraph_idx: idx };
+    setBookmark(nextBm);
+    setSelectedLineIdx(null);
+    try {
+      await saveReaderBookmark('xyz', chapter.id, idx, user.id);
+    } catch {
+      // ignore network errors
+    }
+  };
+
+  const jumpToBookmark = () => {
+    if (!bookmarkedChapter || !activeBookmark) return;
+    setSelectedLineIdx(null);
+    if (view === 'chapter' && bookmarkedChapterIdx === chapterIdx) {
+      const el = document.querySelector(`[data-para-idx="${activeBookmark.paragraph_idx}"]`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      pendingScrollParaRef.current = activeBookmark.paragraph_idx;
+      onNavigateChapter(bookmarkedChapterIdx);
+    }
+  };
 
   return (
     <div className="ir-page">
@@ -279,11 +382,15 @@ export function PlainNovelReader({
                   <div className="mt-4 space-y-2">
                     <button
                       type="button"
-                      onClick={() => onNavigateChapter(chapterIdx)}
+                      onClick={() =>
+                        bookmarkedChapter ? jumpToBookmark() : onNavigateChapter(chapterIdx)
+                      }
                       className="ir-btn ir-btn--solid w-full"
                     >
                       <span>
-                        {chapterIdx > 0
+                        {bookmarkedChapter
+                          ? `Resume Saved Line · Ch. ${toRoman(bookmarkedChapter.number)}`
+                          : chapterIdx > 0
                           ? `Continue · Chapter ${toRoman(chapter.number)}`
                           : 'Begin Reading'}
                       </span>
@@ -364,7 +471,7 @@ export function PlainNovelReader({
           /* CHAPTER READING PAGE */
           <div className="ir-wrap ir-reader">
             <article className="ir-chapter">
-              <div className="mb-8">
+              <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={onNavigateCover}
@@ -372,6 +479,17 @@ export function PlainNovelReader({
                 >
                   ← {XYZ_NOVEL.title} Contents
                 </button>
+                {bookmarkedChapter && activeBookmark && (
+                  <button
+                    type="button"
+                    onClick={jumpToBookmark}
+                    className="ir-section-link"
+                    style={{ color: 'var(--gold)' }}
+                  >
+                    Jump to saved line (Ch. {toRoman(bookmarkedChapter.number)}, ¶
+                    {activeBookmark.paragraph_idx + 1}) →
+                  </button>
+                )}
               </div>
 
               <header className="ir-chapter-head">
@@ -391,6 +509,13 @@ export function PlainNovelReader({
                 </div>
               </header>
 
+              <p
+                className="ir-small-caps text-center mb-8"
+                style={{ fontSize: '0.62rem', opacity: 0.8 }}
+              >
+                Tap any passage to highlight or save your reading line
+              </p>
+
               <div className="ir-prose" style={{ fontSize: `${readSize}rem` }}>
                 {chapter.paragraphs.map((p, idx) => {
                   if (p.type === 'break') {
@@ -400,37 +525,98 @@ export function PlainNovelReader({
                       </div>
                     );
                   }
-                  if (p.type === 'lyric') {
+
+                  const isHl = activeHighlights.has(idx);
+                  const isBm =
+                    activeBookmark?.chapter_id === chapter.id &&
+                    activeBookmark?.paragraph_idx === idx;
+                  const isSelected = selectedLineIdx === idx;
+                  const fullParaText = `${p.text || ''} ${p.thoughtTail || ''}`.trim();
+
+                  const lineCls = [
+                    'ir-prose-line ir-prose-line--interactive',
+                    isHl ? 'ir-prose-line--highlighted' : '',
+                    isBm ? 'ir-prose-line--bookmarked' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ');
+
+                  const renderParagraphInner = () => {
+                    if (p.type === 'lyric') {
+                      return (
+                        <p className="ir-prose__lyric" style={{ marginBottom: 0 }}>
+                          {p.text}
+                        </p>
+                      );
+                    }
+                    if (p.type === 'opening') {
+                      return (
+                        <p className="ir-prose__opening" style={{ marginBottom: 0 }}>
+                          {renderWithHindiItalics(p.text)}
+                        </p>
+                      );
+                    }
+                    if (p.type === 'monologue') {
+                      return (
+                        <p className="ir-prose__monologue" style={{ marginBottom: 0 }}>
+                          {p.text}
+                        </p>
+                      );
+                    }
                     return (
-                      <p key={idx} className="ir-prose__lyric">
-                        {p.text}
-                      </p>
-                    );
-                  }
-                  if (p.type === 'opening') {
-                    return (
-                      <p key={idx} className="ir-prose__opening">
+                      <p style={{ marginBottom: 0 }}>
                         {renderWithHindiItalics(p.text)}
+                        {p.thoughtTail && (
+                          <>
+                            {' '}
+                            <span className="ir-prose__thought">{p.thoughtTail}</span>
+                          </>
+                        )}
                       </p>
                     );
-                  }
-                  if (p.type === 'monologue') {
-                    return (
-                      <p key={idx} className="ir-prose__monologue">
-                        {p.text}
-                      </p>
-                    );
-                  }
+                  };
+
                   return (
-                    <p key={idx}>
-                      {renderWithHindiItalics(p.text)}
-                      {p.thoughtTail && (
-                        <>
-                          {' '}
-                          <span className="ir-prose__thought">{p.thoughtTail}</span>
-                        </>
+                    <div key={idx} style={{ marginBottom: '1.25em' }}>
+                      <div
+                        data-para-idx={idx}
+                        className={lineCls}
+                        onClick={() =>
+                          setSelectedLineIdx((curr) => (curr === idx ? null : idx))
+                        }
+                      >
+                        {renderParagraphInner()}
+                      </div>
+
+                      {isSelected && (
+                        <div className="ir-line-tools">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleHighlight(idx, fullParaText)}
+                            className="ir-comment-action"
+                            style={{ color: isHl ? 'var(--gold)' : 'var(--ink)' }}
+                          >
+                            <Highlighter className="w-3.5 h-3.5" />
+                            <span>{isHl ? 'Remove highlight' : 'Highlight'}</span>
+                          </button>
+
+                          <span className="ir-sep" style={{ height: '0.9rem' }} aria-hidden="true" />
+
+                          <button
+                            type="button"
+                            onClick={() => handleSaveBookmark(idx)}
+                            className="ir-comment-action"
+                            style={{ color: isBm ? 'var(--oxblood)' : 'var(--ink)' }}
+                          >
+                            <Bookmark
+                              className="w-3.5 h-3.5"
+                              style={{ fill: isBm ? 'currentColor' : 'none' }}
+                            />
+                            <span>{isBm ? 'Saved till here' : 'Save till this line'}</span>
+                          </button>
+                        </div>
                       )}
-                    </p>
+                    </div>
                   );
                 })}
               </div>

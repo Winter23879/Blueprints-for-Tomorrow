@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  Bookmark,
   BookOpen,
   ChevronLeft,
   ChevronRight,
   Edit3,
   Heart,
+  Highlighter,
   History,
   MessageSquare,
   Moon,
@@ -30,7 +32,13 @@ import { AccountModal } from './components/AccountModal';
 import { ChapterEngagement } from './components/ChapterEngagement';
 import { XYZ_NOVEL } from './data/xyzStory';
 import { supabase } from './lib/supabase';
-import { fetchAllStatsSummary } from './lib/storyMetrics';
+import {
+  fetchAllStatsSummary,
+  fetchChapterHighlights,
+  fetchReaderBookmark,
+  saveReaderBookmark,
+  toggleParagraphHighlight,
+} from './lib/storyMetrics';
 import { toRoman } from './lib/roman';
 import { BrandMark } from './components/BrandMark';
 import coldFilterCover from './assets/cold-filter-coffee-cover.png';
@@ -204,6 +212,8 @@ export default function App() {
   const [muted, setMuted] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
   const [bpEngageOpen, setBpEngageOpen] = useState(false);
+  const [bpHighlights, setBpHighlights] = useState(() => new Set());
+  const [bpBookmark, setBpBookmark] = useState(null);
 
   // Supabase Auth & Library stats
   const [user, setUser] = useState(null);
@@ -376,9 +386,26 @@ export default function App() {
     [chapters, navigateHash]
   );
 
-  // Persist reading line progress for Blueprints
+  // Load & sync cloud highlights/bookmarks for Blueprints when signed in
   useEffect(() => {
-    if (route.screen !== 'blueprints' || mode !== 'player') return;
+    if (!user?.id || route.screen !== 'blueprints') return undefined;
+    let cancelled = false;
+    Promise.all([
+      fetchChapterHighlights('blueprints', chapter.id, user.id),
+      fetchReaderBookmark('blueprints', user.id),
+    ]).then(([hlRows, bm]) => {
+      if (cancelled) return;
+      setBpHighlights(new Set(hlRows.map((r) => r.paragraph_idx)));
+      setBpBookmark(bm);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id, route.screen, chapter.id]);
+
+  // Persist reading line progress for Blueprints (local + debounced cloud)
+  useEffect(() => {
+    if (route.screen !== 'blueprints' || mode !== 'player') return undefined;
     const progress = {
       storyId: 'blueprints',
       storyTitle: 'Blueprints for Tomorrow',
@@ -389,7 +416,14 @@ export default function App() {
       hash: `#/blueprints-for-tomorrow/ch/${Number(chapter.number)}`,
     };
     saveProgress(progress);
-  }, [route.screen, mode, chapterIdx, safeLineIdx, chapter.number, chapter.title]);
+
+    if (!user?.id) return undefined;
+    const timer = setTimeout(() => {
+      saveReaderBookmark('blueprints', chapter.id, safeLineIdx, user.id).catch(() => {});
+      setBpBookmark({ chapter_id: chapter.id, paragraph_idx: safeLineIdx });
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [route.screen, mode, chapterIdx, safeLineIdx, chapter.id, chapter.number, chapter.title, user?.id]);
 
   // Persist user edits only in author studio mode
   useEffect(() => {
@@ -521,6 +555,43 @@ export default function App() {
     } catch {
       setNewsletterStatus('error');
       setNewsletterMsg('Could not subscribe right now. Please try again.');
+    }
+  };
+
+  const handleToggleBpHighlight = async () => {
+    if (!user) {
+      handleOpenAuth('Sign in with your Reader Pass to highlight lines.');
+      return;
+    }
+    const isHl = bpHighlights.has(safeLineIdx);
+    setBpHighlights((prev) => {
+      const next = new Set(prev);
+      if (isHl) next.delete(safeLineIdx);
+      else next.add(safeLineIdx);
+      return next;
+    });
+    try {
+      await toggleParagraphHighlight('blueprints', chapter.id, safeLineIdx, fullText, user.id, isHl);
+    } catch {
+      setBpHighlights((prev) => {
+        const next = new Set(prev);
+        if (isHl) next.add(safeLineIdx);
+        else next.delete(safeLineIdx);
+        return next;
+      });
+    }
+  };
+
+  const handleSaveBpBookmark = async () => {
+    if (!user) {
+      handleOpenAuth('Sign in with your Reader Pass to save your reading line.');
+      return;
+    }
+    setBpBookmark({ chapter_id: chapter.id, paragraph_idx: safeLineIdx });
+    try {
+      await saveReaderBookmark('blueprints', chapter.id, safeLineIdx, user.id);
+    } catch {
+      // ignore
     }
   };
 
@@ -1286,6 +1357,34 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={handleToggleBpHighlight}
+            title={bpHighlights.has(safeLineIdx) ? 'Remove highlight' : 'Highlight this line'}
+            aria-label="Highlight current line"
+            className={`inline-flex items-center gap-1 border px-2 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer ${
+              bpHighlights.has(safeLineIdx)
+                ? 'border-[#c9a86a] bg-[#c9a86a]/20 text-[#ece3d1]'
+                : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
+            }`}
+          >
+            <Highlighter className="w-3 h-3 text-[#c9a86a]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleSaveBpBookmark}
+            title="Save reading position till this line"
+            aria-label="Save reading line"
+            className={`inline-flex items-center gap-1 border px-2 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer ${
+              bpBookmark?.chapter_id === chapter.id && bpBookmark?.paragraph_idx === safeLineIdx
+                ? 'border-[#b06060] bg-[#b06060]/20 text-[#ece3d1]'
+                : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
+            }`}
+          >
+            <Bookmark className="w-3 h-3 text-[#c9a86a]" />
+          </button>
+
           <button
             type="button"
             onClick={() => setBpEngageOpen(true)}

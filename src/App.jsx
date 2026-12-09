@@ -858,27 +858,39 @@ export default function App() {
           <section className="ir-quote-band">
             <div className="ir-wrap">
               <div className="ir-ornament" aria-hidden="true">❦</div>
-              <div
-                className="ir-quote-slot"
-                style={{ opacity: quoteFading ? 0 : 1 }}
-              >
-                <blockquote>{ROTATING_QUOTES[quoteIdx].text}</blockquote>
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const q = ROTATING_QUOTES[quoteIdx];
-                      if (q.storyId === 'xyz') {
-                        openXyzChapter(q.chapterIdx);
-                      } else {
-                        openBlueprintsChapter(q.chapterIdx, 0);
-                      }
-                    }}
-                    className="ir-quote-cite-btn"
-                  >
-                    {ROTATING_QUOTES[quoteIdx].story} · {ROTATING_QUOTES[quoteIdx].chapterLabel}
-                  </button>
-                </div>
+              <div className="ir-quote-slot">
+                {ROTATING_QUOTES.map((q, idx) => {
+                  const isActive = idx === quoteIdx && !quoteFading;
+                  return (
+                    <div
+                      key={`quote-${q.storyId}-${idx}`}
+                      className="ir-quote-item"
+                      aria-hidden={idx !== quoteIdx}
+                      style={{
+                        opacity: isActive ? 1 : 0,
+                        pointerEvents: idx === quoteIdx ? 'auto' : 'none',
+                      }}
+                    >
+                      <blockquote>{q.text}</blockquote>
+                      <div>
+                        <button
+                          type="button"
+                          tabIndex={idx === quoteIdx ? 0 : -1}
+                          onClick={() => {
+                            if (q.storyId === 'xyz') {
+                              openXyzChapter(q.chapterIdx);
+                            } else {
+                              openBlueprintsChapter(q.chapterIdx, 0);
+                            }
+                          }}
+                          className="ir-quote-cite-btn"
+                        >
+                          {q.story} · {q.chapterLabel}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
               <div className="ir-quote-ticks" role="tablist" aria-label="Select quote">
                 {ROTATING_QUOTES.map((q, idx) => (

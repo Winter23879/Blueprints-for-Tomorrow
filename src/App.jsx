@@ -1005,7 +1005,7 @@ export default function App() {
               <div className="ir-section-head">
                 <div>
                   <p className="ir-eyebrow">The writers&apos; room</p>
-                  <h2>Write here, slowly</h2>
+                  <h2>Send me something you&apos;d read twice.</h2>
                 </div>
                 <button
                   type="button"
@@ -1019,10 +1019,10 @@ export default function App() {
               <div className="ir-feature">
                 <div className="ir-feature__body">
                   <p className="ir-feature__text" style={{ maxWidth: '44ch' }}>
-                    Right now Inkwell Reveries only publishes my own work. If I open it to outside writers later, the rules will go up here—plain terms, a flat fee per chapter, and no word-count games.
+                    I read every submission myself, which is why the window is four weeks a year and not more. I&apos;m looking for serial fiction that gets better around chapter nine — the kind you can&apos;t judge from the first page. If you&apos;re writing to a word count, we&apos;ll both be unhappy.
                   </p>
                   <p className="ir-feature__text" style={{ maxWidth: '44ch', marginTop: '1rem' }}>
-                    Submissions are <strong>currently closed</strong> while I finish <em>Cold Filter Coffee</em> and <em>Blueprints for Tomorrow</em>.
+                    Right now the door is shut while I finish these two. The guidelines are up anyway, so you can see what I&apos;ll be looking for in January.
                   </p>
                   <div className="ir-hero__actions" style={{ marginTop: '2rem' }}>
                     <button
@@ -1030,7 +1030,7 @@ export default function App() {
                       onClick={() => setGuidelinesOpen(true)}
                       className="ir-btn ir-btn--solid"
                     >
-                      <span>Submission status</span>
+                      <span>Read the guidelines</span>
                       <span className="ir-arrow" aria-hidden="true">→</span>
                     </button>
                   </div>
@@ -1061,7 +1061,7 @@ export default function App() {
                           color: 'var(--ink)',
                         }}
                       >
-                        January — April (paused)
+                        Four weeks, January
                       </dd>
                     </div>
                     <div>
@@ -1087,7 +1087,7 @@ export default function App() {
                           color: 'var(--ink)',
                         }}
                       >
-                        Six weeks, when open
+                        Six weeks, if I&apos;m organised
                       </dd>
                     </div>
                   </dl>
@@ -1102,9 +1102,9 @@ export default function App() {
               <div className="ir-newsletter__box">
                 <div className="relative z-10">
                   <p className="ir-eyebrow ir-eyebrow--centered">The Thursday Letter</p>
-                  <h2>Get the next chapter by email.</h2>
+                  <h2>One chapter, most Thursdays.</h2>
                   <p className="ir-newsletter__copy">
-                    Leave your email if you want a short note when a new chapter goes up. Nothing else gets sent.
+                    The next chapter, plus a short note about why it went the way it did. Usually written on a bus. Occasionally written at 2 a.m. and regretted.
                   </p>
                   <form className="ir-subscribe" onSubmit={handleSubscribeNewsletter}>
                     <label
@@ -1278,7 +1278,7 @@ export default function App() {
                     <strong>Status:</strong> Currently not taking any submissions.
                   </p>
                   <p>
-                    When reading windows reopen, we read serialised fiction in English and Hinglish with strong sense of place and character — opening two chapters (2,500–5,000 words total) along with a one-page outline.
+                    When the four-week January window opens, send your opening two chapters (2,500–5,000 words total) along with a one-page outline — serial fiction that gets better around chapter nine, not written to a word count.
                   </p>
                   <p>
                     Subscribe to <em>The Thursday Letter</em> below to be notified whenever our next submission window opens.

@@ -1367,7 +1367,7 @@ export default function App() {
                     <Heart className="w-3 h-3 text-[#c9a86a]" />
                     <span>Like &amp; Note</span>
                   </button>
-                  {chapterIdx < chapters.length - 1 && (
+                  {chapterIdx < chapters.length - 1 ? (
                     <button
                       type="button"
                       onClick={() => openBlueprintsChapter(chapterIdx + 1, 0)}
@@ -1375,6 +1375,10 @@ export default function App() {
                     >
                       Next: Chapter {chapters[chapterIdx + 1].number} →
                     </button>
+                  ) : (
+                    <span className="border border-white/15 px-2.5 py-1 text-[11px] text-[#c9bfab]">
+                      The next chapter will be available shortly.
+                    </span>
                   )}
                   <button
                     type="button"
@@ -1440,7 +1444,7 @@ export default function App() {
                     <Heart className="w-3 h-3 text-[#c9a86a]" />
                     <span>Like &amp; Note</span>
                   </button>
-                  {chapterIdx < chapters.length - 1 && (
+                  {chapterIdx < chapters.length - 1 ? (
                     <button
                       type="button"
                       onClick={() => openBlueprintsChapter(chapterIdx + 1, 0)}
@@ -1448,6 +1452,10 @@ export default function App() {
                     >
                       Next: Chapter {chapters[chapterIdx + 1].number} →
                     </button>
+                  ) : (
+                    <span className="border border-white/15 px-2.5 py-1 text-[11px] text-[#c9bfab]">
+                      The next chapter will be available shortly.
+                    </span>
                   )}
                   <button
                     type="button"

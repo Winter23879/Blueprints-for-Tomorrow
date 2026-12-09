@@ -350,6 +350,12 @@ export function PlainNovelReader({
                       );
                     })}
                   </ol>
+                  <p
+                    className="mt-5 font-story italic text-base"
+                    style={{ color: 'var(--ink-muted)' }}
+                  >
+                    The next chapter will be available shortly.
+                  </p>
                 </div>
               </div>
             </div>
@@ -429,7 +435,10 @@ export function PlainNovelReader({
                 })}
               </div>
 
-              <p className="ir-drop-note">End of Chapter {toRoman(chapter.number)}</p>
+              <p className="ir-drop-note">
+                End of Chapter {toRoman(chapter.number)}
+                {!nextChapter ? ' — The next chapter will be available shortly.' : ''}
+              </p>
 
               {chapter.authorNote && (
                 <aside className="ir-author-note">
@@ -465,7 +474,7 @@ export function PlainNovelReader({
                   <span className="ir-t">
                     {nextChapter
                       ? `${toRoman(nextChapter.number)} — ${nextChapter.title}`
-                      : 'Next chapter coming soon'}
+                      : 'The next chapter will be available shortly.'}
                   </span>
                 </button>
               </nav>
@@ -500,6 +509,7 @@ export function PlainNovelReader({
               </ol>
               <p className="ir-progress-note">
                 Chapter {Number(chapter.number)} of {XYZ_NOVEL.chapters.length}.
+                {!nextChapter ? ' The next chapter will be available shortly.' : ''}
               </p>
             </aside>
           </div>

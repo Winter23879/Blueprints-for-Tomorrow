@@ -37,6 +37,51 @@ const STORAGE_KEY = 'verma_story_vn_v1';
 const PROGRESS_KEY = 'inkwell_reading_progress_v1';
 const THEME_KEY = 'ir-theme';
 
+const ROTATING_QUOTES = [
+  {
+    text: '“Zindagi sirf apne liye bachane ka naam nahi hai — kabhi-kabhi kisi ek ko poori tarah thaam lena hi sabse bada dharm hota hai.”',
+    story: 'Cold Filter Coffee',
+    chapterLabel: 'Chapter XXVIII · Walls Made of Paper, Promises Made of Stone',
+    storyId: 'xyz',
+    chapterIdx: 27,
+  },
+  {
+    text: '“Sameeksha knew it was going to rain before she even opened her eyes.”',
+    story: 'Blueprints for Tomorrow',
+    chapterLabel: 'Chapter I · Monsoon Dawn, Burnt Toast & Cardamom Tea',
+    storyId: 'blueprints',
+    chapterIdx: 0,
+  },
+  {
+    text: '“Kya farak padta hai ab, Swetha? Usko job mil gayi. Woh khush hai. Baat khatam.”',
+    story: 'Cold Filter Coffee',
+    chapterLabel: 'Chapter I',
+    storyId: 'xyz',
+    chapterIdx: 0,
+  },
+  {
+    text: '“You scrape the carbon off, add a little bit more butter, and suddenly it’s rustic.”',
+    story: 'Blueprints for Tomorrow',
+    chapterLabel: 'Chapter I · Monsoon Dawn, Burnt Toast & Cardamom Tea',
+    storyId: 'blueprints',
+    chapterIdx: 0,
+  },
+  {
+    text: '“Bas apna khayal rakhna, beta. Waqt jab palatta hai na, toh pehle se bata ke nahi aata.”',
+    story: 'Cold Filter Coffee',
+    chapterLabel: 'Chapter XV',
+    storyId: 'xyz',
+    chapterIdx: 14,
+  },
+  {
+    text: '“Thoda waqt lagega, thodi padhai aur papers poore karne honge… par main tumhe apne ghar le jaunga. Pakka.”',
+    story: 'Cold Filter Coffee',
+    chapterLabel: 'Chapter XXVIII · Walls Made of Paper, Promises Made of Stone',
+    storyId: 'xyz',
+    chapterIdx: 27,
+  },
+];
+
 const IS_AUTHOR_MODE =
   import.meta.env.DEV &&
   typeof window !== 'undefined' &&
@@ -166,6 +211,8 @@ export default function App() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState('idle'); // 'idle' | 'submitting' | 'done' | 'error'
   const [newsletterMsg, setNewsletterMsg] = useState('');
+  const [quoteIdx, setQuoteIdx] = useState(0);
+  const [quoteFading, setQuoteFading] = useState(false);
 
   const activeStory =
     route.screen === 'xyz-cover' || route.screen === 'xyz-chapter' ? 'xyz' : 'blueprints';
@@ -215,6 +262,23 @@ export default function App() {
     });
     return () => {
       cancelled = true;
+    };
+  }, [route.screen]);
+
+  // Auto-rotate quote band every 12 seconds when on library screen
+  useEffect(() => {
+    if (route.screen !== 'library') return undefined;
+    let fadeTimer = null;
+    const interval = setInterval(() => {
+      setQuoteFading(true);
+      fadeTimer = setTimeout(() => {
+        setQuoteIdx((i) => (i + 1) % ROTATING_QUOTES.length);
+        setQuoteFading(false);
+      }, 380);
+    }, 12000);
+    return () => {
+      clearInterval(interval);
+      if (fadeTimer) clearTimeout(fadeTimer);
     };
   }, [route.screen]);
 
@@ -794,10 +858,44 @@ export default function App() {
           <section className="ir-quote-band">
             <div className="ir-wrap">
               <div className="ir-ornament" aria-hidden="true">❦</div>
-              <blockquote>
-                “Zindagi sirf apne liye bachane ka naam nahi hai — kabhi-kabhi kisi ek ko poori tarah thaam lena hi sabse bada dharm hota hai.”
-              </blockquote>
-              <cite>From Chapter Twenty-Eight, Cold Filter Coffee</cite>
+              <div
+                className="ir-quote-slot"
+                style={{ opacity: quoteFading ? 0 : 1 }}
+              >
+                <blockquote>{ROTATING_QUOTES[quoteIdx].text}</blockquote>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const q = ROTATING_QUOTES[quoteIdx];
+                      if (q.storyId === 'xyz') {
+                        openXyzChapter(q.chapterIdx);
+                      } else {
+                        openBlueprintsChapter(q.chapterIdx, 0);
+                      }
+                    }}
+                    className="ir-quote-cite-btn"
+                  >
+                    {ROTATING_QUOTES[quoteIdx].story} · {ROTATING_QUOTES[quoteIdx].chapterLabel}
+                  </button>
+                </div>
+              </div>
+              <div className="ir-quote-ticks" role="tablist" aria-label="Select quote">
+                {ROTATING_QUOTES.map((q, idx) => (
+                  <button
+                    key={`${q.storyId}-${idx}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === quoteIdx}
+                    aria-label={`Quote from ${q.story}, ${q.chapterLabel}`}
+                    onClick={() => {
+                      setQuoteFading(false);
+                      setQuoteIdx(idx);
+                    }}
+                    className={`ir-quote-tick ${idx === quoteIdx ? 'ir-quote-tick--active' : ''}`}
+                  />
+                ))}
+              </div>
             </div>
           </section>
 

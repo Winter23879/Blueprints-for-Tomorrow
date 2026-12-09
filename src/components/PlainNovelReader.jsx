@@ -446,11 +446,11 @@ export function PlainNovelReader({
                               isCurrent ? 'ir-chapter-row--current' : ''
                             }`}
                           >
-                            <span className="ir-chapter-row__no">{toRoman(ch.number)}</span>
+                            <span className="ir-chapter-row__no">{Number(ch.number)}</span>
                             <span className="ir-chapter-row__title">
                               {ch.title}
                               <small>
-                                {chStats.words.toLocaleString()} words
+                                {ch.publishedAt} · {chStats.words.toLocaleString()} words
                                 {remote
                                   ? ` · ${pluralize(remote.views, 'view')} · ${pluralize(remote.likes, 'like')} · ${pluralize(remote.comments, 'note')}`
                                   : ''}
@@ -518,6 +518,8 @@ export function PlainNovelReader({
                   >
                     by {XYZ_NOVEL.author}
                   </button>
+                  <span>·</span>
+                  <span>{chapter.publishedAt}</span>
                   <span>·</span>
                   <span>{stats.readMins} minute read</span>
                   <span>·</span>
@@ -713,7 +715,7 @@ export function PlainNovelReader({
                 ))}
               </ol>
               <p className="ir-progress-note">
-                Chapter {Number(chapter.number)} of {XYZ_NOVEL.chapters.length}.
+                Chapter {Number(chapter.number)} of {XYZ_NOVEL.chapters.length} · Published {chapter.publishedAt}.
                 {!nextChapter ? ' The next chapter will be available shortly.' : ''}
               </p>
             </aside>

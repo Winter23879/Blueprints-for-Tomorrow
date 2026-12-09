@@ -12,6 +12,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch1',
       number: '01',
       title: 'The Third Step',
+      publishedAt: '21 May 2026',
       authorNote:
         'Thank you for reading the first chapter of Cold Filter Coffee. Chapter 2 is on the way.',
       paragraphs: [
@@ -97,6 +98,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch2',
       number: '02',
       title: 'Five Forty-Five',
+      publishedAt: '28 May 2026',
       authorNote:
         'Chapter 2 of Cold Filter Coffee is up. Thank you for reading—Chapter 3 is coming next.',
       paragraphs: [
@@ -175,6 +177,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch3',
       number: '03',
       title: 'A Midnight Call',
+      publishedAt: '4 Jun 2026',
       authorNote:
         'Chapter 3 of Cold Filter Coffee is up. Thank you for reading—Chapter 4 is coming soon.',
       paragraphs: [
@@ -243,6 +246,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch4',
       number: '04',
       title: 'Idly and Sambar',
+      publishedAt: '11 Jun 2026',
       authorNote:
         'Chapter 4 of Cold Filter Coffee is up. Thank you for reading—Chapter 5 is coming soon.',
       paragraphs: [
@@ -335,6 +339,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch5',
       number: '05',
       title: 'Fifty Rupees',
+      publishedAt: '18 Jun 2026',
       authorNote:
         'Chapter 5 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -406,6 +411,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch6',
       number: '06',
       title: 'Three Days',
+      publishedAt: '25 Jun 2026',
       authorNote:
         'Chapter 6 of Cold Filter Coffee is up. Thank you for reading—Chapter 7 is coming soon.',
       paragraphs: [
@@ -498,6 +504,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch7',
       number: '07',
       title: 'The Hospital Tea',
+      publishedAt: '2 Jul 2026',
       authorNote:
         'Chapter 7 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -560,6 +567,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch8',
       number: '08',
       title: 'The Offer Letter',
+      publishedAt: '9 Jul 2026',
       authorNote:
         'Chapter 8 of Cold Filter Coffee is up. Thank you for reading—Chapter 9 is coming soon.',
       paragraphs: [
@@ -630,6 +638,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch9',
       number: '09',
       title: 'Two Weeks Quiet',
+      publishedAt: '16 Jul 2026',
       authorNote:
         'Chapter 9 of Cold Filter Coffee is up. Thank you for reading—Chapter 10 is coming soon.',
       paragraphs: [
@@ -743,6 +752,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch10',
       number: '10',
       title: 'First Salary',
+      publishedAt: '23 Jul 2026',
       authorNote:
         'Chapter 10 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -830,6 +840,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch11',
       number: '11',
       title: 'Paid in Full',
+      publishedAt: '30 Jul 2026',
       authorNote:
         'Chapter 11 of Cold Filter Coffee is up. Thank you for reading—Chapter 12 is coming soon.',
       paragraphs: [
@@ -891,6 +902,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch12',
       number: '12',
       title: 'The 1BHK in Perungudi',
+      publishedAt: '6 Aug 2026',
       authorNote:
         'Chapter 12 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -971,6 +983,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch13',
       number: '13',
       title: 'Six Months',
+      publishedAt: '13 Aug 2026',
       authorNote:
         'Chapter 13 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1063,6 +1076,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch14',
       number: '14',
       title: 'The 21G Bus',
+      publishedAt: '20 Aug 2026',
       authorNote:
         'Chapter 14 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1122,6 +1136,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch15',
       number: '15',
       title: 'Six Clay Pots',
+      publishedAt: '27 Aug 2026',
       authorNote:
         'Chapter 15 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1177,6 +1192,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch16',
       number: '16',
       title: 'Twenty-Seven',
+      publishedAt: '3 Sep 2026',
       authorNote:
         'Chapter 16 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1221,6 +1237,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch17',
       number: '17',
       title: 'One Chance',
+      publishedAt: '10 Sep 2026',
       authorNote:
         'Chapter 17 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1361,6 +1378,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch18',
       number: '18',
       title: 'OMR Traffic',
+      publishedAt: '17 Sep 2026',
       authorNote:
         'Chapter 18 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1449,6 +1467,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch19',
       number: '19',
       title: 'Five Fifteen',
+      publishedAt: '24 Sep 2026',
       authorNote:
         'Chapter 19 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1589,6 +1608,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch20',
       number: '20',
       title: 'Five Days After',
+      publishedAt: '1 Oct 2026',
       authorNote:
         'Chapter 20 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1687,6 +1707,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch21',
       number: '21',
       title: 'Tenth Day',
+      publishedAt: '8 Oct 2026',
       authorNote:
         'Chapter 21 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1771,6 +1792,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch22',
       number: '22',
       title: 'Rain on the Banyan Tree',
+      publishedAt: '15 Oct 2026',
       authorNote:
         'Chapter 22 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1830,6 +1852,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch23',
       number: '23',
       title: 'Adyar',
+      publishedAt: '22 Oct 2026',
       authorNote:
         'Chapter 23 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1898,6 +1921,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch24',
       number: '24',
       title: 'Fifty Minutes',
+      publishedAt: '29 Oct 2026',
       authorNote:
         'Chapter 24 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -1949,6 +1973,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch25',
       number: '25',
       title: 'Close Friends',
+      publishedAt: '5 Nov 2026',
       authorNote:
         'Chapter 25 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -2010,6 +2035,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch26',
       number: '26',
       title: 'Ambattur',
+      publishedAt: '12 Nov 2026',
       authorNote:
         'Chapter 26 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -2045,6 +2071,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch27',
       number: '27',
       title: 'Swapna',
+      publishedAt: '19 Nov 2026',
       authorNote:
         'Chapter 27 of Cold Filter Coffee is up. Thank you for reading—more chapters are on the way.',
       paragraphs: [
@@ -2169,6 +2196,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch28',
       number: '28',
       title: 'The Trust Office',
+      publishedAt: '26 Nov 2026',
       authorNote:
         'Chapter 28 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -2316,6 +2344,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch29',
       number: '29',
       title: 'Monday Night',
+      publishedAt: '3 Dec 2026',
       authorNote:
         'Chapter 29 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [
@@ -2390,6 +2419,7 @@ export const XYZ_NOVEL = {
       id: 'xyz-ch30',
       number: '30',
       title: 'Two Suitcases',
+      publishedAt: '10 Dec 2026',
       authorNote:
         'Chapter 30 of Cold Filter Coffee is up. Thank you for reading.',
       paragraphs: [

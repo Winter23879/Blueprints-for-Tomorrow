@@ -106,6 +106,7 @@
 
 .ir-page {
   min-height: 100dvh;
+  overflow-x: clip;
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
@@ -164,24 +165,11 @@
   text-transform: uppercase;
   color: var(--gold);
   margin: 0 0 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.ir-eyebrow::after {
-  content: "";
-  height: 1px;
-  width: 2.5rem;
-  background: var(--rule-strong);
+  display: block;
 }
 
 .ir-eyebrow--centered {
-  justify-content: center;
-}
-
-.ir-eyebrow--centered::after {
-  display: none;
+  text-align: center;
 }
 
 .ir-lede {
@@ -415,8 +403,7 @@
 .ir-rule-double {
   border: 0;
   border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  height: 4px;
+  height: 1px;
   width: min(1180px, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
@@ -434,9 +421,15 @@
   align-items: center;
 }
 
+.ir-hero__grid > *,
+.ir-feature > *,
+.ir-library > * {
+  min-width: 0;
+}
+
 .ir-hero h1 {
   font-family: var(--display);
-  font-size: clamp(2.85rem, 1.6vw + 2.35rem, 4.85rem);
+  font-size: clamp(2.25rem, 2.5vw + 1.55rem, 4.85rem);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -1016,10 +1009,14 @@
 .ir-quote-slot {
   display: grid;
   align-items: center;
+  min-width: 0;
+  width: 100%;
 }
 
 .ir-quote-item {
   grid-area: 1 / 1;
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1715,10 +1712,12 @@
   }
   .ir-feature__cover {
     position: static;
-    max-width: 20rem;
+    max-width: 100%;
+    width: 100%;
   }
   .ir-library {
-    grid-template-columns: minmax(0, 22.5rem);
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 24rem;
   }
   .ir-reader {
     grid-template-columns: 1fr;
@@ -1736,10 +1735,14 @@
     display: none;
   }
   .ir-brand__name {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
   }
   .ir-chapter-row {
-    grid-template-columns: 2.4rem minmax(0, 1fr);
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .ir-chapter-row__title {
+    overflow-wrap: anywhere;
   }
   .ir-chapter-row__meta {
     display: none;
@@ -1760,6 +1763,41 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ir-header-inner {
+    gap: 0.5rem;
+    height: 3.75rem;
+  }
+  .ir-reader-header .ir-brand__name {
+    display: none;
+  }
+  .ir-header-tools {
+    gap: 0.25rem;
+  }
+  .ir-icon-btn {
+    height: 2.1rem;
+    min-width: 2rem;
+    padding: 0 0.45rem;
+    font-size: 0.62rem;
+  }
+  .ir-sep {
+    margin: 0 0.1rem;
+  }
+  .ir-quote-band {
+    padding: 3.5rem 0;
+    min-height: 19rem;
+  }
+  .ir-quote-band blockquote {
+    font-size: clamp(1.3rem, 4.4vw, 1.65rem);
+  }
+  .ir-cover-frame {
+    width: min(17rem, 78vw);
+  }
+  .ir-chapter-head h1 {
+    font-size: clamp(1.9rem, 6vw, 2.4rem);
   }
 }
 

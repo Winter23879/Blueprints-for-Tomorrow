@@ -57,6 +57,7 @@ export const INITIAL_CHAPTERS = [
     number: '01',
     title: 'Chapter 1',
     subtitle: 'Monsoon Dawn, Burnt Toast & Cardamom Tea',
+    publishedAt: '14 Oct 2026',
     lines: [
       // --- SCENE 0: SAMEEKSHA'S BEDROOM (MONSOON DAWN) ---
       {

@@ -745,10 +745,10 @@ export default function App() {
                 <div>
                   <p className="ir-eyebrow">Chennai · Serialised fiction</p>
                   <h1>
-                    Stories kept out of the <em>feed.</em>
+                    Long stories, told <em>after hours.</em>
                   </h1>
                   <p className="ir-lede">
-                    Two ongoing works by Winter, put up here a chapter at a time. No algorithm, just the chapters as they are finished.
+                    Two ongoing works by Winter, published here as each chapter is finished. Put together in Chennai without a feed.
                   </p>
                   <div className="ir-hero__actions">
                     <button
@@ -768,7 +768,7 @@ export default function App() {
                     </a>
                   </div>
                   <p className="ir-small-caps ir-hero__meta">
-                    2 Stories &nbsp;·&nbsp; {pluralize(XYZ_NOVEL.chapters.length, 'Chapter')} in Cold Filter Coffee &nbsp;·&nbsp; Updated as chapters finish
+                    2 Stories · {pluralize(XYZ_NOVEL.chapters.length, 'Chapter')} in Cold Filter Coffee · Updated {latestXyz.publishedAt}
                   </p>
                 </div>
 
@@ -813,10 +813,9 @@ export default function App() {
                   <div className="ir-plate">
                     <span className="ir-small-caps">Latest chapter</span>
                     <p className="ir-plate__num">{toRoman(latestXyz.number)}</p>
-                    <div className="ir-ornament" aria-hidden="true">❦</div>
                     <p className="ir-plate__title">{latestXyz.title}</p>
                     <p className="ir-plate__meta">
-                      {latestXyzMeta.mins} minute read · {latestXyzMeta.words.toLocaleString()} words
+                      {latestXyz.publishedAt} · {latestXyzMeta.mins} minute read
                     </p>
                     <button
                       type="button"
@@ -859,11 +858,11 @@ export default function App() {
                           onClick={() => openXyzChapter(idx)}
                           className={`ir-chapter-row ${pos === 0 ? 'ir-chapter-row--current' : ''}`}
                         >
-                          <span className="ir-chapter-row__no">{toRoman(ch.number)}</span>
+                          <span className="ir-chapter-row__no">{Number(ch.number)}</span>
                           <span className="ir-chapter-row__title">
                             {ch.title}
                             <small>
-                              {pos === 0 ? 'Latest chapter' : `Chapter ${Number(ch.number)}`} · {meta.words.toLocaleString()} words
+                              {pos === 0 ? `Latest · ${ch.publishedAt}` : ch.publishedAt} · {meta.words.toLocaleString()} words
                             </small>
                           </span>
                           <span className="ir-chapter-row__meta">{meta.mins} min</span>
@@ -876,15 +875,19 @@ export default function App() {
             </div>
           </section>
 
-          {/* Library: Both Editions */}
+          {/* Library: Broken out of the header template — just headline, one sentence, and the two books */}
           <section className="ir-section" id="library">
             <div className="ir-wrap">
-              <div className="ir-section-head">
-                <div>
-                  <p className="ir-eyebrow">The library</p>
-                  <h2>Stories kept in print</h2>
-                </div>
-                <span className="ir-small-caps">Two editions</span>
+              <div className="mb-10 max-w-xl">
+                <h2
+                  className="ir-heading"
+                  style={{ fontSize: 'clamp(1.9rem, 1vw + 1.6rem, 2.7rem)' }}
+                >
+                  Two stories
+                </h2>
+                <p className="mt-2.5" style={{ color: 'var(--ink-soft)' }}>
+                  Cold Filter Coffee is thirty chapters in; Blueprints for Tomorrow is the one with rain and sound.
+                </p>
               </div>
 
               <div className="ir-library">
@@ -903,7 +906,9 @@ export default function App() {
                     <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
                       Cold Filter Coffee — by {XYZ_NOVEL.author}
                     </p>
-                    <p>{XYZ_NOVEL.synopsis}</p>
+                    <p>
+                      Farewell night in Chennai, a family loan nobody mentions, and a six-year-old waiting by an iron gate in Perungudi.
+                    </p>
                     <div className="ir-story-card__meta">
                       <span className="ir-small-caps">{pluralize(XYZ_NOVEL.chapters.length, 'chapter')}</span>
                       <span className="ir-small-caps">
@@ -1229,6 +1234,9 @@ export default function App() {
                     </button>
                   </li>
                   <li>
+                    <a href="mailto:winter@inkwellreveries.in">winter@inkwellreveries.in</a>
+                  </li>
+                  <li>
                     <a href="#writers">Writers&apos; Room</a>
                   </li>
                 </ul>
@@ -1236,8 +1244,8 @@ export default function App() {
             </div>
 
             <div className="ir-footer-base">
-              <span>© 2026 Inkwell Reveries</span>
-              <span>Set in Cormorant &amp; EB Garamond</span>
+              <span>© 2026 Inkwell Reveries · Last updated {latestXyz.publishedAt}</span>
+              <span>Chennai · Set in Cormorant &amp; EB Garamond</span>
             </div>
           </div>
         </footer>

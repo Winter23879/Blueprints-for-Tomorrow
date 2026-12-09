@@ -45,8 +45,8 @@ export function ChapterSelect({
         onClick={() => setOpen((o) => !o)}
         className={
           darkHud
-            ? 'inline-flex items-center gap-1.5 bg-transparent text-xs font-semibold text-[#ece3d1] focus:outline-none cursor-pointer max-w-[140px] sm:max-w-[210px]'
-            : 'ir-select inline-flex items-center justify-between gap-2 max-w-[145px] sm:max-w-[220px]'
+            ? 'inline-flex items-center gap-1.5 bg-transparent text-xs font-semibold text-[#ece3d1] focus:outline-none cursor-pointer max-w-[115px] sm:max-w-[210px]'
+            : 'ir-select inline-flex items-center justify-between gap-2 max-w-[115px] sm:max-w-[220px]'
         }
       >
         <span className="truncate">{labelFor(current)}</span>

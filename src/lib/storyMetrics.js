@@ -149,10 +149,21 @@ export async function toggleChapterLike(storyId, chapterId, userId, currentlyLik
   return true;
 }
 
+const SPAM_LINK_PATTERN = /(https?:\/\/|www\.|t\.me\/|bit\.ly\/|tinyurl\.com\/|discord\.gg\/)/i;
+const REVIEW_FLAG_PATTERN =
+  /(https?:\/\/|www\.|t\.me\/|bit\.ly\/|tinyurl\.com\/|discord\.gg\/|(.)\2{7,}|\b(?:fuck|fucking|bitch|asshole|dick|cock|pussy|slut|whore|porn|xxx|nude|nudes|sex|hentai|escort|casino|betting|crypto|airdrop|whatsapp\s*me|dm\s*me|telegram|onlyfans|madarchod|behenchod|bhosdike|chutiya|gandu|randi|harami)\b)/i;
+
+export function isCommentFlagged(text) {
+  return REVIEW_FLAG_PATTERN.test(text || '');
+}
+
 export async function postChapterComment(storyId, chapterId, userId, body, parentId = null) {
   if (!userId) throw new Error('Sign in required');
   const trimmed = body.trim();
   if (!trimmed) throw new Error('Comment cannot be empty');
+  if (SPAM_LINK_PATTERN.test(trimmed)) {
+    throw new Error('Links are not allowed in margin notes.');
+  }
 
   const payload = {
     story_id: storyId,
@@ -168,7 +179,12 @@ export async function postChapterComment(storyId, chapterId, userId, body, paren
     .select('id, user_id, author_name, body, parent_id, likes_count, dislikes_count, created_at')
     .single();
 
-  if (error) throw error;
+  if (error) {
+    if (error.code === '42501') {
+      throw new Error('Commenting is currently restricted for this account.');
+    }
+    throw error;
+  }
   return data;
 }
 
@@ -309,5 +325,51 @@ export async function deleteReaderHighlight(highlightId, userId) {
     .delete()
     .eq('id', highlightId)
     .eq('user_id', userId);
+  if (error) throw error;
+}
+
+/* ---------- Author Moderation Desk ---------- */
+
+export async function fetchAuthorModerationData() {
+  const [commentsRes, blockedRes, subsRes, summary] = await Promise.all([
+    supabase
+      .from('chapter_comments')
+      .select('id, story_id, chapter_id, user_id, author_name, body, parent_id, created_at')
+      .order('created_at', { ascending: false })
+      .limit(200),
+    supabase
+      .from('blocked_commenters')
+      .select('user_id, author_name, reason, created_at')
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('newsletter_subscribers')
+      .select('id, email, created_at')
+      .order('created_at', { ascending: false })
+      .limit(500),
+    fetchAllStatsSummary(),
+  ]);
+
+  return {
+    comments: commentsRes.data || [],
+    blockedUsers: blockedRes.data || [],
+    subscribers: subsRes.data || [],
+    summary: summary || {},
+  };
+}
+
+export async function blockCommenter(userId, authorName, reason = 'Spam or abusive content') {
+  const { error } = await supabase.from('blocked_commenters').upsert(
+    {
+      user_id: userId,
+      author_name: authorName || 'Reader',
+      reason,
+    },
+    { onConflict: 'user_id' }
+  );
+  if (error) throw error;
+}
+
+export async function unblockCommenter(userId) {
+  const { error } = await supabase.from('blocked_commenters').delete().eq('user_id', userId);
   if (error) throw error;
 }

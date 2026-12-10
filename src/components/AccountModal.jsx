@@ -3,7 +3,12 @@ import { Bookmark, Highlighter, Trash2, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { XYZ_NOVEL } from '../data/xyzStory';
 import { INITIAL_CHAPTERS } from '../data/storyChapters';
-import { deleteReaderHighlight, fetchAllUserSavedItems } from '../lib/storyMetrics';
+import {
+  deleteReaderHighlight,
+  fetchAllUserSavedItems,
+  isAdminUser,
+} from '../lib/storyMetrics';
+import { AuthorDeskTab } from './AuthorDeskTab';
 import { toRoman } from '../lib/roman';
 
 function describeLocation(storyId, chapterId) {
@@ -17,7 +22,8 @@ function describeLocation(storyId, chapterId) {
 
 export function AccountModal({ open, onClose, user, onSignOut, onJumpToPassage }) {
   const initialName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
-  const [tab, setTab] = useState('profile'); // 'profile' | 'saved'
+  const isAdmin = isAdminUser(user);
+  const [tab, setTab] = useState('profile'); // 'profile' | 'saved' | 'admin'
   const [penName, setPenName] = useState(initialName);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState('');
@@ -126,6 +132,17 @@ export function AccountModal({ open, onClose, user, onSignOut, onJumpToPassage }
     }
   };
 
+  const tabs = isAdmin
+    ? [
+        { id: 'profile', label: 'Profile & Password' },
+        { id: 'saved', label: `Saved & Highlights${savedCountLabel}` },
+        { id: 'admin', label: 'Author Desk' },
+      ]
+    : [
+        { id: 'profile', label: 'Profile & Password' },
+        { id: 'saved', label: `Saved & Highlights${savedCountLabel}` },
+      ];
+
   return (
     <div
       onClick={onClose}
@@ -134,7 +151,7 @@ export function AccountModal({ open, onClose, user, onSignOut, onJumpToPassage }
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="ir-framed-box w-full max-w-lg max-h-[88vh] overflow-y-auto p-6 sm:p-9"
+        className={`ir-framed-box w-full ${tab === 'admin' ? 'max-w-2xl' : 'max-w-lg'} max-h-[88vh] overflow-y-auto p-6 sm:p-9`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="account-dialog-title"
@@ -160,13 +177,10 @@ export function AccountModal({ open, onClose, user, onSignOut, onJumpToPassage }
           </div>
 
           <div
-            className="mt-4 grid grid-cols-2"
+            className={`mt-4 grid ${isAdmin ? 'grid-cols-3' : 'grid-cols-2'}`}
             style={{ borderBottom: '1px solid var(--rule)' }}
           >
-            {[
-              { id: 'profile', label: 'Profile & Password' },
-              { id: 'saved', label: `Saved & Highlights${savedCountLabel}` },
-            ].map((item) => (
+            {tabs.map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -194,7 +208,14 @@ export function AccountModal({ open, onClose, user, onSignOut, onJumpToPassage }
             ))}
           </div>
 
-          {tab === 'profile' ? (
+          {tab === 'admin' && isAdmin ? (
+            <AuthorDeskTab
+              user={user}
+              onJumpToPassage={onJumpToPassage}
+              onCloseModal={onClose}
+              describeLocation={describeLocation}
+            />
+          ) : tab === 'profile' ? (
             <>
               <div
                 className="mt-5 pb-4"

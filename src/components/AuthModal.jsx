@@ -80,7 +80,7 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
       setOtpType('signup');
       setTab('verify-otp');
       setInfoMsg(
-        `A verification link and code have been dispatched to ${cleanEmail}. Click the email link or enter the verification code below.`
+        `A verification code has been dispatched to ${cleanEmail}. Enter the 8-digit code from your email below.`
       );
     } catch (err) {
       setErrorMsg(err.message || 'Could not create account.');
@@ -106,7 +106,9 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
       if (error) throw error;
       setOtpType('email');
       setTab('verify-otp');
-      setInfoMsg(`A sign-in email has been dispatched to ${cleanEmail}. Check your inbox.`);
+      setInfoMsg(
+        `An 8-digit sign-in code has been dispatched to ${cleanEmail}. Enter the code below.`
+      );
     } catch (err) {
       setErrorMsg(err.message || 'Could not send OTP email.');
     } finally {
@@ -139,7 +141,7 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
       const msg = err.message || 'Invalid or expired OTP code.';
       if (otpType === 'signup' && /expired|invalid/i.test(msg)) {
         setErrorMsg(
-          'Code expired or already used. If you already clicked the email link, go back and sign in with ID & Pass or Email OTP.'
+          'Code expired or already used. Click Resend email for a new code, or switch to ID & Pass if already confirmed.'
         );
       } else {
         setErrorMsg(msg);
@@ -162,7 +164,7 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
       setOtpType('recovery');
       setTab('verify-otp');
       setInfoMsg(
-        `A password reset link and code have been dispatched to ${cleanEmail}. Click the email link or enter the verification code below.`
+        `A password reset code has been dispatched to ${cleanEmail}. Enter the 8-digit code from your email below.`
       );
     } catch (err) {
       setErrorMsg(err.message || 'Could not send reset email.');
@@ -409,7 +411,7 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
           {tab === 'forgot-password' && (
             <form onSubmit={handleSendResetEmail} className="mt-5 space-y-4">
               <p style={{ color: 'var(--ink-soft)', fontSize: '0.96rem', margin: 0 }}>
-                Enter the email on your Reader Pass. We&apos;ll send a reset link and verification code.
+                Enter the email on your Reader Pass. We&apos;ll send an 8-digit verification code.
               </p>
               <div>
                 <label htmlFor="auth-reset-email" className="ir-small-caps block mb-1.5">
@@ -511,7 +513,7 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
               </div>
               <div>
                 <label htmlFor="auth-signup-email" className="ir-small-caps block mb-1.5">
-                  Email ID (OTP / Link sent here)
+                  Email ID (8-digit OTP sent here)
                 </label>
                 <input
                   id="auth-signup-email"
@@ -543,7 +545,7 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
                 disabled={loading}
                 className="ir-btn ir-btn--solid w-full"
               >
-                <span>{loading ? 'Sending…' : 'Register & Send Email'}</span>
+                <span>{loading ? 'Sending…' : 'Register & Send Code'}</span>
                 <span className="ir-arrow" aria-hidden="true">→</span>
               </button>
             </form>
@@ -584,7 +586,7 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
                 disabled={loading}
                 className="ir-btn ir-btn--solid w-full"
               >
-                <span>{loading ? 'Dispatching…' : 'Send Email OTP / Link'}</span>
+                <span>{loading ? 'Dispatching…' : 'Send Email OTP'}</span>
                 <span className="ir-arrow" aria-hidden="true">→</span>
               </button>
             </form>

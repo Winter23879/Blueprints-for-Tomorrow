@@ -1,5 +1,11 @@
 import { supabase } from './supabase';
 
+export const ADMIN_EMAIL = 'athenaacantplay@gmail.com';
+
+export function isAdminUser(user) {
+  return Boolean(user?.email && user.email.trim().toLowerCase() === ADMIN_EMAIL);
+}
+
 export async function fetchStoryStats(storyId) {
   const { data, error } = await supabase
     .from('chapter_stats')
@@ -166,12 +172,12 @@ export async function postChapterComment(storyId, chapterId, userId, body, paren
   return data;
 }
 
-export async function deleteChapterComment(commentId, userId) {
-  const { error } = await supabase
-    .from('chapter_comments')
-    .delete()
-    .eq('id', commentId)
-    .eq('user_id', userId);
+export async function deleteChapterComment(commentId, userId, isAdmin = false) {
+  let query = supabase.from('chapter_comments').delete().eq('id', commentId);
+  if (!isAdmin) {
+    query = query.eq('user_id', userId);
+  }
+  const { error } = await query;
   if (error) throw error;
 }
 
@@ -272,5 +278,36 @@ export async function saveReaderBookmark(storyId, chapterId, paragraphIdx, userI
     },
     { onConflict: 'user_id,story_id' }
   );
+  if (error) throw error;
+}
+
+export async function fetchAllUserSavedItems(userId) {
+  if (!userId) return { bookmarks: [], highlights: [] };
+  const [bmRes, hlRes] = await Promise.all([
+    supabase
+      .from('reader_bookmarks')
+      .select('story_id, chapter_id, paragraph_idx, updated_at')
+      .eq('user_id', userId)
+      .order('updated_at', { ascending: false }),
+    supabase
+      .from('reader_highlights')
+      .select('id, story_id, chapter_id, paragraph_idx, quote_text, created_at')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+      .limit(100),
+  ]);
+  return {
+    bookmarks: bmRes.data || [],
+    highlights: hlRes.data || [],
+  };
+}
+
+export async function deleteReaderHighlight(highlightId, userId) {
+  if (!userId) throw new Error('Sign in required');
+  const { error } = await supabase
+    .from('reader_highlights')
+    .delete()
+    .eq('id', highlightId)
+    .eq('user_id', userId);
   if (error) throw error;
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Bookmark, Highlighter, Moon, Sun } from 'lucide-react';
+import { Bookmark, Check, Highlighter, Link2, Moon, Sun } from 'lucide-react';
 import { XYZ_NOVEL } from '../data/xyzStory';
 import { ChapterEngagement } from './ChapterEngagement';
 import {
@@ -9,6 +9,7 @@ import {
   saveReaderBookmark,
   toggleParagraphHighlight,
 } from '../lib/storyMetrics';
+import { copyChapterUrl } from '../lib/share';
 import { pluralize, toRoman } from '../lib/roman';
 import { BrandMark } from './BrandMark';
 import { ChapterSelect } from './ChapterSelect';
@@ -51,6 +52,7 @@ export function PlainNovelReader({
   onOpenAuthor,
   themeKey,
   onToggleTheme,
+  scrollRequest = null,
 }) {
   const [readSize, setReadSize] = useState(() => {
     try {
@@ -65,6 +67,7 @@ export function PlainNovelReader({
   const [highlightedIdxs, setHighlightedIdxs] = useState(() => new Set());
   const [bookmark, setBookmark] = useState(null);
   const [selectedLineIdx, setSelectedLineIdx] = useState(null);
+  const [copiedLink, setCopiedLink] = useState(false);
   const pendingScrollParaRef = useRef(null);
   const restoredChapterRef = useRef('');
 
@@ -114,16 +117,23 @@ export function PlainNovelReader({
     };
   }, [user?.id, view, chapter.id]);
 
-  // Scroll to saved bookmark line when explicitly jumped to
+  // Scroll to saved bookmark or requested passage when navigated from AccountModal
   useEffect(() => {
-    if (view !== 'chapter' || pendingScrollParaRef.current === null) return;
-    const targetIdx = pendingScrollParaRef.current;
-    const el = document.querySelector(`[data-para-idx="${targetIdx}"]`);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      pendingScrollParaRef.current = null;
+    if (view !== 'chapter') return;
+    if (scrollRequest && scrollRequest.chapterId === chapter.id) {
+      pendingScrollParaRef.current = scrollRequest.paragraphIdx;
     }
-  }, [view, chapter.id]);
+    if (pendingScrollParaRef.current === null) return;
+    const targetIdx = pendingScrollParaRef.current;
+    const timer = setTimeout(() => {
+      const el = document.querySelector(`[data-para-idx="${targetIdx}"]`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        pendingScrollParaRef.current = null;
+      }
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [view, chapter.id, scrollRequest]);
 
   useEffect(() => {
     if (view !== 'chapter') {
@@ -134,13 +144,15 @@ export function PlainNovelReader({
     const scrollKey = `inkwell_scroll_xyz_${chapter.id}`;
     if (restoredChapterRef.current !== chapter.id) {
       restoredChapterRef.current = chapter.id;
-      try {
-        const savedY = Number(localStorage.getItem(scrollKey) || 0);
-        requestAnimationFrame(() => {
-          window.scrollTo({ top: savedY > 40 ? savedY : 0, behavior: 'instant' });
-        });
-      } catch {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+      if (pendingScrollParaRef.current === null) {
+        try {
+          const savedY = Number(localStorage.getItem(scrollKey) || 0);
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: savedY > 40 ? savedY : 0, behavior: 'instant' });
+          });
+        } catch {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
       }
     }
 
@@ -233,6 +245,12 @@ export function PlainNovelReader({
       pendingScrollParaRef.current = activeBookmark.paragraph_idx;
       onNavigateChapter(bookmarkedChapterIdx);
     }
+  };
+
+  const handleCopyChapterLink = async () => {
+    await copyChapterUrl('cold-filter-coffee', chapter.number);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
   };
 
   return (
@@ -484,17 +502,37 @@ export function PlainNovelReader({
                 >
                   ← {XYZ_NOVEL.title} Contents
                 </button>
-                {bookmarkedChapter && activeBookmark && (
+                <div className="flex flex-wrap items-center gap-4">
+                  {bookmarkedChapter && activeBookmark && (
+                    <button
+                      type="button"
+                      onClick={jumpToBookmark}
+                      className="ir-section-link"
+                      style={{ color: 'var(--gold)' }}
+                    >
+                      Jump to saved line (Ch. {toRoman(bookmarkedChapter.number)}, ¶
+                      {activeBookmark.paragraph_idx + 1}) →
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={jumpToBookmark}
-                    className="ir-section-link"
-                    style={{ color: 'var(--gold)' }}
+                    onClick={handleCopyChapterLink}
+                    className="ir-comment-action"
+                    title="Copy direct link to this chapter"
                   >
-                    Jump to saved line (Ch. {toRoman(bookmarkedChapter.number)}, ¶
-                    {activeBookmark.paragraph_idx + 1}) →
+                    {copiedLink ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
+                        <span style={{ color: 'var(--gold)' }}>Link copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Link2 className="w-3.5 h-3.5" />
+                        <span>Copy link</span>
+                      </>
+                    )}
                   </button>
-                )}
+                </div>
               </div>
 
               <header className="ir-chapter-head">

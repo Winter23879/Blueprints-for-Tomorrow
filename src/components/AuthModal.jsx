@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
-export function AuthModal({ open, onClose, notice = '' }) {
-  const [tab, setTab] = useState('login'); // 'login' | 'signup' | 'otp-login' | 'verify-otp'
-  const [otpType, setOtpType] = useState('signup'); // 'signup' | 'email'
+export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) {
+  const [tab, setTab] = useState(initialTab); // 'login' | 'signup' | 'otp-login' | 'verify-otp' | 'forgot-password' | 'set-password'
+  const [otpType, setOtpType] = useState('signup'); // 'signup' | 'email' | 'recovery'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [penName, setPenName] = useState('');
   const [otpCode, setOtpCode] = useState('');
   const [loading, setLoading] = useState(false);
@@ -116,9 +118,64 @@ export function AuthModal({ open, onClose, notice = '' }) {
         type: otpType,
       });
       if (error) throw error;
+      if (otpType === 'recovery') {
+        setOtpCode('');
+        setNewPassword('');
+        setConfirmPassword('');
+        setTab('set-password');
+        setInfoMsg('Email verified. Choose your new password below.');
+        return;
+      }
       onClose();
     } catch (err) {
       setErrorMsg(err.message || 'Invalid or expired OTP code.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSendResetEmail = async (e) => {
+    e.preventDefault();
+    resetMessages();
+    setLoading(true);
+    try {
+      const cleanEmail = email.trim().toLowerCase();
+      const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
+        redirectTo: window.location.origin,
+      });
+      if (error) throw error;
+      setOtpType('recovery');
+      setTab('verify-otp');
+      setInfoMsg(
+        `A password reset link and code have been dispatched to ${cleanEmail}. Click the email link or enter the verification code below.`
+      );
+    } catch (err) {
+      setErrorMsg(err.message || 'Could not send reset email.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSetNewPassword = async (e) => {
+    e.preventDefault();
+    resetMessages();
+    if (newPassword.length < 6) {
+      setErrorMsg('Password must be at least 6 characters.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setErrorMsg('Passwords do not match.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) throw error;
+      setNewPassword('');
+      setConfirmPassword('');
+      onClose();
+    } catch (err) {
+      setErrorMsg(err.message || 'Could not update password.');
     } finally {
       setLoading(false);
     }
@@ -133,6 +190,11 @@ export function AuthModal({ open, onClose, notice = '' }) {
         const { error } = await supabase.auth.resend({
           type: 'signup',
           email: cleanEmail,
+        });
+        if (error) throw error;
+      } else if (otpType === 'recovery') {
+        const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
+          redirectTo: window.location.origin,
         });
         if (error) throw error;
       } else {
@@ -180,6 +242,10 @@ export function AuthModal({ open, onClose, notice = '' }) {
                   ? 'Verify Your Address'
                   : tab === 'otp-login'
                   ? 'Sign In by Email'
+                  : tab === 'forgot-password'
+                  ? 'Reset Your Password'
+                  : tab === 'set-password'
+                  ? 'Choose a New Password'
                   : 'Sign In'}
               </h2>
             </div>
@@ -208,7 +274,7 @@ export function AuthModal({ open, onClose, notice = '' }) {
             </p>
           )}
 
-          {tab !== 'verify-otp' && (
+          {tab !== 'verify-otp' && tab !== 'forgot-password' && tab !== 'set-password' && (
             <div
               className="mt-5 grid grid-cols-3"
               style={{ borderBottom: '1px solid var(--rule)' }}
@@ -302,12 +368,109 @@ export function AuthModal({ open, onClose, notice = '' }) {
                   className="ir-input"
                 />
               </div>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetMessages();
+                    setTab('forgot-password');
+                  }}
+                  className="ir-section-link"
+                >
+                  Forgot password?
+                </button>
+              </div>
               <button
                 type="submit"
                 disabled={loading}
                 className="ir-btn ir-btn--solid w-full"
               >
                 <span>{loading ? 'Signing in…' : 'Sign In'}</span>
+                <span className="ir-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+          )}
+
+          {tab === 'forgot-password' && (
+            <form onSubmit={handleSendResetEmail} className="mt-5 space-y-4">
+              <p style={{ color: 'var(--ink-soft)', fontSize: '0.96rem', margin: 0 }}>
+                Enter the email on your Reader Pass. We&apos;ll send a reset link and verification code.
+              </p>
+              <div>
+                <label htmlFor="auth-reset-email" className="ir-small-caps block mb-1.5">
+                  Email ID
+                </label>
+                <input
+                  id="auth-reset-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="reader@example.com"
+                  className="ir-input"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="ir-btn ir-btn--solid w-full"
+              >
+                <span>{loading ? 'Dispatching…' : 'Send Reset Email'}</span>
+                <span className="ir-arrow" aria-hidden="true">→</span>
+              </button>
+              <div className="flex justify-end pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetMessages();
+                    setTab('login');
+                  }}
+                  className="ir-section-link"
+                >
+                  ← Back to sign in
+                </button>
+              </div>
+            </form>
+          )}
+
+          {tab === 'set-password' && (
+            <form onSubmit={handleSetNewPassword} className="mt-5 space-y-4">
+              <div>
+                <label htmlFor="auth-new-pass" className="ir-small-caps block mb-1.5">
+                  New Password (min 6 characters)
+                </label>
+                <input
+                  id="auth-new-pass"
+                  type="password"
+                  required
+                  minLength={6}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Enter new password"
+                  className="ir-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="auth-confirm-pass" className="ir-small-caps block mb-1.5">
+                  Confirm New Password
+                </label>
+                <input
+                  id="auth-confirm-pass"
+                  type="password"
+                  required
+                  minLength={6}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Repeat new password"
+                  className="ir-input"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="ir-btn ir-btn--solid w-full"
+              >
+                <span>{loading ? 'Updating…' : 'Save New Password'}</span>
                 <span className="ir-arrow" aria-hidden="true">→</span>
               </button>
             </form>

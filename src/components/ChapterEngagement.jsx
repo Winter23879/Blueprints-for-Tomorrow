@@ -11,6 +11,7 @@ import {
 import {
   deleteChapterComment,
   fetchChapterEngagement,
+  isAdminUser,
   postChapterComment,
   recordChapterViewOncePerSession,
   toggleChapterLike,
@@ -166,7 +167,7 @@ export function ChapterEngagement({
     const previous = comments;
     setComments((prev) => prev.filter((c) => c.id !== commentId && c.parent_id !== commentId));
     try {
-      await deleteChapterComment(commentId, user.id);
+      await deleteChapterComment(commentId, user.id, isAdminUser(user));
     } catch {
       setComments(previous);
     }
@@ -207,6 +208,7 @@ export function ChapterEngagement({
   };
 
   const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || 'Reader';
+  const isAdmin = isAdminUser(user);
 
   const renderCommentNode = (c, isReply = false, rootParentId = null) => {
     const myReaction = userReactions[c.id] || 0;
@@ -237,11 +239,12 @@ export function ChapterEngagement({
             </span>
             <span className="ir-small-caps">{formatDate(c.created_at)}</span>
           </div>
-          {user?.id === c.user_id && (
+          {(user?.id === c.user_id || isAdmin) && (
             <button
               type="button"
               onClick={() => handleDelete(c.id)}
-              aria-label="Delete comment"
+              aria-label={isAdmin && user?.id !== c.user_id ? 'Remove comment (Author)' : 'Delete comment'}
+              title={isAdmin && user?.id !== c.user_id ? 'Remove note (Author)' : 'Delete comment'}
               className="ir-icon-btn"
               style={{ height: '1.8rem', minWidth: '1.8rem', padding: '0 0.4rem' }}
             >

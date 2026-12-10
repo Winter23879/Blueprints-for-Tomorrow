@@ -2,12 +2,14 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bookmark,
   BookOpen,
+  Check,
   ChevronLeft,
   ChevronRight,
   Edit3,
   Heart,
   Highlighter,
   History,
+  Link2,
   MessageSquare,
   Moon,
   Pause,
@@ -40,6 +42,7 @@ import {
   saveReaderBookmark,
   toggleParagraphHighlight,
 } from './lib/storyMetrics';
+import { copyChapterUrl } from './lib/share';
 import { pluralize, toRoman } from './lib/roman';
 import { BrandMark } from './components/BrandMark';
 import { ChapterSelect } from './components/ChapterSelect';
@@ -220,9 +223,12 @@ export default function App() {
   // Supabase Auth & Library stats
   const [user, setUser] = useState(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authInitialTab, setAuthInitialTab] = useState('login');
   const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [authorModalOpen, setAuthorModalOpen] = useState(false);
   const [authNotice, setAuthNotice] = useState('');
+  const [xyzScrollRequest, setXyzScrollRequest] = useState(null);
+  const [bpCopiedLink, setBpCopiedLink] = useState(false);
   const [statsSummary, setStatsSummary] = useState({});
   const [guidelinesOpen, setGuidelinesOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -257,6 +263,20 @@ export default function App() {
     setThemeKey((t) => (t === 'paper' ? 'night' : 'paper'));
   }, []);
 
+  // Dynamic document title for tabs, browser history & sharing
+  useEffect(() => {
+    if (route.screen === 'xyz-cover') {
+      document.title = `${XYZ_NOVEL.title} — Inkwell Reveries`;
+    } else if (route.screen === 'xyz-chapter') {
+      const ch = XYZ_NOVEL.chapters[xyzChapterIdx] || XYZ_NOVEL.chapters[0];
+      document.title = `Ch. ${toRoman(ch.number)} · ${ch.title} — ${XYZ_NOVEL.title}`;
+    } else if (route.screen === 'blueprints') {
+      document.title = `Ch. ${toRoman(chapter.number)} · ${chapter.title} — Blueprints for Tomorrow`;
+    } else {
+      document.title = 'Inkwell Reveries — Serialised Fiction by Winter';
+    }
+  }, [route.screen, xyzChapterIdx, chapter.number, chapter.title]);
+
   // Auth listener
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -264,8 +284,16 @@ export default function App() {
     });
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
+      if (event === 'PASSWORD_RECOVERY') {
+        setAuthInitialTab('set-password');
+        setAuthNotice('Choose a new password for your Reader Pass.');
+        setAuthModalOpen(true);
+        if (window.location.hash.includes('access_token=')) {
+          window.history.replaceState(null, '', '#/');
+        }
+      }
     });
     return () => subscription.unsubscribe();
   }, []);
@@ -530,10 +558,38 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const handleOpenAuth = useCallback((noticeText = '') => {
+  const handleOpenAuth = useCallback((noticeText = '', tab = 'login') => {
+    setAuthInitialTab(tab);
     setAuthNotice(noticeText);
     setAuthModalOpen(true);
   }, []);
+
+  const handleJumpToPassage = useCallback(
+    (storyId, chapterId, paragraphIdx = 0) => {
+      if (storyId === 'xyz') {
+        const idx = XYZ_NOVEL.chapters.findIndex((c) => c.id === chapterId);
+        const targetIdx = idx >= 0 ? idx : 0;
+        const targetCh = XYZ_NOVEL.chapters[targetIdx];
+        setXyzScrollRequest({
+          chapterId: targetCh.id,
+          paragraphIdx: Number(paragraphIdx || 0),
+          nonce: Date.now(),
+        });
+        openXyzChapter(targetIdx);
+      } else {
+        const idx = chapters.findIndex((c) => c.id === chapterId);
+        const targetIdx = idx >= 0 ? idx : 0;
+        openBlueprintsChapter(targetIdx, Number(paragraphIdx || 0));
+      }
+    },
+    [chapters, openXyzChapter, openBlueprintsChapter]
+  );
+
+  const handleCopyBpLink = useCallback(async () => {
+    await copyChapterUrl('blueprints-for-tomorrow', chapter.number);
+    setBpCopiedLink(true);
+    setTimeout(() => setBpCopiedLink(false), 2000);
+  }, [chapter.number]);
 
   const handleSignOut = useCallback(async () => {
     await supabase.auth.signOut();
@@ -615,14 +671,22 @@ export default function App() {
           onOpenAuthor={() => setAuthorModalOpen(true)}
           themeKey={themeKey}
           onToggleTheme={toggleTheme}
+          scrollRequest={xyzScrollRequest}
         />
-        <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} notice={authNotice} />
+        <AuthModal
+          key={`${authModalOpen ? '1' : '0'}-${authInitialTab}`}
+          open={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          notice={authNotice}
+          initialTab={authInitialTab}
+        />
         <AccountModal
           key={user?.id || 'guest'}
           open={accountModalOpen}
           onClose={() => setAccountModalOpen(false)}
           user={user}
           onSignOut={handleSignOut}
+          onJumpToPassage={handleJumpToPassage}
         />
         <AuthorModal open={authorModalOpen} onClose={() => setAuthorModalOpen(false)} />
       </>
@@ -1307,13 +1371,20 @@ export default function App() {
           </div>
         )}
 
-        <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} notice={authNotice} />
+        <AuthModal
+          key={`${authModalOpen ? '1' : '0'}-${authInitialTab}`}
+          open={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          notice={authNotice}
+          initialTab={authInitialTab}
+        />
         <AccountModal
           key={user?.id || 'guest'}
           open={accountModalOpen}
           onClose={() => setAccountModalOpen(false)}
           user={user}
           onSignOut={handleSignOut}
+          onJumpToPassage={handleJumpToPassage}
         />
         <AuthorModal open={authorModalOpen} onClose={() => setAuthorModalOpen(false)} />
       </div>
@@ -1399,6 +1470,24 @@ export default function App() {
             }`}
           >
             <Bookmark className="w-3 h-3 text-[#c9a86a]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCopyBpLink}
+            title={bpCopiedLink ? 'Chapter link copied' : 'Copy direct chapter link'}
+            aria-label="Copy chapter link"
+            className={`inline-flex items-center gap-1 border px-2 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer ${
+              bpCopiedLink
+                ? 'border-[#c9a86a] bg-[#c9a86a]/20 text-[#ece3d1]'
+                : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
+            }`}
+          >
+            {bpCopiedLink ? (
+              <Check className="w-3 h-3 text-[#c9a86a]" />
+            ) : (
+              <Link2 className="w-3 h-3 text-[#c9a86a]" />
+            )}
           </button>
 
           <button
@@ -1724,7 +1813,13 @@ export default function App() {
         </div>
       )}
 
-      <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} notice={authNotice} />
+      <AuthModal
+        key={`${authModalOpen ? '1' : '0'}-${authInitialTab}`}
+        open={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        notice={authNotice}
+        initialTab={authInitialTab}
+      />
     </div>
   );
 }

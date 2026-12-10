@@ -70,7 +70,7 @@ export function AuthModal({ open, onClose, notice = '' }) {
       setOtpType('signup');
       setTab('verify-otp');
       setInfoMsg(
-        `A verification link and code have been dispatched to ${cleanEmail}. Click the email link or enter the 6-digit code below.`
+        `A verification link and code have been dispatched to ${cleanEmail}. Click the email link or enter the verification code below.`
       );
     } catch (err) {
       setErrorMsg(err.message || 'Could not create account.');
@@ -416,7 +416,7 @@ export function AuthModal({ open, onClose, notice = '' }) {
             <form onSubmit={handleVerifyOtp} className="mt-5 space-y-4">
               <div>
                 <label htmlFor="auth-verify-code" className="ir-small-caps block mb-1.5">
-                  6-Digit Verification Code
+                  Verification Code (8-digit OTP)
                 </label>
                 <input
                   id="auth-verify-code"
@@ -425,7 +425,7 @@ export function AuthModal({ open, onClose, notice = '' }) {
                   required
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value)}
-                  placeholder="123456"
+                  placeholder="Enter code from email"
                   className="ir-input"
                   style={{ letterSpacing: '0.28em' }}
                 />

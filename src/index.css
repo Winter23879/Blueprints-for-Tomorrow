@@ -1768,20 +1768,33 @@
 
 @media (max-width: 480px) {
   .ir-header-inner {
-    gap: 0.5rem;
+    gap: 0.45rem;
     height: 3.75rem;
+  }
+  .ir-brand {
+    min-width: 0;
+    gap: 0.45rem;
+  }
+  .ir-brand__mark {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+  .ir-brand__name {
+    font-size: 0.98rem;
   }
   .ir-reader-header .ir-brand__name {
     display: none;
   }
   .ir-header-tools {
     gap: 0.25rem;
+    flex-shrink: 0;
   }
   .ir-icon-btn {
-    height: 2.1rem;
-    min-width: 2rem;
-    padding: 0 0.45rem;
-    font-size: 0.62rem;
+    height: 2.05rem;
+    min-width: 1.95rem;
+    padding: 0 0.42rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
   }
   .ir-sep {
     margin: 0 0.1rem;

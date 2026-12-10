@@ -131,13 +131,15 @@ export function AccountModal({
 
   const tabs = isAdmin
     ? [
-        { id: 'profile', label: 'Profile & Password' },
-        { id: 'saved', label: `Saved & Highlights${savedCountLabel}` },
+        { id: 'profile', label: 'Profile' },
+        { id: 'password', label: 'Password' },
+        { id: 'saved', label: `Saved${savedCountLabel}` },
         { id: 'admin', label: 'Author Desk' },
       ]
     : [
-        { id: 'profile', label: 'Profile & Password' },
-        { id: 'saved', label: `Saved & Highlights${savedCountLabel}` },
+        { id: 'profile', label: 'Profile' },
+        { id: 'password', label: 'Password' },
+        { id: 'saved', label: `Saved${savedCountLabel}` },
       ];
 
   return (
@@ -174,7 +176,7 @@ export function AccountModal({
           </div>
 
           <div
-            className={`mt-4 grid ${isAdmin ? 'grid-cols-3' : 'grid-cols-2'}`}
+            className="mt-4 flex flex-wrap gap-x-4 gap-y-1"
             style={{ borderBottom: '1px solid var(--rule)' }}
           >
             {tabs.map((item) => (
@@ -189,15 +191,16 @@ export function AccountModal({
                 }}
                 style={{
                   fontFamily: 'var(--sans)',
-                  fontSize: '0.68rem',
-                  letterSpacing: '0.14em',
+                  fontSize: '0.66rem',
+                  letterSpacing: '0.13em',
                   textTransform: 'uppercase',
-                  padding: '0.7rem 0.4rem',
+                  padding: '0.68rem 0.15rem',
                   background: 'transparent',
                   border: 0,
                   borderBottom: tab === item.id ? '2px solid var(--gold)' : '2px solid transparent',
                   color: tab === item.id ? 'var(--ink)' : 'var(--ink-muted)',
                   cursor: 'pointer',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {item.label}
@@ -236,7 +239,23 @@ export function AccountModal({
                 style={{ borderBottom: '1px solid var(--rule)' }}
               >
                 <span className="ir-small-caps block">Signed in email</span>
-                <p style={{ margin: '0.3rem 0 0', color: 'var(--ink)' }}>{user.email}</p>
+                <p style={{ margin: '0.3rem 0 0', color: 'var(--ink)', wordBreak: 'break-word' }}>
+                  {user.email}
+                </p>
+                {isAdmin && onOpenAdminPanel && (
+                  <div className="mt-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onOpenAdminPanel();
+                      }}
+                      className="ir-btn ir-btn--solid ir-btn--sm w-full sm:w-auto"
+                    >
+                      <span>Open Admin Panel →</span>
+                    </button>
+                  </div>
+                )}
               </div>
 
               <form onSubmit={handleSave} className="mt-5 space-y-4">
@@ -267,73 +286,89 @@ export function AccountModal({
                   >
                     <span>{saving ? 'Saving…' : 'Save Pen Name'}</span>
                   </button>
-                </div>
-              </form>
-
-              <form
-                onSubmit={handlePasswordSave}
-                className="mt-6 pt-5 space-y-3"
-                style={{ borderTop: '1px solid var(--rule)' }}
-              >
-                <span className="ir-small-caps block">Password (set or change)</span>
-                <div>
-                  <label htmlFor="account-new-pass" className="ir-small-caps block mb-1">
-                    New Password (min 6 characters)
-                  </label>
-                  <input
-                    id="account-new-pass"
-                    type="password"
-                    required
-                    minLength={6}
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Enter new password"
-                    className="ir-input"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="account-confirm-pass" className="ir-small-caps block mb-1">
-                    Confirm Password
-                  </label>
-                  <input
-                    id="account-confirm-pass"
-                    type="password"
-                    required
-                    minLength={6}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Repeat new password"
-                    className="ir-input"
-                  />
-                </div>
-
-                {passErr && (
-                  <p style={{ color: 'var(--oxblood)', fontSize: '0.92rem' }}>{passErr}</p>
-                )}
-                {passMsg && <p style={{ color: 'var(--gold)', fontSize: '0.92rem' }}>{passMsg}</p>}
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <button
-                    type="submit"
-                    disabled={passSaving}
-                    className="ir-btn ir-btn--ghost ir-btn--sm"
-                  >
-                    <span>{passSaving ? 'Updating…' : 'Update Password'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      await onSignOut();
-                      onClose();
-                    }}
-                    className="ir-btn ir-btn--ghost ir-btn--sm"
-                    style={{ color: 'var(--oxblood)', borderColor: 'var(--oxblood)' }}
-                  >
-                    Sign Out
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setTab('password')}
+                      className="ir-btn ir-btn--ghost ir-btn--sm"
+                    >
+                      Change Password
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await onSignOut();
+                        onClose();
+                      }}
+                      className="ir-btn ir-btn--ghost ir-btn--sm"
+                      style={{ color: 'var(--oxblood)', borderColor: 'var(--oxblood)' }}
+                    >
+                      Sign Out
+                    </button>
+                  </div>
                 </div>
               </form>
             </>
+          ) : tab === 'password' ? (
+            <form onSubmit={handlePasswordSave} className="mt-5 space-y-3.5">
+              <span className="ir-small-caps block">Set or Change Password</span>
+              <div>
+                <label htmlFor="account-new-pass" className="ir-small-caps block mb-1">
+                  New Password (min 6 characters)
+                </label>
+                <input
+                  id="account-new-pass"
+                  type="password"
+                  required
+                  minLength={6}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Enter new password"
+                  className="ir-input"
+                />
+              </div>
+              <div>
+                <label htmlFor="account-confirm-pass" className="ir-small-caps block mb-1">
+                  Confirm Password
+                </label>
+                <input
+                  id="account-confirm-pass"
+                  type="password"
+                  required
+                  minLength={6}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Repeat new password"
+                  className="ir-input"
+                />
+              </div>
+
+              {passErr && (
+                <p style={{ color: 'var(--oxblood)', fontSize: '0.92rem' }}>{passErr}</p>
+              )}
+              {passMsg && <p style={{ color: 'var(--gold)', fontSize: '0.92rem' }}>{passMsg}</p>}
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={passSaving}
+                  className="ir-btn ir-btn--solid ir-btn--sm"
+                >
+                  <span>{passSaving ? 'Updating…' : 'Update Password'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await onSignOut();
+                    onClose();
+                  }}
+                  className="ir-btn ir-btn--ghost ir-btn--sm"
+                  style={{ color: 'var(--oxblood)', borderColor: 'var(--oxblood)' }}
+                >
+                  Sign Out
+                </button>
+              </div>
+            </form>
           ) : (
             <div className="mt-5 space-y-6">
               {savedLoading ? (

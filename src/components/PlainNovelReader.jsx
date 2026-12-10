@@ -382,6 +382,18 @@ export function PlainNovelReader({
               </span>
             </button>
 
+            {isAdmin && onBackToAdmin && (
+              <button
+                type="button"
+                onClick={onBackToAdmin}
+                title="Open Author Admin Panel"
+                className="ir-icon-btn ir-icon-btn--bordered"
+                style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
+              >
+                <span>Admin</span>
+              </button>
+            )}
+
             {user ? (
               <button
                 type="button"
@@ -389,7 +401,7 @@ export function PlainNovelReader({
                 title={`Signed in as ${penName} (manage Reader Pass)`}
                 className="ir-icon-btn ir-icon-btn--bordered"
               >
-                <span className="max-w-[75px] truncate">{penName}</span>
+                <span className="max-w-[60px] sm:max-w-[75px] truncate">{penName}</span>
               </button>
             ) : (
               <button

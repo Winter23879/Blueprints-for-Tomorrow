@@ -1092,7 +1092,7 @@ export default function App() {
                   title={`Signed in as ${penName} (manage Reader Pass)`}
                   className="ir-icon-btn ir-icon-btn--bordered"
                 >
-                  <span className="max-w-[90px] truncate">{penName}</span>
+                  <span className="max-w-[60px] sm:max-w-[90px] truncate">{penName}</span>
                 </button>
               ) : (
                 <button

@@ -8,7 +8,6 @@ import {
 } from '../lib/storyMetrics';
 import { AuthorDeskTab } from './AuthorDeskTab';
 import { describeStoryChapter } from '../lib/storyLookup';
-import { toRoman } from '../lib/roman';
 
 export function AccountModal({
   open,

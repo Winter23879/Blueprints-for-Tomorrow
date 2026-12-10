@@ -1298,7 +1298,7 @@ export default function App() {
                     </button>
                   </li>
                   <li>
-                    <a href="mailto:winter@inkwellreveries.in">winter@inkwellreveries.in</a>
+                    <a href="mailto:inkwellreveries@proton.me">inkwellreveries@proton.me</a>
                   </li>
                   <li>
                     <a href="#writers">Writers&apos; Room</a>

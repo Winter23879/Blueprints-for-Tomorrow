@@ -1,6 +1,6 @@
 import { supabase } from './supabase';
 
-export const ADMIN_EMAIL = 'athenaacantplay@gmail.com';
+export const ADMIN_EMAIL = 'inkwellreveries@proton.me';
 
 export function isAdminUser(user) {
   return Boolean(user?.email && user.email.trim().toLowerCase() === ADMIN_EMAIL);

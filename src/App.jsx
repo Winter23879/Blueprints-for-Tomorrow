@@ -35,7 +35,12 @@ import { AdminPanel } from './components/AdminPanel';
 import { AuthorModal } from './components/AuthorModal';
 import { ChapterEngagement } from './components/ChapterEngagement';
 import { supabase } from './lib/supabase';
-import { fetchChapterFull, fetchPublishedStoriesWithIndex } from './lib/storyCms';
+import {
+  fetchAdminChapterForEdit,
+  fetchAdminCmsCatalog,
+  fetchChapterFull,
+  fetchPublishedStoriesWithIndex,
+} from './lib/storyCms';
 import {
   fetchAllStatsSummary,
   fetchChapterHighlights,
@@ -224,6 +229,7 @@ export default function App() {
     return 0;
   });
   const [cmsStories, setCmsStories] = useState([]);
+  const [adminCmsStories, setAdminCmsStories] = useState([]);
   const [cmsReady, setCmsReady] = useState(false);
   const [cmsRefreshNonce, setCmsRefreshNonce] = useState(0);
   const [loadedChapterMap, setLoadedChapterMap] = useState({});
@@ -261,6 +267,9 @@ export default function App() {
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [quoteFading, setQuoteFading] = useState(false);
 
+  const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
+  const isAdmin = isAdminUser(user);
+
   const activeStory =
     route.screen === 'story-cover' || route.screen === 'story-chapter' ? 'cms' : 'blueprints';
   const started = route.screen === 'blueprints';
@@ -276,8 +285,32 @@ export default function App() {
     return cmsStories.find((s) => s.id === 'xyz') || cmsStories[0];
   }, [cmsStories, route.storySlug]);
 
+  const adminMatchStory = useMemo(() => {
+    if (!isAdmin || adminCmsStories.length === 0) return null;
+    if (route.storySlug) {
+      const bySlug = adminCmsStories.find(
+        (s) => s.slug === route.storySlug || s.id === route.storySlug
+      );
+      if (bySlug) return bySlug;
+    }
+    return adminCmsStories.find((s) => s.id === 'xyz') || adminCmsStories[0];
+  }, [isAdmin, adminCmsStories, route.storySlug]);
+
+  const viewingDraftChapter = useMemo(() => {
+    if (!isAdmin || route.screen !== 'story-chapter' || !route.chapterRef || !adminMatchStory) {
+      return false;
+    }
+    const chNum = Number(route.chapterRef);
+    const found = (adminMatchStory.chapters || []).find(
+      (c) => Number(c.chapterNumber || c.number) === chNum || c.id === route.chapterRef
+    );
+    return Boolean(found && found.status && found.status !== 'published');
+  }, [isAdmin, route.screen, route.chapterRef, adminMatchStory]);
+
+  const readerCmsStory = viewingDraftChapter ? adminMatchStory : activeCmsStory;
+
   const activeCmsChapterIdx = useMemo(() => {
-    const list = activeCmsStory?.chapters || [];
+    const list = readerCmsStory?.chapters || [];
     if (list.length === 0) return 0;
     if (route.screen === 'story-chapter' && route.chapterRef) {
       const chNum = Number(route.chapterRef);
@@ -287,16 +320,16 @@ export default function App() {
       if (idx >= 0) return idx;
     }
     const saved = loadSavedProgress();
-    if (saved?.storyId === activeCmsStory?.id && Number.isFinite(saved.chapterIdx)) {
+    if (saved?.storyId === readerCmsStory?.id && Number.isFinite(saved.chapterIdx)) {
       return Math.min(list.length - 1, Math.max(0, saved.chapterIdx));
     }
     return 0;
-  }, [activeCmsStory, route.screen, route.chapterRef]);
+  }, [readerCmsStory, route.screen, route.chapterRef]);
 
   const targetCmsChapterMeta = useMemo(() => {
-    if (route.screen !== 'story-chapter' || !activeCmsStory) return null;
-    return activeCmsStory.chapters[activeCmsChapterIdx] || activeCmsStory.chapters[0] || null;
-  }, [route.screen, activeCmsStory, activeCmsChapterIdx]);
+    if (route.screen !== 'story-chapter' || !readerCmsStory) return null;
+    return readerCmsStory.chapters[activeCmsChapterIdx] || readerCmsStory.chapters[0] || null;
+  }, [route.screen, readerCmsStory, activeCmsChapterIdx]);
 
   const activeCmsChapterFull = targetCmsChapterMeta
     ? loadedChapterMap[targetCmsChapterMeta.id] || null
@@ -324,23 +357,44 @@ export default function App() {
     };
   }, [cmsRefreshNonce]);
 
+  // Load admin catalog (including private drafts) only for authenticated admin
+  useEffect(() => {
+    if (!isAdmin) return undefined;
+    let cancelled = false;
+    fetchAdminCmsCatalog()
+      .then((list) => {
+        if (!cancelled) setAdminCmsStories(list);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdmin, cmsRefreshNonce]);
+
   // Fetch active CMS chapter body on demand and cache in memory
   useEffect(() => {
-    if (route.screen !== 'story-chapter' || !activeCmsStory || !targetCmsChapterMeta) {
+    if (route.screen !== 'story-chapter' || !readerCmsStory || !targetCmsChapterMeta) {
       return undefined;
     }
     if (loadedChapterMap[targetCmsChapterMeta.id]) {
       return undefined;
     }
     let cancelled = false;
-    fetchChapterFull(activeCmsStory.id, targetCmsChapterMeta.id).then((full) => {
-      if (cancelled || !full) return;
-      setLoadedChapterMap((prev) => ({ ...prev, [full.id]: full }));
-    });
+    const loader =
+      isAdmin && targetCmsChapterMeta.status && targetCmsChapterMeta.status !== 'published'
+        ? fetchAdminChapterForEdit(targetCmsChapterMeta.id)
+        : fetchChapterFull(readerCmsStory.id, targetCmsChapterMeta.id);
+
+    loader
+      .then((full) => {
+        if (cancelled || !full) return;
+        setLoadedChapterMap((prev) => ({ ...prev, [full.id]: full }));
+      })
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [route.screen, activeCmsStory, targetCmsChapterMeta, loadedChapterMap]);
+  }, [route.screen, readerCmsStory, targetCmsChapterMeta, loadedChapterMap, isAdmin]);
 
   const refreshCmsCatalog = useCallback(() => {
     setLoadedChapterMap({});
@@ -367,10 +421,10 @@ export default function App() {
       document.title = 'Admin Panel — Inkwell Reveries';
     } else if (route.screen === 'story-cover' && activeCmsStory) {
       document.title = `${activeCmsStory.title} — Inkwell Reveries`;
-    } else if (route.screen === 'story-chapter' && activeCmsStory && targetCmsChapterMeta) {
+    } else if (route.screen === 'story-chapter' && readerCmsStory && targetCmsChapterMeta) {
       const num = Number(targetCmsChapterMeta.chapterNumber || targetCmsChapterMeta.number);
-      const unit = activeCmsStory.kind === 'poetry' ? 'Poem' : 'Ch.';
-      document.title = `${unit} ${toRoman(num)} · ${targetCmsChapterMeta.title} — ${activeCmsStory.title}`;
+      const unit = readerCmsStory.kind === 'poetry' ? 'Poem' : 'Ch.';
+      document.title = `${unit} ${toRoman(num)} · ${targetCmsChapterMeta.title} — ${readerCmsStory.title}`;
     } else if (route.screen === 'blueprints') {
       document.title = `Ch. ${toRoman(chapter.number)} · ${chapter.title} — Blueprints for Tomorrow`;
     } else {
@@ -379,6 +433,7 @@ export default function App() {
   }, [
     route.screen,
     activeCmsStory,
+    readerCmsStory,
     targetCmsChapterMeta,
     chapter.number,
     chapter.title,
@@ -700,7 +755,11 @@ export default function App() {
         return;
       }
 
+      const adminTarget = isAdmin
+        ? adminCmsStories.find((s) => s.id === storyId)
+        : null;
       const targetStory =
+        adminTarget ||
         cmsStories.find((s) => s.id === storyId) ||
         cmsStories.find((s) => s.id === 'xyz') ||
         cmsStories[0];
@@ -721,7 +780,7 @@ export default function App() {
       });
       openStoryChapter(targetStory, targetIdx);
     },
-    [chapters, cmsStories, openStoryCover, openStoryChapter, openBlueprintsChapter]
+    [chapters, isAdmin, adminCmsStories, cmsStories, openStoryCover, openStoryChapter, openBlueprintsChapter]
   );
 
   const handleCopyBpLink = useCallback(async () => {
@@ -793,9 +852,6 @@ export default function App() {
     }
   };
 
-  const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
-  const isAdmin = isAdminUser(user);
-
   if (route.screen === 'admin') {
     return (
       <>
@@ -803,6 +859,7 @@ export default function App() {
           key={adminCmsTarget ? `${adminCmsTarget.storyId}-${adminCmsTarget.chapterId}` : 'admin'}
           user={user}
           stories={cmsStories}
+          adminStories={isAdmin ? adminCmsStories : []}
           initialCmsTarget={adminCmsTarget}
           onCatalogChanged={refreshCmsCatalog}
           onBackToLibrary={openLibrary}
@@ -834,7 +891,7 @@ export default function App() {
   }
 
   if (activeStory === 'cms') {
-    if (!cmsReady && !activeCmsStory) {
+    if (!cmsReady && !readerCmsStory) {
       return (
         <div className="ir-page flex items-center justify-center min-h-[100dvh]">
           <p style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>Opening edition…</p>
@@ -842,7 +899,7 @@ export default function App() {
       );
     }
 
-    const fallbackNoticeStory = activeCmsStory || {
+    const fallbackNoticeStory = readerCmsStory || {
       id: 'xyz',
       slug: 'cold-filter-coffee',
       title: 'Cold Filter Coffee',
@@ -871,6 +928,11 @@ export default function App() {
           onOpenAccount={() => setAccountModalOpen(true)}
           onOpenAuthor={() => setAuthorModalOpen(true)}
           onEditInStudio={(sId, cId) => openAdminPanel({ storyId: sId, chapterId: cId })}
+          onBackToAdmin={
+            isAdmin
+              ? () => openAdminPanel({ storyId: fallbackNoticeStory.id, chapterId: targetCmsChapterMeta?.id })
+              : undefined
+          }
           themeKey={themeKey}
           onToggleTheme={toggleTheme}
           scrollRequest={xyzScrollRequest}

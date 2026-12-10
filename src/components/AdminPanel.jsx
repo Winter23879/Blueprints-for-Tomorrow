@@ -50,6 +50,7 @@ function formatShortDate(iso) {
 export function AdminPanel({
   user,
   stories = [],
+  adminStories = [],
   initialCmsTarget = null,
   onCatalogChanged,
   onBackToLibrary,
@@ -60,10 +61,13 @@ export function AdminPanel({
   onToggleTheme,
 }) {
   const isAdmin = isAdminUser(user);
+  const catalogStories = adminStories.length > 0 ? adminStories : stories;
   const [refreshNonce, setRefreshNonce] = useState(0);
   const [tab, setTab] = useState(initialCmsTarget ? 'write' : 'comments'); // 'comments' | 'write' | 'chapters' | 'readers' | 'subscribers'
+  const [editorTarget, setEditorTarget] = useState(initialCmsTarget);
   const [storyFilter, setStoryFilter] = useState('all'); // 'all' | 'xyz' | 'blueprints'
   const [flaggedOnly, setFlaggedOnly] = useState(false);
+  const [draftsOnly, setDraftsOnly] = useState(false);
   const [chapterSort, setChapterSort] = useState('views'); // 'views' | 'likes' | 'comments' | 'order'
   const [search, setSearch] = useState('');
   const [copiedSubs, setCopiedSubs] = useState(false);
@@ -129,7 +133,7 @@ export function AdminPanel({
       if (storyFilter !== 'all' && c.story_id !== storyFilter) return false;
       if (flaggedOnly && !isCommentFlagged(c.body)) return false;
       if (!q) return true;
-      const loc = describeStoryChapter(c.story_id, c.chapter_id, stories);
+      const loc = describeStoryChapter(c.story_id, c.chapter_id, catalogStories);
       return (
         (c.body || '').toLowerCase().includes(q) ||
         (c.author_name || '').toLowerCase().includes(q) ||
@@ -137,7 +141,16 @@ export function AdminPanel({
         loc.chLabel.toLowerCase().includes(q)
       );
     });
-  }, [state.comments, storyFilter, flaggedOnly, search, stories]);
+  }, [state.comments, storyFilter, flaggedOnly, search, catalogStories]);
+
+  const draftCount = useMemo(
+    () =>
+      catalogStories.reduce(
+        (acc, s) => acc + (s.chapters || []).filter((ch) => ch.status && ch.status !== 'published').length,
+        0
+      ),
+    [catalogStories]
+  );
 
   const allChapterRows = useMemo(() => {
     const statsLookup = {};
@@ -149,7 +162,7 @@ export function AdminPanel({
       };
     }
 
-    const cmsRows = stories.flatMap((story, sIdx) =>
+    const cmsRows = catalogStories.flatMap((story, sIdx) =>
       (story.chapters || []).map((ch, idx) => {
         const m = statsLookup[`${story.id}:${ch.id}`] || { views: 0, likes: 0, comments: 0 };
         return {
@@ -161,6 +174,7 @@ export function AdminPanel({
           orderIndex: sIdx * 1000 + idx,
           title: ch.title,
           publishedAt: ch.publishedAt || '',
+          status: ch.status || 'published',
           ...m,
         };
       })
@@ -177,13 +191,16 @@ export function AdminPanel({
         orderIndex: 9000 + idx,
         title: ch.title,
         publishedAt: '',
+        status: 'published',
         ...m,
       };
     });
 
-    const merged = [...cmsRows, ...bpRows].filter(
-      (row) => storyFilter === 'all' || row.storyId === storyFilter
-    );
+    const merged = [...cmsRows, ...bpRows].filter((row) => {
+      if (storyFilter !== 'all' && row.storyId !== storyFilter) return false;
+      if (draftsOnly && row.status === 'published') return false;
+      return true;
+    });
 
     if (chapterSort === 'views') {
       merged.sort((a, b) => b.views - a.views || a.orderIndex - b.orderIndex);
@@ -195,7 +212,7 @@ export function AdminPanel({
       merged.sort((a, b) => a.orderIndex - b.orderIndex);
     }
     return merged;
-  }, [state.chapterStats, stories, storyFilter, chapterSort]);
+  }, [state.chapterStats, catalogStories, storyFilter, draftsOnly, chapterSort]);
 
   const maxChapterViews = useMemo(
     () => Math.max(1, ...allChapterRows.map((r) => r.views)),
@@ -300,17 +317,24 @@ export function AdminPanel({
   const bpSummary = state.summary?.blueprints || { views: 0, likes: 0, comments: 0 };
   const combinedViews = Math.max(1, totals.views);
   const storyOverviewList = [
-    ...stories.map((s) => ({
-      id: s.id,
-      title: s.title,
-      chaptersCount: (s.chapters || []).length,
-      unit: s.kind === 'poetry' ? 'poem' : 'chapter',
-      stats: state.summary?.[s.id] || { views: 0, likes: 0, comments: 0 },
-    })),
+    ...catalogStories.map((s) => {
+      const chs = s.chapters || [];
+      const pubCnt = chs.filter((c) => !c.status || c.status === 'published').length;
+      const drCnt = chs.length - pubCnt;
+      return {
+        id: s.id,
+        title: s.title,
+        chaptersCount: pubCnt,
+        draftsCount: drCnt,
+        unit: s.kind === 'poetry' ? 'poem' : 'chapter',
+        stats: state.summary?.[s.id] || { views: 0, likes: 0, comments: 0 },
+      };
+    }),
     {
       id: 'blueprints',
       title: 'Blueprints for Tomorrow',
       chaptersCount: INITIAL_CHAPTERS.length,
+      draftsCount: 0,
       unit: 'chapter',
       stats: bpSummary,
     },
@@ -541,7 +565,8 @@ export function AdminPanel({
                                 {book.title}
                               </h2>
                               <span className="ir-small-caps">
-                                {pluralize(book.chaptersCount, book.unit)} · {pct}% traffic
+                                {pluralize(book.chaptersCount, book.unit)}
+                                {book.draftsCount > 0 ? ` · ${book.draftsCount} private draft${book.draftsCount === 1 ? '' : 's'}` : ''} · {pct}% traffic
                               </span>
                             </div>
                             <div className="mt-3 flex flex-wrap gap-5 ir-small-caps">
@@ -592,7 +617,10 @@ export function AdminPanel({
                         {[
                           { id: 'comments', label: `All Comments (${state.comments.length})` },
                           { id: 'write', label: 'Write & Publish' },
-                          { id: 'chapters', label: `Chapter Stats (${allChapterRows.length})` },
+                          {
+                            id: 'chapters',
+                            label: `Chapter Stats (${allChapterRows.length}${draftCount > 0 ? ` · ${draftCount} Drafts` : ''})`,
+                          },
                           { id: 'readers', label: `Readers & Blocks (${state.profiles.length})` },
                           { id: 'subscribers', label: `Subscribers (${state.subscribers.length})` },
                         ].map((item) => (
@@ -681,6 +709,25 @@ export function AdminPanel({
                               {s.label}
                             </button>
                           ))}
+                          {draftCount > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setDraftsOnly((v) => !v);
+                                if (!draftsOnly) setChapterSort('order');
+                              }}
+                              className={`ir-btn ir-btn--sm ${
+                                draftsOnly ? 'ir-btn--solid' : 'ir-btn--ghost'
+                              }`}
+                              style={{
+                                padding: '0.32rem 0.65rem',
+                                borderColor: draftsOnly ? 'var(--oxblood)' : undefined,
+                                color: !draftsOnly ? 'var(--oxblood)' : undefined,
+                              }}
+                            >
+                              {draftsOnly ? 'All Chapters' : `Private Drafts (${draftCount})`}
+                            </button>
+                          )}
                         </div>
                       )}
 
@@ -727,7 +774,8 @@ export function AdminPanel({
                     {/* TAB 0: WRITE & PUBLISH CMS */}
                     {tab === 'write' && (
                       <AdminCmsEditor
-                        initialTarget={initialCmsTarget}
+                        key={editorTarget ? `${editorTarget.storyId}-${editorTarget.chapterId}` : 'cms-default'}
+                        initialTarget={editorTarget}
                         onCatalogChanged={() => {
                           setRefreshNonce((n) => n + 1);
                           if (onCatalogChanged) onCatalogChanged();
@@ -897,23 +945,39 @@ export function AdminPanel({
                       <div className="mt-5 space-y-2.5">
                         {allChapterRows.map((row) => {
                           const barPct = Math.round((row.views / maxChapterViews) * 100);
+                          const isDraftRow = row.status && row.status !== 'published';
                           return (
-                            <button
+                            <div
                               key={row.key}
-                              type="button"
+                              role="button"
+                              tabIndex={0}
                               onClick={() => onOpenChapter(row.storyId, row.chapterId)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  onOpenChapter(row.storyId, row.chapterId);
+                                }
+                              }}
                               className="w-full text-left cursor-pointer"
                               style={{
                                 border: '1px solid var(--rule)',
+                                borderLeft: isDraftRow ? '3px solid var(--oxblood)' : '1px solid var(--rule)',
                                 background: 'var(--paper-raised)',
                                 padding: '0.85rem 1.05rem',
                               }}
                             >
                               <div className="flex flex-wrap items-baseline justify-between gap-3">
                                 <div className="min-w-0">
-                                  <span className="ir-small-caps" style={{ color: 'var(--gold)' }}>
-                                    {row.storyTitle} · Ch. {toRoman(row.chapterNumber)}
-                                  </span>
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <span className="ir-small-caps" style={{ color: 'var(--gold)' }}>
+                                      {row.storyTitle} · Ch. {toRoman(row.chapterNumber)}
+                                    </span>
+                                    {isDraftRow && (
+                                      <span className="ir-small-caps" style={{ color: 'var(--oxblood)' }}>
+                                        Draft · Private{row.publishedAt ? ` (${row.publishedAt})` : ''}
+                                      </span>
+                                    )}
+                                  </div>
                                   <p
                                     style={{
                                       margin: '0.15rem 0 0',
@@ -926,29 +990,56 @@ export function AdminPanel({
                                   </p>
                                 </div>
 
-                                <div className="flex flex-wrap items-center gap-5 ir-small-caps shrink-0">
-                                  <span className="inline-flex items-center gap-1.5">
-                                    <BarChart3 className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
-                                    {pluralize(row.views, 'view')}
-                                  </span>
-                                  <span>{pluralize(row.likes, 'like')}</span>
-                                  <span>{pluralize(row.comments, 'note')}</span>
+                                <div className="flex flex-wrap items-center gap-4 ir-small-caps shrink-0">
+                                  {isDraftRow ? (
+                                    <>
+                                      <span className="inline-flex items-center gap-1" style={{ color: 'var(--oxblood)' }}>
+                                        <Eye className="w-3.5 h-3.5" />
+                                        Read Draft
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          setEditorTarget({
+                                            storyId: row.storyId,
+                                            chapterId: row.chapterId,
+                                          });
+                                          setTab('write');
+                                        }}
+                                        className="ir-section-link"
+                                      >
+                                        Edit
+                                      </button>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <span className="inline-flex items-center gap-1.5">
+                                        <BarChart3 className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
+                                        {pluralize(row.views, 'view')}
+                                      </span>
+                                      <span>{pluralize(row.likes, 'like')}</span>
+                                      <span>{pluralize(row.comments, 'note')}</span>
+                                    </>
+                                  )}
                                   <ArrowUpRight className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
                                 </div>
                               </div>
-                              <div
-                                className="mt-2.5 h-1 w-full"
-                                style={{ background: 'var(--paper-sunk)' }}
-                              >
+                              {!isDraftRow && (
                                 <div
-                                  style={{
-                                    width: `${barPct}%`,
-                                    height: '100%',
-                                    background: 'var(--gold)',
-                                  }}
-                                />
-                              </div>
-                            </button>
+                                  className="mt-2.5 h-1 w-full"
+                                  style={{ background: 'var(--paper-sunk)' }}
+                                >
+                                  <div
+                                    style={{
+                                      width: `${barPct}%`,
+                                      height: '100%',
+                                      background: 'var(--gold)',
+                                    }}
+                                  />
+                                </div>
+                              )}
+                            </div>
                           );
                         })}
                       </div>

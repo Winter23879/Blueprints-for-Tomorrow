@@ -348,7 +348,7 @@ export const XYZ_NOVEL = {
           text: 'By Friday morning, two full years had gone by since Dev walked out of the Sri Venkateswara Institute of Technology gates with his B.Tech degree rolled inside a cardboard tube. His jaw had grown thinner since then. His old cotton shirts hung loose on his shoulders, and the dark rings under his eyes never really left anymore.',
         },
         {
-          text: 'At 8:15, carrying an old cloth bag and a crumpled fifty-rupee note, Dev walked down the narrow lane to Murugan Anna’s corner shop for curd, ginger, and sugar-free rusks for Dadi ji. The morning sun was already bright and hot off the concrete porches and parked scooters.',
+          text: 'At 8:15, carrying an old cloth bag and a crumpled fifty-rupee note, Dev walked down the narrow lane to Subbu Anna’s corner shop for curd, ginger, and sugar-free rusks for Dadi ji. The morning sun was already bright and hot off the concrete porches and parked scooters.',
         },
         {
           text: 'Standing beside the weighing scale was Padma Aunty from three houses down. She kept track of every young man’s salary in the street better than an office clerk.',
@@ -363,23 +363,23 @@ export const XYZ_NOVEL = {
           text: '“Haan bhai, jaldi karo,” Padma Aunty said, clicking her tongue. “Do saal ho gaye graduation ko. Ghar mein budhe dada-dadi hain, kab tak unki pension pe baithoge? Harish bhai bhi bechare kab tak sab sambhalenge. Waqt nikal gaya toh phir chhoti-moti naukri bhi nahi milti.”',
         },
         {
-          text: 'Before Dev could force out another quiet “Theek hai, Aunty,” Murugan Anna—who had run the little shop since Dev’s parents were alive—dropped a heavy packet of rusks onto the wooden counter louder than he needed to.',
+          text: 'Before Dev could force out another quiet “Theek hai, Aunty,” Subbu Anna—who had run the little shop since Dev’s parents were alive—dropped a heavy packet of rusks onto the wooden counter louder than he needed to.',
         },
         {
-          text: '“Aiyo madam, aapka dhaniya aur mirchi pack ho gaya pa, pandrah rupaye hua,” Murugan Anna said sharply in his thick Chennai accent. He handed Dev the curd packet first, his rough face softening as he looked at the boy. “Aur Dev thambi, kisi ka baaton ko dimaag mein mat lo pa. Tumhara amma—Lakshmi amma—jab zinda tha na, toh yeh poora area mein unse zyada achha aur himmat waala lady koi nahi tha. Jab mera ladka ko hospital mein admit kiya tha, tumhara amma-appa bina pooche paanch hazaar rupaya haath mein rakh diya tha.”',
+          text: '“Aiyo madam, aapka dhaniya aur mirchi pack ho gaya pa, pandrah rupaye hua,” Subbu Anna said sharply in his thick Chennai accent. He handed Dev the curd packet first, his rough face softening as he looked at the boy. “Aur Dev thambi, kisi ka baaton ko dimaag mein mat lo pa. Tumhara amma—Lakshmi amma—jab zinda tha na, toh yeh poora area mein unse zyada achha aur himmat waala lady koi nahi tha. Jab mera ladka ko hospital mein admit kiya tha, tumhara amma-appa bina pooche paanch hazaar rupaya haath mein rakh diya tha.”',
         },
         {
           text: 'Padma Aunty pressed her lips together. She dropped a twenty-rupee note on the counter, grabbed her plastic bag, and walked off muttering under her breath.',
         },
         {
-          text: 'Murugan Anna shook his head and slipped an extra strip of glucose biscuits into Dev’s cloth bag without adding it to the bill. “Tum unhi ka beta hai, Dev. Time sabka change hota hai pa. Bas apna mind cool rakho aur mehnat mat chhodo.”',
+          text: 'Subbu Anna shook his head and slipped an extra strip of glucose biscuits into Dev’s cloth bag without adding it to the bill. “Tum unhi ka beta hai, Dev. Time sabka change hota hai pa. Bas apna mind cool rakho aur mehnat mat chhodo.”',
         },
         {
           text: '“Shukriya, Anna,” Dev said softly, his throat suddenly tight as he handed over the fifty-rupee note and took his change.',
         },
         { type: 'break' },
         {
-          text: 'Murugan Anna’s kindness stayed with him halfway down the street, then went cold the second Dev pushed open his own rusted iron gate.',
+          text: 'Subbu Anna’s kindness stayed with him halfway down the street, then went cold the second Dev pushed open his own rusted iron gate.',
         },
         {
           text: 'The hall smelled of dog urine. Harish Mama was snoring on the sofa with a newspaper over his face while the Labrador puppy chewed on one of Ramana Dadaji’s leather slippers near the dining table. On the kitchen counter sat all the steel pots and plates from last night’s dinner, still unwashed.',
@@ -1172,7 +1172,7 @@ export const XYZ_NOVEL = {
           text: 'Meanwhile, Sunday evenings still belonged to Ramana Dadaji.',
         },
         {
-          text: 'At eighty-six, Ramana Dadaji walked slower, holding onto the doorway before stepping onto the verandah, though his memory for small details hadn’t dulled a bit. Sitting beside him as the street cooled down and vendors rolled their vegetable carts past the gate, Dev listened to the same old stories about Nellore, steam engines, and the summer Dev’s father learned to ride a bicycle.',
+          text: 'At eighty-six, Ramana Dadaji walked slower, holding onto the doorway before stepping onto the verandah, though his memory for small details hadn’t dulled a bit. Sitting beside him as the street cooled down and vendors rolled their vegetable carts past the gate, Dev listened to the same old stories about Nellore, steam engines, and the summer Harish learned to ride a bicycle.',
         },
         {
           text: '“Tu ab kaafi bada ho gaya hai, Dev,” Ramana Dadaji murmured one Sunday dusk as the sky above the water tank turned deep purple. “Woh chhota ladka nahi raha jo meri ungli pakad ke bazaar jaata tha. Par mujhe ab bhi sabse zyada sukoon tabhi milta hai jab tu gate khol ke andar aata hai.”',
@@ -1554,7 +1554,7 @@ export const XYZ_NOVEL = {
           text: 'By half past two on the second afternoon, the poojari arrived with darbha grass, sesame, earthen pots, and camphor. In the courtyard, elder relatives bathed Ramana Dadaji gently with warm turmeric water and tulsi leaves, dressed him in a crisp white dhoti, and smeared vibhuti across his forehead. Inside the doorway, surrounded by weeping women, Dadi ji went through the widowhood rite—new glass bangles slipped onto her wrists, then tapped gently against a stone until they shattered across the cement floor.',
         },
         {
-          text: 'At four sharp, the conch sounded once outside the gate. Dev, Rakesh, Kiran, and Suresh Mama lifted the bamboo bier onto their shoulders, marigolds scattering onto the road as the procession moved slowly down the street while Harish walked beside Dev carrying the smoking earthen fire pot.',
+          text: 'At four sharp, the conch sounded once outside the gate. Dev, Rakesh, Arun, and Suresh Mama lifted the bamboo bier onto their shoulders, marigolds scattering onto the road as the procession moved slowly down the street while Harish walked beside Dev carrying the smoking earthen fire pot.',
         },
         {
           text: 'By six-fifteen, after bathing and returning to the house, distant relatives began leaving in quiet carloads until only half a dozen close family members remained. Around seven, following custom so a newly widowed woman wouldn’t spend the first night alone in the bereaved house, Dadi ji’s elder brother Venkatesh Mama stepped forward.',
@@ -2211,10 +2211,10 @@ export const XYZ_NOVEL = {
           text: 'Then came the third Sunday of March. Dev pushed open the green iron gate at 3:15 PM and knew before he took three steps that something was wrong.',
         },
         {
-          text: 'The courtyard was dead quiet. No one was chasing a rubber ball, and no one was drawing hopscotch squares with chalk. Near the verandah steps, three of the younger kids—Kiran, Divya, and eight-year-old Arjun—sat huddled together on a woven mat, whispering and glancing toward the closed wooden door of the office.',
+          text: 'The courtyard was dead quiet. No one was chasing a rubber ball, and no one was drawing hopscotch squares with chalk. Near the verandah steps, three of the younger kids—Pranav, Divya, and eight-year-old Arjun—sat huddled together on a woven mat, whispering and glancing toward the closed wooden door of the office.',
         },
         {
-          text: 'Dev set his cloth bag of bananas and biscuits down and walked over. “Kya hua, Kiran? Aaj sab itne chup kyun baithe ho? Swapna kahan hai?”',
+          text: 'Dev set his cloth bag of bananas and biscuits down and walked over. “Kya hua, Pranav? Aaj sab itne chup kyun baithe ho? Swapna kahan hai?”',
         },
         {
           text: 'Arjun, the eldest of the boys, looked up with tight, worried eyes. “Dev anna… andar koi bade sir aur madam aaye hain morning se. Lakshmi Amma ko bol rahe hain ki yeh ghar ab band hone waala hai—aur hum sabko alag-alag jagah bhej denge.”',
@@ -2223,7 +2223,7 @@ export const XYZ_NOVEL = {
           text: 'Dev’s brow furrowed. “Band hone waala hai? Kisne kaha?”',
         },
         {
-          text: '“Maine khidki ke paas se suna,” Divya whispered, twisting the hem of her frock. “Woh bol rahe the Amma ab budhi ho gayi hain, aur trust ke paas paisa nahi bacha. Woh Swapna ko Kanchipuram ke kisi bade hostel mein bhejne ki baat kar rahe the—aur mujhe aur Kiran ko doosri side.”',
+          text: '“Maine khidki ke paas se suna,” Divya whispered, twisting the hem of her frock. “Woh bol rahe the Amma ab budhi ho gayi hain, aur trust ke paas paisa nahi bacha. Woh Swapna ko Kanchipuram ke kisi bade hostel mein bhejne ki baat kar rahe the—aur mujhe aur Pranav ko doosri side.”',
         },
         {
           text: 'Just then, Swapna stepped out from behind the kitchen pillar. Her usual grin was gone; her lower lip trembled slightly, though she was trying hard to keep her chin up in front of the younger kids. The moment she saw Dev, she walked straight over and caught the edge of his sleeve.',
@@ -2439,7 +2439,7 @@ export const XYZ_NOVEL = {
             'Agar Dev aur Ananya saath hain—agar woh dono November ke baad se ek relationship mein hain—toh Dev akela adoption kyun start karega? Rakesh ne Ananya ka naam tak kyun nahi liya?',
         },
         {
-          text: 'At 6:45 PM, without going back to her studio flat first, Swetha flagged down an auto straight to Ananya’s old PG lane in Indiranagar. Her heart thudded uncomfortably against her ribs as she climbed the stairs and knocked on Ananya’s door.',
+          text: 'At 6:45 PM, without going back to her studio flat first, Swetha flagged down an auto straight to Ananya’s old PG lane in Koramangala. Her heart thudded uncomfortably against her ribs as she climbed the stairs and knocked on Ananya’s door.',
         },
         {
           text: 'Ananya opened it in a cotton kurti, holding a mug of chai, and froze for half a second when she saw who it was. “Swetha? Tu… achanak yahan?”',

@@ -43,6 +43,7 @@ export function PlainNovelReader({
   onOpenAccount,
   onOpenAuthor,
   onEditInStudio,
+  onBackToAdmin,
   themeKey,
   onToggleTheme,
   scrollRequest = null,
@@ -101,6 +102,7 @@ export function PlainNovelReader({
   const isPoetry = story?.kind === 'poetry';
   const unitSingular = isPoetry ? 'Poem' : 'Chapter';
   const isAdmin = isAdminUser(user);
+  const isDraftChapter = Boolean(chapter.status && chapter.status !== 'published');
   const coverSrc = story?.coverUrl || (story?.id === 'xyz' ? coldFilterCover : '');
   const hasParagraphs = Array.isArray(chapter.paragraphs) && chapter.paragraphs.length > 0;
 
@@ -523,7 +525,15 @@ export function PlainNovelReader({
                             >
                               <span className="ir-chapter-row__no">{Number(ch.number)}</span>
                               <span className="ir-chapter-row__title">
-                                {ch.title}
+                                {ch.title}{' '}
+                                {ch.status && ch.status !== 'published' && (
+                                  <span
+                                    className="ir-small-caps"
+                                    style={{ color: 'var(--oxblood)', marginLeft: '0.4rem' }}
+                                  >
+                                    Draft
+                                  </span>
+                                )}
                                 <small>
                                   {ch.publishedAt} · {chStats.words.toLocaleString()} words
                                   {remote
@@ -607,6 +617,41 @@ export function PlainNovelReader({
                   </button>
                 </div>
               </div>
+
+              {isDraftChapter && isAdmin && (
+                <div
+                  className="mb-8 flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+                  style={{
+                    border: '1px solid var(--oxblood)',
+                    background: 'var(--paper-raised)',
+                  }}
+                >
+                  <span className="ir-small-caps" style={{ color: 'var(--oxblood)' }}>
+                    Admin Draft Preview · Hidden from public readers
+                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {onEditInStudio && (
+                      <button
+                        type="button"
+                        onClick={() => onEditInStudio(story.id, chapter.id)}
+                        className="ir-section-link"
+                        style={{ color: 'var(--gold)' }}
+                      >
+                        Edit in Studio
+                      </button>
+                    )}
+                    {onBackToAdmin && (
+                      <button
+                        type="button"
+                        onClick={onBackToAdmin}
+                        className="ir-section-link"
+                      >
+                        ← Admin Desk
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
 
               <header className="ir-chapter-head">
                 <p className="ir-eyebrow">
@@ -725,16 +770,27 @@ export function PlainNovelReader({
                 </button>
               </nav>
 
-              {/* Permanent Views, Likes & Comments */}
+              {/* Permanent Views, Likes & Comments (skipped on private drafts) */}
               <div id="chapter-engagement">
-                <ChapterEngagement
-                  key={`${story.id}-${chapter.id}`}
-                  storyId={story.id}
-                  chapterId={chapter.id}
-                  chapterLabel={`${unitSingular} ${toRoman(chapter.number)}`}
-                  user={user}
-                  onRequireAuth={onOpenAuth}
-                />
+                {isDraftChapter ? (
+                  <div
+                    className="mt-8 px-4 py-4 text-center"
+                    style={{ border: '1px solid var(--rule)', background: 'var(--paper-raised)' }}
+                  >
+                    <p className="ir-small-caps" style={{ margin: 0, color: 'var(--ink-muted)' }}>
+                      Views, likes, and reader notes are disabled while this chapter is a private draft.
+                    </p>
+                  </div>
+                ) : (
+                  <ChapterEngagement
+                    key={`${story.id}-${chapter.id}`}
+                    storyId={story.id}
+                    chapterId={chapter.id}
+                    chapterLabel={`${unitSingular} ${toRoman(chapter.number)}`}
+                    user={user}
+                    onRequireAuth={onOpenAuth}
+                  />
+                )}
               </div>
             </article>
 
@@ -750,7 +806,17 @@ export function PlainNovelReader({
                       onClick={() => onNavigateChapter(idx)}
                     >
                       <span className="ir-n">{ch.number}</span>
-                      <span>{ch.title}</span>
+                      <span>
+                        {ch.title}
+                        {ch.status && ch.status !== 'published' && (
+                          <span
+                            className="ir-small-caps"
+                            style={{ color: 'var(--oxblood)', marginLeft: '0.4rem' }}
+                          >
+                            Draft
+                          </span>
+                        )}
+                      </span>
                     </button>
                   </li>
                 ))}

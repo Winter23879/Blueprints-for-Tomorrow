@@ -861,13 +861,13 @@ export function AdminCmsEditor({
                     {selectedChapterId ? chapterForm.status : 'Unsaved New'}
                   </strong>
                 </span>
-                {selectedChapterId && chapterForm.status === 'published' && onOpenChapter && (
+                {selectedChapterId && onOpenChapter && (
                   <button
                     type="button"
                     onClick={() => onOpenChapter(activeStory.id, selectedChapterId)}
                     className="ir-section-link inline-flex items-center gap-1"
                   >
-                    <span>Open Live</span>
+                    <span>{chapterForm.status === 'published' ? 'Open Live' : 'Read Draft'}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 )}

@@ -2,19 +2,35 @@ import React from 'react';
 import { Bookmark, Highlighter } from 'lucide-react';
 
 const HINDI_DIALOGUE_PATTERN =
-  /^(\u201C(?:Dev|Rakesh|Swetha)[,!]\u201D)$|\b(tu|tera|teri|tere|tujhe|tum|tumhara|tumhare|tumne|hum|humne|humein|main|maine|mera|meri|mere|mujhe|yahan|wahan|abhi|kya|kyun|kaise|kaunsa|nahi|haan|theek|hai|hain|ho|tha|thi|the|hoon|kar|karo|karna|raha|rahi|rahe|bolo|bol|chup|chal|uth|ruk|shukriya|aiyo|arey|bhai|dada|dadi|dadaji|mama|beta|ghar|paani|khana|chai|kutta|bartan|zindagi|aaj|kal|subah|raat|baat|dil|dimaag|papa|mummy|nawabzada|majdoor|gawar|ban ke|khushboo|udaa|chalke|waise|chill|sahi|galti|apply|promise|goodnight|muh|nikal|kasam|gaya|aage|dhyaan|rakhunga|oye|kha|pehle|bahar|ko|kab|aane|lagi|toh|bas|pakdi)\b/i;
+  /^([\u201C"](?:Dev|Rakesh|Swetha|Swapna|Haan|Nahi|Bas|Toh|Kya|Acha|Achha|Accha|Theek|Done|Hall mein|Teen|Do|Ek)[,!?.]?[\u201D"])$|\b(tu|tera|teri|tere|tujhe|tum|tumhara|tumhare|tumne|hum|humne|humein|main|maine|mera|meri|mere|mujhe|aap|aapka|aapke|aapko|yahan|wahan|abhi|kya|kyun|kaise|kaunsa|kaun|kahan|kitna|kab|nahi|haan|theek|hai|hain|ho|tha|thi|the|hoon|kar|karo|karna|karungi|karunga|karte|karti|raha|rahi|rahe|bolo|bol|bola|chup|chal|uth|ruk|shukriya|aiyo|arey|bhai|dada|dadi|dadaji|mama|beta|ghar|paani|khana|chai|kutta|bartan|zindagi|aaj|kal|subah|raat|shaam|baat|dil|dimaag|papa|mummy|nawabzada|majdoor|gawar|ban ke|khushboo|udaa|chalke|waise|chill|sahi|galti|apply|promise|goodnight|muh|nikal|kasam|gaya|gayi|aaye|aaya|aayi|aage|dhyaan|rakhunga|oye|kha|pehle|bahar|andar|upar|neeche|ko|aane|lagi|toh|bas|pakdi|woh|naam|chahiye|kuch|pata|matlab|liye|bata|dekh|chhe|saal|bachchi|bachche|ladki|ladka|aadmi|aurat|dono|ek|do|teen|chaar|paanch|chheh|saat|aath|nau|das|pandrah|chhabbis|baje|rupaye|rupaya|paise|paisa|likha|likhi|padh|padho|sote|sota|gira|gir|jayenge|rakh|rakha|sakta|sakti|baad|yaar|didi|akka|amma|saar|ji|bilkul|zaroorat|maafi|gandi|thoda|zyada|kam|bahut|bhookha|jhooth|sach|khatam|shuru|pichhle|agli|baar|apne|apni|unki|unke|unka|iska|iski|iske|uski|uske|uska|rasam|namak|choti|darwaze|manzil|teesri|dost|purani|mahine|tareekh|banaungi|banauaga|daalungi|bulaungi|chalta|chalti|samajh|poochh|poochho|poochha|sofe|sofa|kamra|idli|sambhar|bhej|behen|tareeke)\b/i;
+
+function renderInlineFormatting(text, keyPrefix = 'seg') {
+  const tokens = String(text || '').split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
+  return tokens.map((tok, i) => {
+    if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
+      return <strong key={`${keyPrefix}-b-${i}`}>{tok.slice(2, -2)}</strong>;
+    }
+    if (tok.startsWith('*') && tok.endsWith('*') && tok.length > 2) {
+      return <em key={`${keyPrefix}-i-${i}`}>{tok.slice(1, -1)}</em>;
+    }
+    return tok;
+  });
+}
 
 function renderWithHindiItalics(text) {
-  const parts = String(text || '').split(/(\u201C[^\u201D]+\u201D)/g);
+  const parts = String(text || '').split(/(\u201C[^\u201D]+\u201D|"[^"]+")/g);
   return parts.map((part, idx) => {
-    if (part.startsWith('\u201C') && part.endsWith('\u201D') && HINDI_DIALOGUE_PATTERN.test(part)) {
+    const isQuoted =
+      (part.startsWith('\u201C') && part.endsWith('\u201D')) ||
+      (part.startsWith('"') && part.endsWith('"'));
+    if (isQuoted && HINDI_DIALOGUE_PATTERN.test(part)) {
       return (
         <em key={idx} className="ir-prose__hindi">
-          {part}
+          {renderInlineFormatting(part, `h-${idx}`)}
         </em>
       );
     }
-    return part;
+    return <React.Fragment key={idx}>{renderInlineFormatting(part, `t-${idx}`)}</React.Fragment>;
   });
 }
 

@@ -31,6 +31,7 @@ import { StoryStudio } from './components/StoryStudio';
 import { PlainNovelReader } from './components/PlainNovelReader';
 import { AuthModal } from './components/AuthModal';
 import { AccountModal } from './components/AccountModal';
+import { AdminPanel } from './components/AdminPanel';
 import { AuthorModal } from './components/AuthorModal';
 import { ChapterEngagement } from './components/ChapterEngagement';
 import { XYZ_NOVEL } from './data/xyzStory';
@@ -39,6 +40,7 @@ import {
   fetchAllStatsSummary,
   fetchChapterHighlights,
   fetchReaderBookmark,
+  isAdminUser,
   saveReaderBookmark,
   toggleParagraphHighlight,
 } from './lib/storyMetrics';
@@ -108,6 +110,9 @@ function parseHashRoute(hashStr, bpChapters) {
   if (!raw) return { screen: 'library' };
 
   const parts = raw.split('/').filter(Boolean);
+  if (parts[0] === 'admin') {
+    return { screen: 'admin' };
+  }
   if (parts[0] === 'cold-filter-coffee') {
     if (parts[1] === 'ch' && parts[2]) {
       const chNum = Number(parts[2]);
@@ -265,7 +270,9 @@ export default function App() {
 
   // Dynamic document title for tabs, browser history & sharing
   useEffect(() => {
-    if (route.screen === 'xyz-cover') {
+    if (route.screen === 'admin') {
+      document.title = 'Admin Panel — Inkwell Reveries';
+    } else if (route.screen === 'xyz-cover') {
       document.title = `${XYZ_NOVEL.title} — Inkwell Reveries`;
     } else if (route.screen === 'xyz-chapter') {
       const ch = XYZ_NOVEL.chapters[xyzChapterIdx] || XYZ_NOVEL.chapters[0];
@@ -367,6 +374,15 @@ export default function App() {
     setLogOpen(false);
     setBpEngageOpen(false);
     navigateHash('#/');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [navigateHash]);
+
+  const openAdminPanel = useCallback(() => {
+    soundEngine.stopAll();
+    setAutoPlay(false);
+    setLogOpen(false);
+    setBpEngageOpen(false);
+    navigateHash('#/admin');
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [navigateHash]);
 
@@ -565,7 +581,7 @@ export default function App() {
   }, []);
 
   const handleJumpToPassage = useCallback(
-    (storyId, chapterId, paragraphIdx = 0) => {
+    (storyId, chapterId, paragraphIdx = 0, options = {}) => {
       if (storyId === 'xyz') {
         const idx = XYZ_NOVEL.chapters.findIndex((c) => c.id === chapterId);
         const targetIdx = idx >= 0 ? idx : 0;
@@ -573,6 +589,7 @@ export default function App() {
         setXyzScrollRequest({
           chapterId: targetCh.id,
           paragraphIdx: Number(paragraphIdx || 0),
+          targetId: options.openNotes ? 'chapter-engagement' : null,
           nonce: Date.now(),
         });
         openXyzChapter(targetIdx);
@@ -580,6 +597,9 @@ export default function App() {
         const idx = chapters.findIndex((c) => c.id === chapterId);
         const targetIdx = idx >= 0 ? idx : 0;
         openBlueprintsChapter(targetIdx, Number(paragraphIdx || 0));
+        if (options.openNotes) {
+          setBpEngageOpen(true);
+        }
       }
     },
     [chapters, openXyzChapter, openBlueprintsChapter]
@@ -655,6 +675,39 @@ export default function App() {
   };
 
   const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
+  const isAdmin = isAdminUser(user);
+
+  if (route.screen === 'admin') {
+    return (
+      <>
+        <AdminPanel
+          user={user}
+          onBackToLibrary={openLibrary}
+          onOpenChapter={handleJumpToPassage}
+          onOpenAuth={handleOpenAuth}
+          onOpenAccount={() => setAccountModalOpen(true)}
+          themeKey={themeKey}
+          onToggleTheme={toggleTheme}
+        />
+        <AuthModal
+          key={`${authModalOpen ? '1' : '0'}-${authInitialTab}`}
+          open={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          notice={authNotice}
+          initialTab={authInitialTab}
+        />
+        <AccountModal
+          key={user?.id || 'guest'}
+          open={accountModalOpen}
+          onClose={() => setAccountModalOpen(false)}
+          user={user}
+          onSignOut={handleSignOut}
+          onJumpToPassage={handleJumpToPassage}
+          onOpenAdminPanel={openAdminPanel}
+        />
+      </>
+    );
+  }
 
   if (activeStory === 'xyz') {
     return (
@@ -687,6 +740,7 @@ export default function App() {
           user={user}
           onSignOut={handleSignOut}
           onJumpToPassage={handleJumpToPassage}
+          onOpenAdminPanel={openAdminPanel}
         />
         <AuthorModal open={authorModalOpen} onClose={() => setAuthorModalOpen(false)} />
       </>
@@ -778,6 +832,18 @@ export default function App() {
                   {themeKey === 'night' ? 'Paper' : 'Night'}
                 </span>
               </button>
+
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={openAdminPanel}
+                  title="Open Author Admin Panel"
+                  className="ir-icon-btn ir-icon-btn--bordered"
+                  style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
+                >
+                  <span>Admin</span>
+                </button>
+              )}
 
               {user ? (
                 <button
@@ -1283,6 +1349,13 @@ export default function App() {
                       {user ? `Account (${penName})` : 'Reader Pass'}
                     </button>
                   </li>
+                  {isAdmin && (
+                    <li>
+                      <button type="button" onClick={openAdminPanel}>
+                        Admin Panel
+                      </button>
+                    </li>
+                  )}
                 </ul>
               </div>
 
@@ -1385,6 +1458,7 @@ export default function App() {
           user={user}
           onSignOut={handleSignOut}
           onJumpToPassage={handleJumpToPassage}
+          onOpenAdminPanel={openAdminPanel}
         />
         <AuthorModal open={authorModalOpen} onClose={() => setAuthorModalOpen(false)} />
       </div>

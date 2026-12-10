@@ -331,12 +331,14 @@ export async function deleteReaderHighlight(highlightId, userId) {
 /* ---------- Author Moderation Desk ---------- */
 
 export async function fetchAuthorModerationData() {
-  const [commentsRes, blockedRes, subsRes, summary] = await Promise.all([
+  const [commentsRes, blockedRes, subsRes, profilesRes, chapterStatsRes] = await Promise.all([
     supabase
       .from('chapter_comments')
-      .select('id, story_id, chapter_id, user_id, author_name, body, parent_id, created_at')
+      .select(
+        'id, story_id, chapter_id, user_id, author_name, body, parent_id, likes_count, dislikes_count, created_at'
+      )
       .order('created_at', { ascending: false })
-      .limit(200),
+      .limit(500),
     supabase
       .from('blocked_commenters')
       .select('user_id, author_name, reason, created_at')
@@ -345,15 +347,35 @@ export async function fetchAuthorModerationData() {
       .from('newsletter_subscribers')
       .select('id, email, created_at')
       .order('created_at', { ascending: false })
-      .limit(500),
-    fetchAllStatsSummary(),
+      .limit(1000),
+    supabase
+      .from('profiles')
+      .select('id, pen_name, created_at')
+      .order('created_at', { ascending: false })
+      .limit(1000),
+    supabase
+      .from('chapter_stats')
+      .select('story_id, chapter_id, views_count, likes_count, comments_count'),
   ]);
+
+  const chapterStats = chapterStatsRes.data || [];
+  const summary = {};
+  for (const row of chapterStats) {
+    if (!summary[row.story_id]) {
+      summary[row.story_id] = { views: 0, likes: 0, comments: 0 };
+    }
+    summary[row.story_id].views += Number(row.views_count || 0);
+    summary[row.story_id].likes += Number(row.likes_count || 0);
+    summary[row.story_id].comments += Number(row.comments_count || 0);
+  }
 
   return {
     comments: commentsRes.data || [],
     blockedUsers: blockedRes.data || [],
     subscribers: subsRes.data || [],
-    summary: summary || {},
+    profiles: profilesRes.data || [],
+    chapterStats,
+    summary,
   };
 }
 

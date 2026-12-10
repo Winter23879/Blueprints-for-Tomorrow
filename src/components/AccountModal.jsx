@@ -1,26 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Bookmark, Highlighter, Trash2, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { XYZ_NOVEL } from '../data/xyzStory';
-import { INITIAL_CHAPTERS } from '../data/storyChapters';
 import {
   deleteReaderHighlight,
   fetchAllUserSavedItems,
   isAdminUser,
 } from '../lib/storyMetrics';
 import { AuthorDeskTab } from './AuthorDeskTab';
+import { describeStoryChapter } from '../lib/storyLookup';
 import { toRoman } from '../lib/roman';
 
-function describeLocation(storyId, chapterId) {
-  const isXyz = storyId === 'xyz';
-  const list = isXyz ? XYZ_NOVEL.chapters : INITIAL_CHAPTERS;
-  const storyTitle = isXyz ? XYZ_NOVEL.title : 'Blueprints for Tomorrow';
-  const ch = list.find((c) => c.id === chapterId);
-  const chLabel = ch ? `Ch. ${toRoman(ch.number)} · ${ch.title}` : chapterId;
-  return { storyTitle, chLabel };
-}
-
-export function AccountModal({ open, onClose, user, onSignOut, onJumpToPassage }) {
+export function AccountModal({
+  open,
+  onClose,
+  user,
+  onSignOut,
+  onJumpToPassage,
+  onOpenAdminPanel,
+}) {
   const initialName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
   const isAdmin = isAdminUser(user);
   const [tab, setTab] = useState('profile'); // 'profile' | 'saved' | 'admin'
@@ -209,12 +206,28 @@ export function AccountModal({ open, onClose, user, onSignOut, onJumpToPassage }
           </div>
 
           {tab === 'admin' && isAdmin ? (
-            <AuthorDeskTab
-              user={user}
-              onJumpToPassage={onJumpToPassage}
-              onCloseModal={onClose}
-              describeLocation={describeLocation}
-            />
+            <div>
+              {onOpenAdminPanel && (
+                <div className="mt-4 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenAdminPanel();
+                    }}
+                    className="ir-btn ir-btn--solid ir-btn--sm"
+                  >
+                    <span>Open Full Admin Panel →</span>
+                  </button>
+                </div>
+              )}
+              <AuthorDeskTab
+                user={user}
+                onJumpToPassage={onJumpToPassage}
+                onCloseModal={onClose}
+                describeLocation={describeStoryChapter}
+              />
+            </div>
           ) : tab === 'profile' ? (
             <>
               <div
@@ -340,7 +353,7 @@ export function AccountModal({ open, onClose, user, onSignOut, onJumpToPassage }
                     ) : (
                       <ul className="space-y-2.5" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                         {bookmarks.map((bm) => {
-                          const { storyTitle, chLabel } = describeLocation(
+                          const { storyTitle, chLabel } = describeStoryChapter(
                             bm.story_id,
                             bm.chapter_id
                           );
@@ -402,7 +415,7 @@ export function AccountModal({ open, onClose, user, onSignOut, onJumpToPassage }
                     ) : (
                       <ul className="space-y-3" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                         {highlights.map((hl) => {
-                          const { storyTitle, chLabel } = describeLocation(
+                          const { storyTitle, chLabel } = describeStoryChapter(
                             hl.story_id,
                             hl.chapter_id
                           );

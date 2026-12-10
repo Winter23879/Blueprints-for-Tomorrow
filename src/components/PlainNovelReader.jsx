@@ -117,21 +117,28 @@ export function PlainNovelReader({
     };
   }, [user?.id, view, chapter.id]);
 
-  // Scroll to saved bookmark or requested passage when navigated from AccountModal
+  // Scroll to saved bookmark or requested passage / comments section
   useEffect(() => {
     if (view !== 'chapter') return;
     if (scrollRequest && scrollRequest.chapterId === chapter.id) {
-      pendingScrollParaRef.current = scrollRequest.paragraphIdx;
+      if (scrollRequest.targetId) {
+        pendingScrollParaRef.current = `id:${scrollRequest.targetId}`;
+      } else {
+        pendingScrollParaRef.current = scrollRequest.paragraphIdx;
+      }
     }
     if (pendingScrollParaRef.current === null) return;
-    const targetIdx = pendingScrollParaRef.current;
+    const target = pendingScrollParaRef.current;
     const timer = setTimeout(() => {
-      const el = document.querySelector(`[data-para-idx="${targetIdx}"]`);
+      const el =
+        typeof target === 'string' && target.startsWith('id:')
+          ? document.getElementById(target.slice(3))
+          : document.querySelector(`[data-para-idx="${target}"]`);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.scrollIntoView({ behavior: 'smooth', block: typeof target === 'string' ? 'start' : 'center' });
         pendingScrollParaRef.current = null;
       }
-    }, 60);
+    }, 80);
     return () => clearTimeout(timer);
   }, [view, chapter.id, scrollRequest]);
 
@@ -725,14 +732,16 @@ export function PlainNovelReader({
               </nav>
 
               {/* Permanent Views, Likes & Comments */}
-              <ChapterEngagement
-                key={`xyz-${chapter.id}`}
-                storyId="xyz"
-                chapterId={chapter.id}
-                chapterLabel={`Chapter ${toRoman(chapter.number)}`}
-                user={user}
-                onRequireAuth={onOpenAuth}
-              />
+              <div id="chapter-engagement">
+                <ChapterEngagement
+                  key={`xyz-${chapter.id}`}
+                  storyId="xyz"
+                  chapterId={chapter.id}
+                  chapterLabel={`Chapter ${toRoman(chapter.number)}`}
+                  user={user}
+                  onRequireAuth={onOpenAuth}
+                />
+              </div>
             </article>
 
             {/* Sticky Right Chapter Rail */}

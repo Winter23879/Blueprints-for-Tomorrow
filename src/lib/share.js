@@ -17,10 +17,14 @@ export async function copyTextToClipboard(text) {
 }
 
 /**
- * Build a direct hash URL for a chapter and copy it to the clipboard.
+ * Build a direct hash URL for a story/chapter and copy it to the clipboard.
  */
-export async function copyChapterUrl(storySlug, chapterNumber) {
-  const shareUrl = `${window.location.origin}/#/${storySlug}/ch/${Number(chapterNumber)}`;
+export async function copyChapterUrl(storySlug, chapterNumber, useLegacyRoot = false) {
+  const pathPart =
+    useLegacyRoot || storySlug === 'cold-filter-coffee' || storySlug === 'blueprints-for-tomorrow'
+      ? storySlug
+      : `story/${storySlug}`;
+  const shareUrl = `${window.location.origin}/#/${pathPart}/ch/${Number(chapterNumber)}`;
   await copyTextToClipboard(shareUrl);
   return shareUrl;
 }

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bookmark,
   BookOpen,
@@ -34,8 +34,8 @@ import { AccountModal } from './components/AccountModal';
 import { AdminPanel } from './components/AdminPanel';
 import { AuthorModal } from './components/AuthorModal';
 import { ChapterEngagement } from './components/ChapterEngagement';
-import { XYZ_NOVEL } from './data/xyzStory';
 import { supabase } from './lib/supabase';
+import { fetchChapterFull, fetchPublishedStoriesWithIndex } from './lib/storyCms';
 import {
   fetchAllStatsSummary,
   fetchChapterHighlights,
@@ -115,16 +115,24 @@ function parseHashRoute(hashStr, bpChapters) {
   }
   if (parts[0] === 'cold-filter-coffee') {
     if (parts[1] === 'ch' && parts[2]) {
-      const chNum = Number(parts[2]);
-      const idx = XYZ_NOVEL.chapters.findIndex(
-        (c) => Number(c.number) === chNum || c.id === parts[2]
-      );
       return {
-        screen: 'xyz-chapter',
-        chapterIdx: idx >= 0 ? idx : 0,
+        screen: 'story-chapter',
+        storySlug: 'cold-filter-coffee',
+        chapterRef: parts[2],
       };
     }
-    return { screen: 'xyz-cover' };
+    return { screen: 'story-cover', storySlug: 'cold-filter-coffee' };
+  }
+
+  if (parts[0] === 'story' && parts[1]) {
+    if (parts[2] === 'ch' && parts[3]) {
+      return {
+        screen: 'story-chapter',
+        storySlug: parts[1],
+        chapterRef: parts[3],
+      };
+    }
+    return { screen: 'story-cover', storySlug: parts[1] };
   }
 
   if (parts[0] === 'blueprints-for-tomorrow') {
@@ -140,6 +148,13 @@ function parseHashRoute(hashStr, bpChapters) {
   }
 
   return { screen: 'library' };
+}
+
+function getStoryPathPrefix(story) {
+  if (!story || story.id === 'xyz' || story.slug === 'cold-filter-coffee') {
+    return 'cold-filter-coffee';
+  }
+  return `story/${story.slug}`;
 }
 
 function loadSavedProgress() {
@@ -160,7 +175,14 @@ function saveProgress(entry) {
 }
 
 function getWordCount(ch) {
-  const words = ch.paragraphs
+  if (!ch) return { words: 0, mins: 1 };
+  if (Number.isFinite(ch.wordCount) && ch.wordCount > 0) {
+    return {
+      words: Number(ch.wordCount),
+      mins: Math.max(1, Number(ch.readMins || Math.ceil(ch.wordCount / 200))),
+    };
+  }
+  const words = (ch.paragraphs || [])
     .filter((p) => p.text)
     .map((p) => `${p.text} ${p.thoughtTail || ''}`.trim().split(/\s+/).length)
     .reduce((a, b) => a + b, 0);
@@ -201,14 +223,11 @@ export default function App() {
     }
     return 0;
   });
-  const [xyzChapterIdx, setXyzChapterIdx] = useState(() => {
-    if (route.screen === 'xyz-chapter') return route.chapterIdx;
-    const saved = loadSavedProgress();
-    if (saved?.storyId === 'xyz' && Number.isFinite(saved.chapterIdx)) {
-      return Math.min(XYZ_NOVEL.chapters.length - 1, Math.max(0, saved.chapterIdx));
-    }
-    return 0;
-  });
+  const [cmsStories, setCmsStories] = useState([]);
+  const [cmsReady, setCmsReady] = useState(false);
+  const [cmsRefreshNonce, setCmsRefreshNonce] = useState(0);
+  const [loadedChapterMap, setLoadedChapterMap] = useState({});
+  const [adminCmsTarget, setAdminCmsTarget] = useState(null);
   const [lineIdx, setLineIdx] = useState(() => {
     const saved = loadSavedProgress();
     if (saved?.storyId === 'blueprints' && Number.isFinite(saved.lineIdx)) {
@@ -243,8 +262,46 @@ export default function App() {
   const [quoteFading, setQuoteFading] = useState(false);
 
   const activeStory =
-    route.screen === 'xyz-cover' || route.screen === 'xyz-chapter' ? 'xyz' : 'blueprints';
+    route.screen === 'story-cover' || route.screen === 'story-chapter' ? 'cms' : 'blueprints';
   const started = route.screen === 'blueprints';
+
+  const activeCmsStory = useMemo(() => {
+    if (cmsStories.length === 0) return null;
+    if (route.storySlug) {
+      const bySlug = cmsStories.find(
+        (s) => s.slug === route.storySlug || s.id === route.storySlug
+      );
+      if (bySlug) return bySlug;
+    }
+    return cmsStories.find((s) => s.id === 'xyz') || cmsStories[0];
+  }, [cmsStories, route.storySlug]);
+
+  const activeCmsChapterIdx = useMemo(() => {
+    const list = activeCmsStory?.chapters || [];
+    if (list.length === 0) return 0;
+    if (route.screen === 'story-chapter' && route.chapterRef) {
+      const chNum = Number(route.chapterRef);
+      const idx = list.findIndex(
+        (c) => Number(c.chapterNumber || c.number) === chNum || c.id === route.chapterRef
+      );
+      if (idx >= 0) return idx;
+    }
+    const saved = loadSavedProgress();
+    if (saved?.storyId === activeCmsStory?.id && Number.isFinite(saved.chapterIdx)) {
+      return Math.min(list.length - 1, Math.max(0, saved.chapterIdx));
+    }
+    return 0;
+  }, [activeCmsStory, route.screen, route.chapterRef]);
+
+  const targetCmsChapterMeta = useMemo(() => {
+    if (route.screen !== 'story-chapter' || !activeCmsStory) return null;
+    return activeCmsStory.chapters[activeCmsChapterIdx] || activeCmsStory.chapters[0] || null;
+  }, [route.screen, activeCmsStory, activeCmsChapterIdx]);
+
+  const activeCmsChapterFull = targetCmsChapterMeta
+    ? loadedChapterMap[targetCmsChapterMeta.id] || null
+    : null;
+  const cmsChapterLoading = Boolean(targetCmsChapterMeta && !activeCmsChapterFull);
 
   const chapter = chapters[chapterIdx] || chapters[0];
   const safeLineIdx = Math.min(lineIdx, Math.max(0, chapter.lines.length - 1));
@@ -253,6 +310,42 @@ export default function App() {
   const isTyping = typedChars < fullText.length;
   const isLastLine = safeLineIdx >= chapter.lines.length - 1;
   const resolvedMoodId = detectLineMood(currentLine);
+
+  // Load published stories catalog from Supabase (with offline fallback)
+  useEffect(() => {
+    let cancelled = false;
+    fetchPublishedStoriesWithIndex().then((list) => {
+      if (cancelled) return;
+      setCmsStories(list);
+      setCmsReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [cmsRefreshNonce]);
+
+  // Fetch active CMS chapter body on demand and cache in memory
+  useEffect(() => {
+    if (route.screen !== 'story-chapter' || !activeCmsStory || !targetCmsChapterMeta) {
+      return undefined;
+    }
+    if (loadedChapterMap[targetCmsChapterMeta.id]) {
+      return undefined;
+    }
+    let cancelled = false;
+    fetchChapterFull(activeCmsStory.id, targetCmsChapterMeta.id).then((full) => {
+      if (cancelled || !full) return;
+      setLoadedChapterMap((prev) => ({ ...prev, [full.id]: full }));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [route.screen, activeCmsStory, targetCmsChapterMeta, loadedChapterMap]);
+
+  const refreshCmsCatalog = useCallback(() => {
+    setLoadedChapterMap({});
+    setCmsRefreshNonce((n) => n + 1);
+  }, []);
 
   // Sync theme attribute on <html> & localStorage
   useEffect(() => {
@@ -272,17 +365,24 @@ export default function App() {
   useEffect(() => {
     if (route.screen === 'admin') {
       document.title = 'Admin Panel — Inkwell Reveries';
-    } else if (route.screen === 'xyz-cover') {
-      document.title = `${XYZ_NOVEL.title} — Inkwell Reveries`;
-    } else if (route.screen === 'xyz-chapter') {
-      const ch = XYZ_NOVEL.chapters[xyzChapterIdx] || XYZ_NOVEL.chapters[0];
-      document.title = `Ch. ${toRoman(ch.number)} · ${ch.title} — ${XYZ_NOVEL.title}`;
+    } else if (route.screen === 'story-cover' && activeCmsStory) {
+      document.title = `${activeCmsStory.title} — Inkwell Reveries`;
+    } else if (route.screen === 'story-chapter' && activeCmsStory && targetCmsChapterMeta) {
+      const num = Number(targetCmsChapterMeta.chapterNumber || targetCmsChapterMeta.number);
+      const unit = activeCmsStory.kind === 'poetry' ? 'Poem' : 'Ch.';
+      document.title = `${unit} ${toRoman(num)} · ${targetCmsChapterMeta.title} — ${activeCmsStory.title}`;
     } else if (route.screen === 'blueprints') {
       document.title = `Ch. ${toRoman(chapter.number)} · ${chapter.title} — Blueprints for Tomorrow`;
     } else {
       document.title = 'Inkwell Reveries — Serialised Fiction by Winter';
     }
-  }, [route.screen, xyzChapterIdx, chapter.number, chapter.title]);
+  }, [
+    route.screen,
+    activeCmsStory,
+    targetCmsChapterMeta,
+    chapter.number,
+    chapter.title,
+  ]);
 
   // Auth listener
   useEffect(() => {
@@ -348,9 +448,6 @@ export default function App() {
         setChapterIdx(next.chapterIdx);
         soundEngine.ensureContext();
       }
-      if (next.screen === 'xyz-chapter') {
-        setXyzChapterIdx(next.chapterIdx);
-      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -377,33 +474,44 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [navigateHash]);
 
-  const openAdminPanel = useCallback(() => {
-    soundEngine.stopAll();
-    setAutoPlay(false);
-    setLogOpen(false);
-    setBpEngageOpen(false);
-    navigateHash('#/admin');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [navigateHash]);
+  const openAdminPanel = useCallback(
+    (cmsTarget = null) => {
+      soundEngine.stopAll();
+      setAutoPlay(false);
+      setLogOpen(false);
+      setBpEngageOpen(false);
+      setAdminCmsTarget(cmsTarget);
+      navigateHash('#/admin');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    },
+    [navigateHash]
+  );
 
-  const openXyzCover = useCallback(() => {
-    soundEngine.stopAll();
-    setAutoPlay(false);
-    navigateHash('#/cold-filter-coffee');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [navigateHash]);
+  const openStoryCover = useCallback(
+    (storyObj) => {
+      soundEngine.stopAll();
+      setAutoPlay(false);
+      const prefix = getStoryPathPrefix(storyObj);
+      navigateHash(`#/${prefix}`);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    },
+    [navigateHash]
+  );
 
-  const openXyzChapter = useCallback(
-    (idx) => {
-      const target = XYZ_NOVEL.chapters[idx] || XYZ_NOVEL.chapters[0];
-      setXyzChapterIdx(idx);
+  const openStoryChapter = useCallback(
+    (storyObj, idx = 0) => {
+      const list = storyObj?.chapters || [];
+      const target = list[idx] || list[0];
+      if (!storyObj || !target) return;
+      const chNum = Number(target.chapterNumber || target.number);
+      const prefix = getStoryPathPrefix(storyObj);
       const progress = {
-        storyId: 'xyz',
-        storyTitle: XYZ_NOVEL.title,
+        storyId: storyObj.id,
+        storyTitle: storyObj.title,
         chapterIdx: idx,
         chapterNumber: target.number,
         chapterTitle: target.title,
-        hash: `#/cold-filter-coffee/ch/${Number(target.number)}`,
+        hash: `#/${prefix}/ch/${chNum}`,
       };
       saveProgress(progress);
       navigateHash(progress.hash);
@@ -582,27 +690,38 @@ export default function App() {
 
   const handleJumpToPassage = useCallback(
     (storyId, chapterId, paragraphIdx = 0, options = {}) => {
-      if (storyId === 'xyz') {
-        const idx = XYZ_NOVEL.chapters.findIndex((c) => c.id === chapterId);
-        const targetIdx = idx >= 0 ? idx : 0;
-        const targetCh = XYZ_NOVEL.chapters[targetIdx];
-        setXyzScrollRequest({
-          chapterId: targetCh.id,
-          paragraphIdx: Number(paragraphIdx || 0),
-          targetId: options.openNotes ? 'chapter-engagement' : null,
-          nonce: Date.now(),
-        });
-        openXyzChapter(targetIdx);
-      } else {
+      if (storyId === 'blueprints') {
         const idx = chapters.findIndex((c) => c.id === chapterId);
         const targetIdx = idx >= 0 ? idx : 0;
         openBlueprintsChapter(targetIdx, Number(paragraphIdx || 0));
         if (options.openNotes) {
           setBpEngageOpen(true);
         }
+        return;
       }
+
+      const targetStory =
+        cmsStories.find((s) => s.id === storyId) ||
+        cmsStories.find((s) => s.id === 'xyz') ||
+        cmsStories[0];
+      if (!targetStory) return;
+      const list = targetStory.chapters || [];
+      const idx = list.findIndex((c) => c.id === chapterId);
+      const targetIdx = idx >= 0 ? idx : 0;
+      const targetCh = list[targetIdx];
+      if (!targetCh) {
+        openStoryCover(targetStory);
+        return;
+      }
+      setXyzScrollRequest({
+        chapterId: targetCh.id,
+        paragraphIdx: Number(paragraphIdx || 0),
+        targetId: options.openNotes ? 'chapter-engagement' : null,
+        nonce: Date.now(),
+      });
+      openStoryChapter(targetStory, targetIdx);
     },
-    [chapters, openXyzChapter, openBlueprintsChapter]
+    [chapters, cmsStories, openStoryCover, openStoryChapter, openBlueprintsChapter]
   );
 
   const handleCopyBpLink = useCallback(async () => {
@@ -681,7 +800,11 @@ export default function App() {
     return (
       <>
         <AdminPanel
+          key={adminCmsTarget ? `${adminCmsTarget.storyId}-${adminCmsTarget.chapterId}` : 'admin'}
           user={user}
+          stories={cmsStories}
+          initialCmsTarget={adminCmsTarget}
+          onCatalogChanged={refreshCmsCatalog}
           onBackToLibrary={openLibrary}
           onOpenChapter={handleJumpToPassage}
           onOpenAuth={handleOpenAuth}
@@ -701,27 +824,53 @@ export default function App() {
           open={accountModalOpen}
           onClose={() => setAccountModalOpen(false)}
           user={user}
+          stories={cmsStories}
           onSignOut={handleSignOut}
           onJumpToPassage={handleJumpToPassage}
-          onOpenAdminPanel={openAdminPanel}
+          onOpenAdminPanel={() => openAdminPanel(null)}
         />
       </>
     );
   }
 
-  if (activeStory === 'xyz') {
+  if (activeStory === 'cms') {
+    if (!cmsReady && !activeCmsStory) {
+      return (
+        <div className="ir-page flex items-center justify-center min-h-[100dvh]">
+          <p style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>Opening edition…</p>
+        </div>
+      );
+    }
+
+    const fallbackNoticeStory = activeCmsStory || {
+      id: 'xyz',
+      slug: 'cold-filter-coffee',
+      title: 'Cold Filter Coffee',
+      author: 'Winter',
+      kind: 'novel',
+      status: 'Ongoing',
+      language: 'English · Hinglish Dialogue',
+      tags: [],
+      synopsis: '',
+      chapters: [],
+    };
+
     return (
       <>
         <PlainNovelReader
-          view={route.screen === 'xyz-chapter' ? 'chapter' : 'cover'}
-          chapterIdx={xyzChapterIdx}
-          onNavigateCover={openXyzCover}
-          onNavigateChapter={openXyzChapter}
+          story={fallbackNoticeStory}
+          view={route.screen === 'story-chapter' ? 'chapter' : 'cover'}
+          chapterIdx={activeCmsChapterIdx}
+          activeChapter={activeCmsChapterFull}
+          chapterLoading={cmsChapterLoading}
+          onNavigateCover={() => openStoryCover(fallbackNoticeStory)}
+          onNavigateChapter={(idx) => openStoryChapter(fallbackNoticeStory, idx)}
           onBackToLibrary={openLibrary}
           user={user}
           onOpenAuth={handleOpenAuth}
           onOpenAccount={() => setAccountModalOpen(true)}
           onOpenAuthor={() => setAuthorModalOpen(true)}
+          onEditInStudio={(sId, cId) => openAdminPanel({ storyId: sId, chapterId: cId })}
           themeKey={themeKey}
           onToggleTheme={toggleTheme}
           scrollRequest={xyzScrollRequest}
@@ -738,9 +887,10 @@ export default function App() {
           open={accountModalOpen}
           onClose={() => setAccountModalOpen(false)}
           user={user}
+          stories={cmsStories}
           onSignOut={handleSignOut}
           onJumpToPassage={handleJumpToPassage}
-          onOpenAdminPanel={openAdminPanel}
+          onOpenAdminPanel={() => openAdminPanel(null)}
         />
         <AuthorModal open={authorModalOpen} onClose={() => setAuthorModalOpen(false)} />
       </>
@@ -773,14 +923,42 @@ export default function App() {
   const hasStageChars = (currentLine?.stageChars || []).length > 0;
 
   const bpStats = statsSummary.blueprints || { views: 0, likes: 0, comments: 0 };
-  const xyzStats = statsSummary.xyz || { views: 0, likes: 0, comments: 0 };
-  const latestXyzIdx = XYZ_NOVEL.chapters.length - 1;
-  const latestXyz = XYZ_NOVEL.chapters[latestXyzIdx];
-  const latestXyzMeta = getWordCount(latestXyz);
-  const recentThreeXyz = [...XYZ_NOVEL.chapters]
+  const featuredStory = cmsStories.find((s) => s.id === 'xyz') ||
+    cmsStories[0] || {
+      id: 'xyz',
+      slug: 'cold-filter-coffee',
+      title: 'Cold Filter Coffee',
+      author: 'Winter',
+      kind: 'novel',
+      status: 'Ongoing',
+      tags: ['Campus Drama', 'Slice of Life', 'Emotional'],
+      synopsis:
+        'On farewell night at Sri Venkateswara Institute of Technology, three hundred seniors celebrate their offer letters inside the auditorium. Outside on the concrete steps, Dev sits alone with a cold cup of coffee—and the quiet weight of a sacrifice nobody knows about.',
+      chapters: [],
+    };
+  const featuredChapters = featuredStory.chapters || [];
+  const featuredStats = statsSummary[featuredStory.id] || { views: 0, likes: 0, comments: 0 };
+  const latestFeaturedIdx = Math.max(0, featuredChapters.length - 1);
+  const latestFeatured = featuredChapters[latestFeaturedIdx] || {
+    number: '30',
+    title: 'Two Suitcases',
+    publishedAt: '10 Dec 2026',
+    wordCount: 870,
+    readMins: 5,
+  };
+  const latestFeaturedMeta = getWordCount(latestFeatured);
+  const recentThreeFeatured = [...featuredChapters]
     .slice(-3)
     .reverse()
-    .map((ch, i) => ({ ch, idx: latestXyzIdx - i, meta: getWordCount(ch) }));
+    .map((ch, i) => ({ ch, idx: latestFeaturedIdx - i, meta: getWordCount(ch) }));
+  const totalWorksCount = Math.max(2, cmsStories.length + 1);
+  const savedFeaturedProgress = loadSavedProgress();
+  const continueFeaturedIdx =
+    savedFeaturedProgress?.storyId === featuredStory.id &&
+    Number.isFinite(savedFeaturedProgress.chapterIdx) &&
+    featuredChapters.length > 0
+      ? Math.min(featuredChapters.length - 1, Math.max(0, savedFeaturedProgress.chapterIdx))
+      : 0;
 
   // LIBRARY / LANDING PAGE (Inkwell Reveries Editorial Design)
   if (!started) {
@@ -836,7 +1014,7 @@ export default function App() {
               {isAdmin && (
                 <button
                   type="button"
-                  onClick={openAdminPanel}
+                  onClick={() => openAdminPanel(null)}
                   title="Open Author Admin Panel"
                   className="ir-icon-btn ir-icon-btn--bordered"
                   style={{ borderColor: 'var(--gold)', color: 'var(--gold)' }}
@@ -878,17 +1056,21 @@ export default function App() {
                     Long stories, told <em>after hours.</em>
                   </h1>
                   <p className="ir-lede">
-                    Two ongoing works by Winter, published here as each chapter is finished. Put together in Chennai without a feed.
+                    {totalWorksCount === 2 ? 'Two ongoing works' : `${totalWorksCount} works`} by Winter, published here as each chapter is finished. Put together in Chennai without a feed.
                   </p>
                   <div className="ir-hero__actions">
                     <button
                       type="button"
-                      onClick={() => openXyzChapter(xyzChapterIdx)}
+                      onClick={() =>
+                        featuredChapters.length > 0
+                          ? openStoryChapter(featuredStory, continueFeaturedIdx)
+                          : openStoryCover(featuredStory)
+                      }
                       className="ir-btn ir-btn--solid"
                     >
                       <span>
-                        {xyzChapterIdx > 0
-                          ? `Continue Cold Filter Coffee`
+                        {continueFeaturedIdx > 0
+                          ? `Continue ${featuredStory.title}`
                           : 'Begin reading'}
                       </span>
                       <span className="ir-arrow" aria-hidden="true">→</span>
@@ -898,20 +1080,20 @@ export default function App() {
                     </a>
                   </div>
                   <p className="ir-small-caps ir-hero__meta">
-                    2 Stories · {pluralize(XYZ_NOVEL.chapters.length, 'Chapter')} in Cold Filter Coffee · Updated {latestXyz.publishedAt}
+                    {totalWorksCount} Works · {pluralize(featuredChapters.length || 30, featuredStory.kind === 'poetry' ? 'Poem' : 'Chapter')} in {featuredStory.title} · Updated {latestFeatured.publishedAt}
                   </p>
                 </div>
 
                 <div className="ir-hero__visual">
                   <button
                     type="button"
-                    onClick={openXyzCover}
+                    onClick={() => openStoryCover(featuredStory)}
                     className="ir-cover-frame"
-                    aria-label="Open Cold Filter Coffee by Winter, table of contents"
+                    aria-label={`Open ${featuredStory.title} by ${featuredStory.author}, table of contents`}
                   >
                     <img
-                      src={coldFilterCover}
-                      alt="Cold Filter Coffee book cover — a novel in thirty chapters by Winter"
+                      src={featuredStory.coverUrl || coldFilterCover}
+                      alt={`${featuredStory.title} book cover by ${featuredStory.author}`}
                     />
                   </button>
                 </div>
@@ -921,20 +1103,20 @@ export default function App() {
 
           <hr className="ir-rule-double" />
 
-          {/* Featured Serial: Cold Filter Coffee */}
+          {/* Featured Serial */}
           <section className="ir-section" id="featured">
             <div className="ir-wrap">
               <div className="ir-section-head">
                 <div>
                   <p className="ir-eyebrow">Now serialising</p>
-                  <h2>{XYZ_NOVEL.title}</h2>
+                  <h2>{featuredStory.title}</h2>
                 </div>
                 <button
                   type="button"
-                  onClick={openXyzCover}
+                  onClick={() => openStoryCover(featuredStory)}
                   className="ir-section-link"
                 >
-                  All {XYZ_NOVEL.chapters.length} chapters
+                  All {featuredChapters.length || 30} chapters
                 </button>
               </div>
 
@@ -942,14 +1124,14 @@ export default function App() {
                 <div className="ir-feature__cover">
                   <div className="ir-plate">
                     <span className="ir-small-caps">Latest chapter</span>
-                    <p className="ir-plate__num">{toRoman(latestXyz.number)}</p>
-                    <p className="ir-plate__title">{latestXyz.title}</p>
+                    <p className="ir-plate__num">{toRoman(latestFeatured.number)}</p>
+                    <p className="ir-plate__title">{latestFeatured.title}</p>
                     <p className="ir-plate__meta">
-                      {latestXyz.publishedAt} · {latestXyzMeta.mins} minute read
+                      {latestFeatured.publishedAt} · {latestFeaturedMeta.mins} minute read
                     </p>
                     <button
                       type="button"
-                      onClick={() => openXyzChapter(latestXyzIdx)}
+                      onClick={() => openStoryChapter(featuredStory, latestFeaturedIdx)}
                       className="ir-btn ir-btn--solid"
                     >
                       <span>Read the chapter</span>
@@ -959,7 +1141,7 @@ export default function App() {
                 </div>
 
                 <div className="ir-feature__body">
-                  <p className="ir-eyebrow">{XYZ_NOVEL.tags.join(' · ')}</p>
+                  <p className="ir-eyebrow">{(featuredStory.tags || []).join(' · ')}</p>
                   <h3>Thirty chapters across Chennai and Bengaluru, still going.</h3>
                   <p className="ir-feature__byline">
                     by{' '}
@@ -969,11 +1151,11 @@ export default function App() {
                       className="ir-section-link"
                       style={{ textTransform: 'none', letterSpacing: 'normal', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic' }}
                     >
-                      {XYZ_NOVEL.author}
+                      {featuredStory.author}
                     </button>{' '}
-                    · {pluralize(XYZ_NOVEL.chapters.length, 'chapter')} · {pluralize(xyzStats.views, 'view')} · {pluralize(xyzStats.likes, 'like')} · {pluralize(xyzStats.comments, 'note')}
+                    · {pluralize(featuredChapters.length || 30, 'chapter')} · {pluralize(featuredStats.views, 'view')} · {pluralize(featuredStats.likes, 'like')} · {pluralize(featuredStats.comments, 'note')}
                   </p>
-                  <p className="ir-feature__text">{XYZ_NOVEL.synopsis}</p>
+                  <p className="ir-feature__text">{featuredStory.synopsis}</p>
 
                   <blockquote className="ir-feature__quote">
                     “Swapna ke paas is duniya mein koi nahi hai—aur mere paas ek chhat, ek steady naukri, aur itni himmat hai ki main uska bhavishya bana sakoon.”
@@ -981,11 +1163,11 @@ export default function App() {
                   </blockquote>
 
                   <ol className="ir-chapter-list">
-                    {recentThreeXyz.map(({ ch, idx, meta }, pos) => (
+                    {recentThreeFeatured.map(({ ch, idx, meta }, pos) => (
                       <li key={ch.id}>
                         <button
                           type="button"
-                          onClick={() => openXyzChapter(idx)}
+                          onClick={() => openStoryChapter(featuredStory, idx)}
                           className={`ir-chapter-row ${pos === 0 ? 'ir-chapter-row--current' : ''}`}
                         >
                           <span className="ir-chapter-row__no">{Number(ch.number)}</span>
@@ -1005,7 +1187,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* Library: Broken out of the header template — just headline, one sentence, and the two books */}
+          {/* Library: Broken out of the header template */}
           <section className="ir-section" id="library">
             <div className="ir-wrap">
               <div className="mb-10 max-w-xl">
@@ -1013,40 +1195,53 @@ export default function App() {
                   className="ir-heading"
                   style={{ fontSize: 'clamp(1.9rem, 1vw + 1.6rem, 2.7rem)' }}
                 >
-                  Two stories
+                  {totalWorksCount === 2 ? 'Two stories' : `${totalWorksCount} works in the press`}
                 </h2>
                 <p className="mt-2.5" style={{ color: 'var(--ink-soft)' }}>
-                  Cold Filter Coffee is thirty chapters in; Blueprints for Tomorrow is the one with rain and sound.
+                  Cold Filter Coffee is {featuredChapters.length || 30} chapters in; Blueprints for Tomorrow is the one with rain and sound.
                 </p>
               </div>
 
               <div className="ir-library">
-                <button
-                  type="button"
-                  onClick={openXyzCover}
-                  className="ir-story-card"
-                >
-                  <div className="ir-story-card__cover ir-story-card__cover--art">
-                    <img
-                      src={coldFilterCover}
-                      alt="Cold Filter Coffee book cover by Winter"
-                    />
-                  </div>
-                  <div className="ir-story-card__body">
-                    <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
-                      Cold Filter Coffee — by {XYZ_NOVEL.author}
-                    </p>
-                    <p>
-                      Farewell night in Chennai, a family loan nobody mentions, and a six-year-old waiting by an iron gate in Perungudi.
-                    </p>
-                    <div className="ir-story-card__meta">
-                      <span className="ir-small-caps">{pluralize(XYZ_NOVEL.chapters.length, 'chapter')}</span>
-                      <span className="ir-small-caps">
-                        {pluralize(xyzStats.views, 'view')} · {pluralize(xyzStats.likes, 'like')} · {pluralize(xyzStats.comments, 'note')}
-                      </span>
-                    </div>
-                  </div>
-                </button>
+                {(cmsStories.length > 0 ? cmsStories : [featuredStory]).map((st) => {
+                  const stStats = statsSummary[st.id] || { views: 0, likes: 0, comments: 0 };
+                  const stCover = st.coverUrl || (st.id === 'xyz' ? coldFilterCover : '');
+                  const stUnit = st.kind === 'poetry' ? 'poem' : 'chapter';
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => openStoryCover(st)}
+                      className="ir-story-card"
+                    >
+                      {stCover ? (
+                        <div className="ir-story-card__cover ir-story-card__cover--art">
+                          <img
+                            src={stCover}
+                            alt={`${st.title} book cover by ${st.author}`}
+                          />
+                        </div>
+                      ) : (
+                        <div className="ir-story-card__cover" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '1.5rem' }}>
+                          <span className="ir-small-caps" style={{ color: 'var(--gold)' }}>{st.kind}</span>
+                          <p className="ir-heading" style={{ fontSize: '1.6rem', margin: '0.5rem 0 0' }}>{st.title}</p>
+                        </div>
+                      )}
+                      <div className="ir-story-card__body">
+                        <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
+                          {st.title} — by {st.author}
+                        </p>
+                        <p>{st.synopsis}</p>
+                        <div className="ir-story-card__meta">
+                          <span className="ir-small-caps">{pluralize((st.chapters || []).length || (st.id === 'xyz' ? 30 : 0), stUnit)}</span>
+                          <span className="ir-small-caps">
+                            {pluralize(stStats.views, 'view')} · {pluralize(stStats.likes, 'like')} · {pluralize(stStats.comments, 'note')}
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
 
                 <button
                   type="button"
@@ -1061,7 +1256,7 @@ export default function App() {
                   </div>
                   <div className="ir-story-card__body">
                     <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
-                      Blueprints for Tomorrow — by {XYZ_NOVEL.author}
+                      Blueprints for Tomorrow — by Winter
                     </p>
                     <p>
                       An illustrated, scored edition with character portraits, ambient weather, and scene-by-scene dialogue. Tap or press Space to read.
@@ -1102,7 +1297,7 @@ export default function App() {
                           tabIndex={idx === quoteIdx ? 0 : -1}
                           onClick={() => {
                             if (q.storyId === 'xyz') {
-                              openXyzChapter(q.chapterIdx);
+                              openStoryChapter(featuredStory, q.chapterIdx);
                             } else {
                               openBlueprintsChapter(q.chapterIdx, 0);
                             }
@@ -1308,8 +1503,8 @@ export default function App() {
                     <a href="#library">All stories</a>
                   </li>
                   <li>
-                    <button type="button" onClick={openXyzCover}>
-                      Cold Filter Coffee
+                    <button type="button" onClick={() => openStoryCover(featuredStory)}>
+                      {featuredStory.title}
                     </button>
                   </li>
                   <li>
@@ -1321,8 +1516,11 @@ export default function App() {
                     </button>
                   </li>
                   <li>
-                    <button type="button" onClick={() => openXyzChapter(latestXyzIdx)}>
-                      Latest chapter ({toRoman(latestXyz.number)})
+                    <button
+                      type="button"
+                      onClick={() => openStoryChapter(featuredStory, latestFeaturedIdx)}
+                    >
+                      Latest chapter ({toRoman(latestFeatured.number)})
                     </button>
                   </li>
                 </ul>
@@ -1351,7 +1549,7 @@ export default function App() {
                   </li>
                   {isAdmin && (
                     <li>
-                      <button type="button" onClick={openAdminPanel}>
+                      <button type="button" onClick={() => openAdminPanel(null)}>
                         Admin Panel
                       </button>
                     </li>
@@ -1381,7 +1579,7 @@ export default function App() {
             </div>
 
             <div className="ir-footer-base">
-              <span>© 2026 Inkwell Reveries · Last updated {latestXyz.publishedAt}</span>
+              <span>© 2026 Inkwell Reveries · Last updated {latestFeatured.publishedAt}</span>
               <span>Chennai · Set in Cormorant &amp; EB Garamond</span>
             </div>
           </div>
@@ -1456,9 +1654,10 @@ export default function App() {
           open={accountModalOpen}
           onClose={() => setAccountModalOpen(false)}
           user={user}
+          stories={cmsStories}
           onSignOut={handleSignOut}
           onJumpToPassage={handleJumpToPassage}
-          onOpenAdminPanel={openAdminPanel}
+          onOpenAdminPanel={() => openAdminPanel(null)}
         />
         <AuthorModal open={authorModalOpen} onClose={() => setAuthorModalOpen(false)} />
       </div>

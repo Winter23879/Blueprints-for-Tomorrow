@@ -1,48 +1,40 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Bookmark, Check, Highlighter, Link2, Moon, Sun } from 'lucide-react';
-import { XYZ_NOVEL } from '../data/xyzStory';
+import { Check, Edit3, Link2, Moon, Sun } from 'lucide-react';
 import { ChapterEngagement } from './ChapterEngagement';
+import { ChapterProseBody } from './ChapterProseBody';
 import {
   fetchChapterHighlights,
   fetchReaderBookmark,
   fetchStoryStats,
+  isAdminUser,
   saveReaderBookmark,
   toggleParagraphHighlight,
 } from '../lib/storyMetrics';
 import { copyChapterUrl } from '../lib/share';
+import { computeParagraphStats } from '../lib/storyParser';
 import { pluralize, toRoman } from '../lib/roman';
 import { BrandMark } from './BrandMark';
 import { ChapterSelect } from './ChapterSelect';
 import coldFilterCover from '../assets/cold-filter-coffee-cover.png';
 
-const HINDI_DIALOGUE_PATTERN =
-  /^(\u201C(?:Dev|Rakesh|Swetha)[,!]\u201D)$|\b(tu|tera|teri|tere|tujhe|tum|tumhara|tumhare|tumne|hum|humne|humein|main|maine|mera|meri|mere|mujhe|yahan|wahan|abhi|kya|kyun|kaise|kaunsa|nahi|haan|theek|hai|hain|ho|tha|thi|the|hoon|kar|karo|karna|raha|rahi|rahe|bolo|bol|chup|chal|uth|ruk|shukriya|aiyo|arey|bhai|dada|dadi|dadaji|mama|beta|ghar|paani|khana|chai|kutta|bartan|zindagi|aaj|kal|subah|raat|baat|dil|dimaag|papa|mummy|nawabzada|majdoor|gawar|ban ke|khushboo|udaa|chalke|waise|chill|sahi|galti|apply|promise|goodnight|muh|nikal|kasam|gaya|aage|dhyaan|rakhunga|oye|kha|pehle|bahar|ko|kab|aane|lagi|toh|bas|pakdi)\b/i;
-
-function renderWithHindiItalics(text) {
-  const parts = text.split(/(\u201C[^\u201D]+\u201D)/g);
-  return parts.map((part, idx) => {
-    if (part.startsWith('\u201C') && part.endsWith('\u201D') && HINDI_DIALOGUE_PATTERN.test(part)) {
-      return (
-        <em key={idx} className="ir-prose__hindi">
-          {part}
-        </em>
-      );
-    }
-    return part;
-  });
-}
-
-function getChapterStats(ch) {
-  const words = ch.paragraphs
-    .filter((p) => p.text)
-    .map((p) => `${p.text} ${p.thoughtTail || ''}`.trim().split(/\s+/).length)
-    .reduce((a, b) => a + b, 0);
-  return { words, readMins: Math.max(1, Math.ceil(words / 200)) };
+function getMetaStats(ch) {
+  if (!ch) return { words: 0, readMins: 1 };
+  if (Number.isFinite(ch.wordCount) && ch.wordCount > 0) {
+    return {
+      words: Number(ch.wordCount),
+      readMins: Math.max(1, Number(ch.readMins || Math.ceil(ch.wordCount / 200))),
+    };
+  }
+  const { wordCount, readMins } = computeParagraphStats(ch.paragraphs || []);
+  return { words: wordCount, readMins };
 }
 
 export function PlainNovelReader({
+  story,
   view,
   chapterIdx,
+  activeChapter,
+  chapterLoading = false,
   onNavigateCover,
   onNavigateChapter,
   onBackToLibrary,
@@ -50,6 +42,7 @@ export function PlainNovelReader({
   onOpenAuth,
   onOpenAccount,
   onOpenAuthor,
+  onEditInStudio,
   themeKey,
   onToggleTheme,
   scrollRequest = null,
@@ -71,12 +64,45 @@ export function PlainNovelReader({
   const pendingScrollParaRef = useRef(null);
   const restoredChapterRef = useRef('');
 
-  const chapter = XYZ_NOVEL.chapters[chapterIdx] || XYZ_NOVEL.chapters[0];
-  const stats = useMemo(() => getChapterStats(chapter), [chapter]);
-  const totalWords = useMemo(
-    () => XYZ_NOVEL.chapters.reduce((sum, ch) => sum + getChapterStats(ch).words, 0),
-    []
+  const chaptersList = useMemo(
+    () => (story ? story.chapters || [] : []),
+    [story]
   );
+  const chapterMeta = useMemo(
+    () =>
+      chaptersList[chapterIdx] ||
+      chaptersList[0] || {
+        id: `${story ? story.id : 'story'}-ch1`,
+        number: '01',
+        chapterNumber: 1,
+        title: 'Chapter One',
+        publishedAt: '',
+        authorNote: '',
+        wordCount: 0,
+        readMins: 1,
+      },
+    [chaptersList, chapterIdx, story]
+  );
+
+  const chapter = useMemo(
+    () =>
+      activeChapter && activeChapter.id === chapterMeta.id
+        ? activeChapter
+        : { ...chapterMeta, paragraphs: activeChapter?.paragraphs || [] },
+    [activeChapter, chapterMeta]
+  );
+
+  const stats = useMemo(() => getMetaStats(chapter), [chapter]);
+  const totalWords = useMemo(
+    () => chaptersList.reduce((sum, ch) => sum + getMetaStats(ch).words, 0),
+    [chaptersList]
+  );
+
+  const isPoetry = story?.kind === 'poetry';
+  const unitSingular = isPoetry ? 'Poem' : 'Chapter';
+  const isAdmin = isAdminUser(user);
+  const coverSrc = story?.coverUrl || (story?.id === 'xyz' ? coldFilterCover : '');
+  const hasParagraphs = Array.isArray(chapter.paragraphs) && chapter.paragraphs.length > 0;
 
   useEffect(() => {
     document.documentElement.style.setProperty('--read-size', `${readSize}rem`);
@@ -88,25 +114,25 @@ export function PlainNovelReader({
   }, [readSize]);
 
   useEffect(() => {
-    if (view !== 'cover') return;
+    if (view !== 'cover' || !story?.id) return undefined;
     let cancelled = false;
-    fetchStoryStats('xyz').then((map) => {
+    fetchStoryStats(story.id).then((map) => {
       if (!cancelled) setChapterStatsMap(map);
     });
     return () => {
       cancelled = true;
     };
-  }, [view]);
+  }, [view, story?.id]);
 
   // Load logged-in reader's highlights & saved bookmark line
   useEffect(() => {
-    if (!user?.id) return undefined;
+    if (!user?.id || !story?.id) return undefined;
     let cancelled = false;
     Promise.all([
       view === 'chapter'
-        ? fetchChapterHighlights('xyz', chapter.id, user.id)
+        ? fetchChapterHighlights(story.id, chapter.id, user.id)
         : Promise.resolve([]),
-      fetchReaderBookmark('xyz', user.id),
+      fetchReaderBookmark(story.id, user.id),
     ]).then(([hlRows, bm]) => {
       if (cancelled) return;
       setHighlightedIdxs(new Set(hlRows.map((r) => r.paragraph_idx)));
@@ -115,19 +141,17 @@ export function PlainNovelReader({
     return () => {
       cancelled = true;
     };
-  }, [user?.id, view, chapter.id]);
+  }, [user?.id, view, story?.id, chapter.id]);
 
-  // Scroll to saved bookmark or requested passage / comments section
+  // Scroll to saved bookmark or requested passage / comments section once paragraphs render
   useEffect(() => {
-    if (view !== 'chapter') return;
+    if (view !== 'chapter') return undefined;
     if (scrollRequest && scrollRequest.chapterId === chapter.id) {
-      if (scrollRequest.targetId) {
-        pendingScrollParaRef.current = `id:${scrollRequest.targetId}`;
-      } else {
-        pendingScrollParaRef.current = scrollRequest.paragraphIdx;
-      }
+      pendingScrollParaRef.current = scrollRequest.targetId
+        ? `id:${scrollRequest.targetId}`
+        : scrollRequest.paragraphIdx;
     }
-    if (pendingScrollParaRef.current === null) return;
+    if (pendingScrollParaRef.current === null || !hasParagraphs) return undefined;
     const target = pendingScrollParaRef.current;
     const timer = setTimeout(() => {
       const el =
@@ -135,12 +159,15 @@ export function PlainNovelReader({
           ? document.getElementById(target.slice(3))
           : document.querySelector(`[data-para-idx="${target}"]`);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: typeof target === 'string' ? 'start' : 'center' });
+        el.scrollIntoView({
+          behavior: 'smooth',
+          block: typeof target === 'string' ? 'start' : 'center',
+        });
         pendingScrollParaRef.current = null;
       }
     }, 80);
     return () => clearTimeout(timer);
-  }, [view, chapter.id, scrollRequest]);
+  }, [view, chapter.id, scrollRequest, hasParagraphs]);
 
   useEffect(() => {
     if (view !== 'chapter') {
@@ -148,7 +175,7 @@ export function PlainNovelReader({
       return undefined;
     }
 
-    const scrollKey = `inkwell_scroll_xyz_${chapter.id}`;
+    const scrollKey = `inkwell_scroll_${story?.id || 'story'}_${chapter.id}`;
     if (restoredChapterRef.current !== chapter.id) {
       restoredChapterRef.current = chapter.id;
       if (pendingScrollParaRef.current === null) {
@@ -184,12 +211,11 @@ export function PlainNovelReader({
       window.removeEventListener('scroll', onScroll);
       if (saveTimer) clearTimeout(saveTimer);
     };
-  }, [view, chapter.id]);
+  }, [view, story?.id, chapter.id]);
 
   const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
-  const prevChapter = chapterIdx > 0 ? XYZ_NOVEL.chapters[chapterIdx - 1] : null;
-  const nextChapter =
-    chapterIdx < XYZ_NOVEL.chapters.length - 1 ? XYZ_NOVEL.chapters[chapterIdx + 1] : null;
+  const prevChapter = chapterIdx > 0 ? chaptersList[chapterIdx - 1] : null;
+  const nextChapter = chapterIdx < chaptersList.length - 1 ? chaptersList[chapterIdx + 1] : null;
 
   const activeHighlights = useMemo(
     () => (user?.id ? highlightedIdxs : new Set()),
@@ -198,10 +224,10 @@ export function PlainNovelReader({
   const activeBookmark = user?.id ? bookmark : null;
 
   const bookmarkedChapterIdx = activeBookmark
-    ? XYZ_NOVEL.chapters.findIndex((c) => c.id === activeBookmark.chapter_id)
+    ? chaptersList.findIndex((c) => c.id === activeBookmark.chapter_id)
     : -1;
   const bookmarkedChapter =
-    bookmarkedChapterIdx >= 0 ? XYZ_NOVEL.chapters[bookmarkedChapterIdx] : null;
+    bookmarkedChapterIdx >= 0 ? chaptersList[bookmarkedChapterIdx] : null;
 
   const handleToggleHighlight = async (idx, text) => {
     if (!user) {
@@ -216,7 +242,7 @@ export function PlainNovelReader({
       return next;
     });
     try {
-      await toggleParagraphHighlight('xyz', chapter.id, idx, text, user.id, isHl);
+      await toggleParagraphHighlight(story.id, chapter.id, idx, text, user.id, isHl);
     } catch {
       setHighlightedIdxs((prev) => {
         const next = new Set(prev);
@@ -236,7 +262,7 @@ export function PlainNovelReader({
     setBookmark(nextBm);
     setSelectedLineIdx(null);
     try {
-      await saveReaderBookmark('xyz', chapter.id, idx, user.id);
+      await saveReaderBookmark(story.id, chapter.id, idx, user.id);
     } catch {
       // ignore network errors
     }
@@ -255,7 +281,7 @@ export function PlainNovelReader({
   };
 
   const handleCopyChapterLink = async () => {
-    await copyChapterUrl('cold-filter-coffee', chapter.number);
+    await copyChapterUrl(story.slug, chapter.number, story.id === 'xyz');
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
   };
@@ -290,7 +316,7 @@ export function PlainNovelReader({
               </span>
             </button>
 
-            {view === 'chapter' && (
+            {view === 'chapter' && chaptersList.length > 0 && (
               <>
                 <span className="ir-sep hidden sm:inline-block" aria-hidden="true" />
                 <button
@@ -301,7 +327,7 @@ export function PlainNovelReader({
                   Contents
                 </button>
                 <ChapterSelect
-                  chapters={XYZ_NOVEL.chapters}
+                  chapters={chaptersList}
                   valueIdx={chapterIdx}
                   onChange={onNavigateChapter}
                   roman
@@ -393,62 +419,81 @@ export function PlainNovelReader({
 
               <div className="ir-feature">
                 <div className="ir-feature__cover">
-                  <div className="border border-[var(--rule-strong)]">
-                    <img
-                      src={coldFilterCover}
-                      alt="Cold Filter Coffee book cover by Winter"
-                      className="block w-full aspect-[2/3] object-cover"
-                    />
-                  </div>
-                  <div className="mt-4 space-y-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        bookmarkedChapter ? jumpToBookmark() : onNavigateChapter(chapterIdx)
-                      }
-                      className="ir-btn ir-btn--solid w-full"
-                    >
-                      <span>
-                        {bookmarkedChapter
-                          ? `Resume Saved Line · Ch. ${toRoman(bookmarkedChapter.number)}`
-                          : chapterIdx > 0
-                          ? `Continue · Chapter ${toRoman(chapter.number)}`
-                          : 'Begin Reading'}
-                      </span>
-                      <span className="ir-arrow" aria-hidden="true">
-                        →
-                      </span>
-                    </button>
-                    {chapterIdx > 0 && (
+                  {coverSrc ? (
+                    <div className="border border-[var(--rule-strong)]">
+                      <img
+                        src={coverSrc}
+                        alt={`${story.title} book cover by ${story.author}`}
+                        className="block w-full aspect-[2/3] object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div className="ir-plate" style={{ aspectRatio: '2 / 3', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                      <span className="ir-small-caps">{story.kind}</span>
+                      <p className="ir-plate__title" style={{ fontSize: '1.75rem', marginTop: '0.75rem' }}>
+                        {story.title}
+                      </p>
+                      <p className="ir-plate__meta">by {story.author}</p>
+                    </div>
+                  )}
+
+                  {chaptersList.length > 0 && (
+                    <div className="mt-4 space-y-2">
                       <button
                         type="button"
-                        onClick={() => onNavigateChapter(0)}
-                        className="ir-btn ir-btn--ghost ir-btn--sm w-full"
+                        onClick={() =>
+                          bookmarkedChapter ? jumpToBookmark() : onNavigateChapter(chapterIdx)
+                        }
+                        className="ir-btn ir-btn--solid w-full"
                       >
-                        From Chapter I
+                        <span>
+                          {bookmarkedChapter
+                            ? `Resume Saved Line · ${isPoetry ? 'No.' : 'Ch.'} ${toRoman(bookmarkedChapter.number)}`
+                            : chapterIdx > 0
+                            ? `Continue · ${unitSingular} ${toRoman(chapter.number)}`
+                            : 'Begin Reading'}
+                        </span>
+                        <span className="ir-arrow" aria-hidden="true">
+                          →
+                        </span>
                       </button>
-                    )}
-                  </div>
+                      {chapterIdx > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => onNavigateChapter(0)}
+                          className="ir-btn ir-btn--ghost ir-btn--sm w-full"
+                        >
+                          From {unitSingular} I
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="ir-feature__body">
                   <p className="ir-eyebrow">
-                    {XYZ_NOVEL.tags.join(' · ')}
+                    {(story.tags || []).join(' · ') || story.kind}
                   </p>
-                  <h2>{XYZ_NOVEL.title}</h2>
+                  <h2>{story.title}</h2>
                   <p className="ir-feature__byline">
                     by{' '}
                     <button
                       type="button"
                       onClick={onOpenAuthor}
                       className="ir-section-link"
-                      style={{ textTransform: 'none', letterSpacing: 'normal', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic' }}
+                      style={{
+                        textTransform: 'none',
+                        letterSpacing: 'normal',
+                        fontFamily: 'inherit',
+                        fontSize: 'inherit',
+                        fontStyle: 'italic',
+                      }}
                     >
-                      {XYZ_NOVEL.author}
+                      {story.author}
                     </button>{' '}
-                    · {XYZ_NOVEL.status} · {XYZ_NOVEL.language} · {totalWords.toLocaleString()} words
+                    · {story.status} · {story.language} · {totalWords.toLocaleString()} words
                   </p>
-                  <p className="ir-feature__text">{XYZ_NOVEL.synopsis}</p>
+                  <p className="ir-feature__text">{story.synopsis}</p>
 
                   <h3
                     className="ir-small-caps"
@@ -457,42 +502,51 @@ export function PlainNovelReader({
                     Table of Contents
                   </h3>
 
-                  <ol className="ir-chapter-list">
-                    {XYZ_NOVEL.chapters.map((ch, idx) => {
-                      const chStats = getChapterStats(ch);
-                      const remote = chapterStatsMap[ch.id];
-                      const isCurrent = idx === chapterIdx;
-                      return (
-                        <li key={ch.id}>
-                          <button
-                            type="button"
-                            onClick={() => onNavigateChapter(idx)}
-                            className={`ir-chapter-row ${
-                              isCurrent ? 'ir-chapter-row--current' : ''
-                            }`}
-                          >
-                            <span className="ir-chapter-row__no">{Number(ch.number)}</span>
-                            <span className="ir-chapter-row__title">
-                              {ch.title}
-                              <small>
-                                {ch.publishedAt} · {chStats.words.toLocaleString()} words
-                                {remote
-                                  ? ` · ${pluralize(remote.views, 'view')} · ${pluralize(remote.likes, 'like')} · ${pluralize(remote.comments, 'note')}`
-                                  : ''}
-                              </small>
-                            </span>
-                            <span className="ir-chapter-row__meta">{chStats.readMins} min</span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                  <p
-                    className="mt-5 font-story italic text-base"
-                    style={{ color: 'var(--ink-muted)' }}
-                  >
-                    The next chapter will be available shortly.
-                  </p>
+                  {chaptersList.length === 0 ? (
+                    <p style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
+                      First pages are being prepared. Check back soon.
+                    </p>
+                  ) : (
+                    <ol className="ir-chapter-list">
+                      {chaptersList.map((ch, idx) => {
+                        const chStats = getMetaStats(ch);
+                        const remote = chapterStatsMap[ch.id];
+                        const isCurrent = idx === chapterIdx;
+                        return (
+                          <li key={ch.id}>
+                            <button
+                              type="button"
+                              onClick={() => onNavigateChapter(idx)}
+                              className={`ir-chapter-row ${
+                                isCurrent ? 'ir-chapter-row--current' : ''
+                              }`}
+                            >
+                              <span className="ir-chapter-row__no">{Number(ch.number)}</span>
+                              <span className="ir-chapter-row__title">
+                                {ch.title}
+                                <small>
+                                  {ch.publishedAt} · {chStats.words.toLocaleString()} words
+                                  {remote
+                                    ? ` · ${pluralize(remote.views, 'view')} · ${pluralize(remote.likes, 'like')} · ${pluralize(remote.comments, 'note')}`
+                                    : ''}
+                                </small>
+                              </span>
+                              <span className="ir-chapter-row__meta">{chStats.readMins} min</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  )}
+
+                  {story.status === 'Ongoing' && (
+                    <p
+                      className="mt-5 font-story italic text-base"
+                      style={{ color: 'var(--ink-muted)' }}
+                    >
+                      The next {unitSingular.toLowerCase()} will be available shortly.
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -507,9 +561,21 @@ export function PlainNovelReader({
                   onClick={onNavigateCover}
                   className="ir-section-link"
                 >
-                  ← {XYZ_NOVEL.title} Contents
+                  ← {story.title} Contents
                 </button>
                 <div className="flex flex-wrap items-center gap-4">
+                  {isAdmin && onEditInStudio && (
+                    <button
+                      type="button"
+                      onClick={() => onEditInStudio(story.id, chapter.id)}
+                      className="ir-comment-action"
+                      style={{ color: 'var(--gold)' }}
+                      title="Edit this chapter in Write & Publish"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>Edit</span>
+                    </button>
+                  )}
                   {bookmarkedChapter && activeBookmark && (
                     <button
                       type="button"
@@ -517,7 +583,7 @@ export function PlainNovelReader({
                       className="ir-section-link"
                       style={{ color: 'var(--gold)' }}
                     >
-                      Jump to saved line (Ch. {toRoman(bookmarkedChapter.number)}, ¶
+                      Jump to saved line ({isPoetry ? 'No.' : 'Ch.'} {toRoman(bookmarkedChapter.number)}, ¶
                       {activeBookmark.paragraph_idx + 1}) →
                     </button>
                   )}
@@ -525,7 +591,7 @@ export function PlainNovelReader({
                     type="button"
                     onClick={handleCopyChapterLink}
                     className="ir-comment-action"
-                    title="Copy direct link to this chapter"
+                    title="Copy direct link"
                   >
                     {copiedLink ? (
                       <>
@@ -543,10 +609,12 @@ export function PlainNovelReader({
               </div>
 
               <header className="ir-chapter-head">
-                <p className="ir-eyebrow">Chapter {chapter.number}</p>
+                <p className="ir-eyebrow">
+                  {unitSingular} {chapter.number}
+                </p>
                 <h1>{chapter.title}</h1>
                 <div className="ir-chapter-head__meta">
-                  <span>{XYZ_NOVEL.title}</span>
+                  <span>{story.title}</span>
                   <span>·</span>
                   <button
                     type="button"
@@ -561,10 +629,14 @@ export function PlainNovelReader({
                       textUnderlineOffset: '3px',
                     }}
                   >
-                    by {XYZ_NOVEL.author}
+                    by {story.author}
                   </button>
-                  <span>·</span>
-                  <span>{chapter.publishedAt}</span>
+                  {chapter.publishedAt && (
+                    <>
+                      <span>·</span>
+                      <span>{chapter.publishedAt}</span>
+                    </>
+                  )}
                   <span>·</span>
                   <span>{stats.readMins} minute read</span>
                   <span>·</span>
@@ -582,114 +654,34 @@ export function PlainNovelReader({
                 Tap any passage to highlight or save your reading line
               </p>
 
-              <div className="ir-prose" style={{ fontSize: `${readSize}rem` }}>
-                {chapter.paragraphs.map((p, idx) => {
-                  if (p.type === 'break') {
-                    return (
-                      <div key={idx} className="ir-prose__scene-break" aria-hidden="true">
-                        ✦ ✦ ✦
-                      </div>
-                    );
-                  }
-
-                  const isHl = activeHighlights.has(idx);
-                  const isBm =
-                    activeBookmark?.chapter_id === chapter.id &&
-                    activeBookmark?.paragraph_idx === idx;
-                  const isSelected = selectedLineIdx === idx;
-                  const fullParaText = `${p.text || ''} ${p.thoughtTail || ''}`.trim();
-
-                  const lineCls = [
-                    'ir-prose-line ir-prose-line--interactive',
-                    isHl ? 'ir-prose-line--highlighted' : '',
-                    isBm ? 'ir-prose-line--bookmarked' : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ');
-
-                  const renderParagraphInner = () => {
-                    if (p.type === 'lyric') {
-                      return (
-                        <p className="ir-prose__lyric" style={{ marginBottom: 0 }}>
-                          {p.text}
-                        </p>
-                      );
-                    }
-                    if (p.type === 'opening') {
-                      return (
-                        <p className="ir-prose__opening" style={{ marginBottom: 0 }}>
-                          {renderWithHindiItalics(p.text)}
-                        </p>
-                      );
-                    }
-                    if (p.type === 'monologue') {
-                      return (
-                        <p className="ir-prose__monologue" style={{ marginBottom: 0 }}>
-                          {p.text}
-                        </p>
-                      );
-                    }
-                    return (
-                      <p style={{ marginBottom: 0 }}>
-                        {renderWithHindiItalics(p.text)}
-                        {p.thoughtTail && (
-                          <>
-                            {' '}
-                            <span className="ir-prose__thought">{p.thoughtTail}</span>
-                          </>
-                        )}
-                      </p>
-                    );
-                  };
-
-                  return (
-                    <div key={idx} style={{ marginBottom: '1.25em' }}>
-                      <div
-                        data-para-idx={idx}
-                        className={lineCls}
-                        onClick={() =>
-                          setSelectedLineIdx((curr) => (curr === idx ? null : idx))
-                        }
-                      >
-                        {renderParagraphInner()}
-                      </div>
-
-                      {isSelected && (
-                        <div className="ir-line-tools">
-                          <button
-                            type="button"
-                            onClick={() => handleToggleHighlight(idx, fullParaText)}
-                            className="ir-comment-action"
-                            style={{ color: isHl ? 'var(--gold)' : 'var(--ink)' }}
-                          >
-                            <Highlighter className="w-3.5 h-3.5" />
-                            <span>{isHl ? 'Remove highlight' : 'Highlight'}</span>
-                          </button>
-
-                          <span className="ir-sep" style={{ height: '0.9rem' }} aria-hidden="true" />
-
-                          <button
-                            type="button"
-                            onClick={() => handleSaveBookmark(idx)}
-                            className="ir-comment-action"
-                            style={{ color: isBm ? 'var(--oxblood)' : 'var(--ink)' }}
-                          >
-                            <Bookmark
-                              className="w-3.5 h-3.5"
-                              style={{ fill: isBm ? 'currentColor' : 'none' }}
-                            />
-                            <span>{isBm ? 'Saved till here' : 'Save till this line'}</span>
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+              {chapterLoading && !hasParagraphs ? (
+                <p
+                  className="py-12 text-center italic"
+                  style={{ color: 'var(--ink-muted)' }}
+                >
+                  Turning the page…
+                </p>
+              ) : (
+                <ChapterProseBody
+                  paragraphs={chapter.paragraphs}
+                  readSize={readSize}
+                  preserveVerseBreaks={isPoetry}
+                  interactive
+                  activeHighlights={activeHighlights}
+                  activeBookmark={activeBookmark}
+                  chapterId={chapter.id}
+                  selectedLineIdx={selectedLineIdx}
+                  onSelectLine={setSelectedLineIdx}
+                  onToggleHighlight={handleToggleHighlight}
+                  onSaveBookmark={handleSaveBookmark}
+                />
+              )}
 
               <p className="ir-drop-note">
-                End of Chapter {toRoman(chapter.number)}
-                {!nextChapter ? ' — The next chapter will be available shortly.' : ''}
+                End of {unitSingular} {toRoman(chapter.number)}
+                {!nextChapter && story.status === 'Ongoing'
+                  ? ` — The next ${unitSingular.toLowerCase()} will be available shortly.`
+                  : ''}
               </p>
 
               {chapter.authorNote && (
@@ -713,7 +705,7 @@ export function PlainNovelReader({
                   <span className="ir-t">
                     {prevChapter
                       ? `${toRoman(prevChapter.number)} — ${prevChapter.title}`
-                      : 'Beginning of the novel'}
+                      : `Beginning of the ${isPoetry ? 'collection' : 'work'}`}
                   </span>
                 </button>
                 <button
@@ -726,7 +718,9 @@ export function PlainNovelReader({
                   <span className="ir-t">
                     {nextChapter
                       ? `${toRoman(nextChapter.number)} — ${nextChapter.title}`
-                      : 'The next chapter will be available shortly.'}
+                      : story.status === 'Ongoing'
+                      ? `The next ${unitSingular.toLowerCase()} will be available shortly.`
+                      : 'Finis'}
                   </span>
                 </button>
               </nav>
@@ -734,10 +728,10 @@ export function PlainNovelReader({
               {/* Permanent Views, Likes & Comments */}
               <div id="chapter-engagement">
                 <ChapterEngagement
-                  key={`xyz-${chapter.id}`}
-                  storyId="xyz"
+                  key={`${story.id}-${chapter.id}`}
+                  storyId={story.id}
                   chapterId={chapter.id}
-                  chapterLabel={`Chapter ${toRoman(chapter.number)}`}
+                  chapterLabel={`${unitSingular} ${toRoman(chapter.number)}`}
                   user={user}
                   onRequireAuth={onOpenAuth}
                 />
@@ -745,10 +739,10 @@ export function PlainNovelReader({
             </article>
 
             {/* Sticky Right Chapter Rail */}
-            <aside className="ir-rail" aria-label="Chapters in this story">
-              <h2>{XYZ_NOVEL.title}</h2>
+            <aside className="ir-rail" aria-label="Contents">
+              <h2>{story.title}</h2>
               <ol>
-                {XYZ_NOVEL.chapters.map((ch, idx) => (
+                {chaptersList.map((ch, idx) => (
                   <li key={ch.id}>
                     <button
                       type="button"
@@ -762,8 +756,11 @@ export function PlainNovelReader({
                 ))}
               </ol>
               <p className="ir-progress-note">
-                Chapter {Number(chapter.number)} of {XYZ_NOVEL.chapters.length} · Published {chapter.publishedAt}.
-                {!nextChapter ? ' The next chapter will be available shortly.' : ''}
+                {unitSingular} {Number(chapter.number)} of {chaptersList.length}
+                {chapter.publishedAt ? ` · Published ${chapter.publishedAt}.` : '.'}
+                {!nextChapter && story.status === 'Ongoing'
+                  ? ` The next ${unitSingular.toLowerCase()} will be available shortly.`
+                  : ''}
               </p>
             </aside>
           </div>

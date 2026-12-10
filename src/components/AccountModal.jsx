@@ -13,6 +13,7 @@ export function AccountModal({
   open,
   onClose,
   user,
+  stories = [],
   onSignOut,
   onJumpToPassage,
   onOpenAdminPanel,
@@ -222,9 +223,10 @@ export function AccountModal({
               )}
               <AuthorDeskTab
                 user={user}
+                stories={stories}
                 onJumpToPassage={onJumpToPassage}
                 onCloseModal={onClose}
-                describeLocation={describeStoryChapter}
+                describeLocation={(sId, cId) => describeStoryChapter(sId, cId, stories)}
               />
             </div>
           ) : tab === 'profile' ? (
@@ -354,7 +356,8 @@ export function AccountModal({
                         {bookmarks.map((bm) => {
                           const { storyTitle, chLabel } = describeStoryChapter(
                             bm.story_id,
-                            bm.chapter_id
+                            bm.chapter_id,
+                            stories
                           );
                           return (
                             <li
@@ -416,7 +419,8 @@ export function AccountModal({
                         {highlights.map((hl) => {
                           const { storyTitle, chLabel } = describeStoryChapter(
                             hl.story_id,
-                            hl.chapter_id
+                            hl.chapter_id,
+                            stories
                           );
                           return (
                             <li

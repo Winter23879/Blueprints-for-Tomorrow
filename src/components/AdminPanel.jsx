@@ -21,7 +21,7 @@ import {
   Users,
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { XYZ_NOVEL } from '../data/xyzStory';
+import { AdminCmsEditor } from './AdminCmsEditor';
 import { INITIAL_CHAPTERS } from '../data/storyChapters';
 import { describeStoryChapter } from '../lib/storyLookup';
 import { copyTextToClipboard } from '../lib/share';
@@ -49,6 +49,9 @@ function formatShortDate(iso) {
 
 export function AdminPanel({
   user,
+  stories = [],
+  initialCmsTarget = null,
+  onCatalogChanged,
   onBackToLibrary,
   onOpenChapter,
   onOpenAuth,
@@ -58,7 +61,7 @@ export function AdminPanel({
 }) {
   const isAdmin = isAdminUser(user);
   const [refreshNonce, setRefreshNonce] = useState(0);
-  const [tab, setTab] = useState('comments'); // 'comments' | 'chapters' | 'readers' | 'subscribers'
+  const [tab, setTab] = useState(initialCmsTarget ? 'write' : 'comments'); // 'comments' | 'write' | 'chapters' | 'readers' | 'subscribers'
   const [storyFilter, setStoryFilter] = useState('all'); // 'all' | 'xyz' | 'blueprints'
   const [flaggedOnly, setFlaggedOnly] = useState(false);
   const [chapterSort, setChapterSort] = useState('views'); // 'views' | 'likes' | 'comments' | 'order'
@@ -126,7 +129,7 @@ export function AdminPanel({
       if (storyFilter !== 'all' && c.story_id !== storyFilter) return false;
       if (flaggedOnly && !isCommentFlagged(c.body)) return false;
       if (!q) return true;
-      const loc = describeStoryChapter(c.story_id, c.chapter_id);
+      const loc = describeStoryChapter(c.story_id, c.chapter_id, stories);
       return (
         (c.body || '').toLowerCase().includes(q) ||
         (c.author_name || '').toLowerCase().includes(q) ||
@@ -134,7 +137,7 @@ export function AdminPanel({
         loc.chLabel.toLowerCase().includes(q)
       );
     });
-  }, [state.comments, storyFilter, flaggedOnly, search]);
+  }, [state.comments, storyFilter, flaggedOnly, search, stories]);
 
   const allChapterRows = useMemo(() => {
     const statsLookup = {};
@@ -146,20 +149,22 @@ export function AdminPanel({
       };
     }
 
-    const xyzRows = XYZ_NOVEL.chapters.map((ch, idx) => {
-      const m = statsLookup[`xyz:${ch.id}`] || { views: 0, likes: 0, comments: 0 };
-      return {
-        key: `xyz:${ch.id}`,
-        storyId: 'xyz',
-        storyTitle: XYZ_NOVEL.title,
-        chapterId: ch.id,
-        chapterNumber: Number(ch.number),
-        orderIndex: idx,
-        title: ch.title,
-        publishedAt: ch.publishedAt || '',
-        ...m,
-      };
-    });
+    const cmsRows = stories.flatMap((story, sIdx) =>
+      (story.chapters || []).map((ch, idx) => {
+        const m = statsLookup[`${story.id}:${ch.id}`] || { views: 0, likes: 0, comments: 0 };
+        return {
+          key: `${story.id}:${ch.id}`,
+          storyId: story.id,
+          storyTitle: story.title,
+          chapterId: ch.id,
+          chapterNumber: Number(ch.chapterNumber || ch.number),
+          orderIndex: sIdx * 1000 + idx,
+          title: ch.title,
+          publishedAt: ch.publishedAt || '',
+          ...m,
+        };
+      })
+    );
 
     const bpRows = INITIAL_CHAPTERS.map((ch, idx) => {
       const m = statsLookup[`blueprints:${ch.id}`] || { views: 0, likes: 0, comments: 0 };
@@ -169,14 +174,14 @@ export function AdminPanel({
         storyTitle: 'Blueprints for Tomorrow',
         chapterId: ch.id,
         chapterNumber: Number(ch.number),
-        orderIndex: 1000 + idx,
+        orderIndex: 9000 + idx,
         title: ch.title,
         publishedAt: '',
         ...m,
       };
     });
 
-    const merged = [...xyzRows, ...bpRows].filter(
+    const merged = [...cmsRows, ...bpRows].filter(
       (row) => storyFilter === 'all' || row.storyId === storyFilter
     );
 
@@ -190,7 +195,7 @@ export function AdminPanel({
       merged.sort((a, b) => a.orderIndex - b.orderIndex);
     }
     return merged;
-  }, [state.chapterStats, storyFilter, chapterSort]);
+  }, [state.chapterStats, stories, storyFilter, chapterSort]);
 
   const maxChapterViews = useMemo(
     () => Math.max(1, ...allChapterRows.map((r) => r.views)),
@@ -292,9 +297,24 @@ export function AdminPanel({
     URL.revokeObjectURL(url);
   };
 
-  const xyzSummary = state.summary?.xyz || { views: 0, likes: 0, comments: 0 };
   const bpSummary = state.summary?.blueprints || { views: 0, likes: 0, comments: 0 };
   const combinedViews = Math.max(1, totals.views);
+  const storyOverviewList = [
+    ...stories.map((s) => ({
+      id: s.id,
+      title: s.title,
+      chaptersCount: (s.chapters || []).length,
+      unit: s.kind === 'poetry' ? 'poem' : 'chapter',
+      stats: state.summary?.[s.id] || { views: 0, likes: 0, comments: 0 },
+    })),
+    {
+      id: 'blueprints',
+      title: 'Blueprints for Tomorrow',
+      chaptersCount: INITIAL_CHAPTERS.length,
+      unit: 'chapter',
+      stats: bpSummary,
+    },
+  ];
 
   return (
     <div className="ir-page">
@@ -505,20 +525,7 @@ export function AdminPanel({
 
                     {/* Per-story Breakdown */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                      {[
-                        {
-                          id: 'xyz',
-                          title: XYZ_NOVEL.title,
-                          chaptersCount: XYZ_NOVEL.chapters.length,
-                          stats: xyzSummary,
-                        },
-                        {
-                          id: 'blueprints',
-                          title: 'Blueprints for Tomorrow',
-                          chaptersCount: INITIAL_CHAPTERS.length,
-                          stats: bpSummary,
-                        },
-                      ].map((book) => {
+                      {storyOverviewList.map((book) => {
                         const pct = Math.round((Number(book.stats.views || 0) / combinedViews) * 100);
                         return (
                           <div
@@ -534,7 +541,7 @@ export function AdminPanel({
                                 {book.title}
                               </h2>
                               <span className="ir-small-caps">
-                                {pluralize(book.chaptersCount, 'chapter')} · {pct}% traffic
+                                {pluralize(book.chaptersCount, book.unit)} · {pct}% traffic
                               </span>
                             </div>
                             <div className="mt-3 flex flex-wrap gap-5 ir-small-caps">
@@ -584,6 +591,7 @@ export function AdminPanel({
                       <div className="flex flex-wrap gap-5">
                         {[
                           { id: 'comments', label: `All Comments (${state.comments.length})` },
+                          { id: 'write', label: 'Write & Publish' },
                           { id: 'chapters', label: `Chapter Stats (${allChapterRows.length})` },
                           { id: 'readers', label: `Readers & Blocks (${state.profiles.length})` },
                           { id: 'subscribers', label: `Subscribers (${state.subscribers.length})` },
@@ -615,7 +623,7 @@ export function AdminPanel({
                         <div className="flex flex-wrap items-center gap-2 pb-2 sm:pb-0">
                           {[
                             { id: 'all', label: 'All' },
-                            { id: 'xyz', label: 'Cold Filter Coffee' },
+                            ...stories.map((s) => ({ id: s.id, label: s.title })),
                             { id: 'blueprints', label: 'Blueprints' },
                           ].map((f) => (
                             <button
@@ -635,6 +643,7 @@ export function AdminPanel({
                     </div>
 
                     {/* Search / Sub-controls */}
+                    {tab !== 'write' && (
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                       {tab !== 'chapters' ? (
                         <input
@@ -713,6 +722,19 @@ export function AdminPanel({
                         </div>
                       )}
                     </div>
+                    )}
+
+                    {/* TAB 0: WRITE & PUBLISH CMS */}
+                    {tab === 'write' && (
+                      <AdminCmsEditor
+                        initialTarget={initialCmsTarget}
+                        onCatalogChanged={() => {
+                          setRefreshNonce((n) => n + 1);
+                          if (onCatalogChanged) onCatalogChanged();
+                        }}
+                        onOpenChapter={onOpenChapter}
+                      />
+                    )}
 
                     {/* TAB 1: ALL COMMENTS (Clickable to jump right to that chapter) */}
                     {tab === 'comments' && (
@@ -726,7 +748,8 @@ export function AdminPanel({
                             {filteredComments.map((c) => {
                               const { storyTitle, chLabel } = describeStoryChapter(
                                 c.story_id,
-                                c.chapter_id
+                                c.chapter_id,
+                                stories
                               );
                               const flagged = isCommentFlagged(c.body);
                               const isBlocked = blockedMap.has(c.user_id);

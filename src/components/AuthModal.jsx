@@ -69,6 +69,14 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
         return;
       }
 
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        setTab('login');
+        setInfoMsg(
+          'This email is already registered and confirmed. Sign in with your password or use Email OTP.'
+        );
+        return;
+      }
+
       setOtpType('signup');
       setTab('verify-otp');
       setInfoMsg(
@@ -128,7 +136,14 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
       }
       onClose();
     } catch (err) {
-      setErrorMsg(err.message || 'Invalid or expired OTP code.');
+      const msg = err.message || 'Invalid or expired OTP code.';
+      if (otpType === 'signup' && /expired|invalid/i.test(msg)) {
+        setErrorMsg(
+          'Code expired or already used. If you already clicked the email link, go back and sign in with ID & Pass or Email OTP.'
+        );
+      } else {
+        setErrorMsg(msg);
+      }
     } finally {
       setLoading(false);
     }

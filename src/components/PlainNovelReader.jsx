@@ -178,16 +178,16 @@ export function PlainNovelReader({
     }
 
     const scrollKey = `inkwell_scroll_${story?.id || 'story'}_${chapter.id}`;
-    if (restoredChapterRef.current !== chapter.id) {
+    if (hasParagraphs && restoredChapterRef.current !== chapter.id) {
       restoredChapterRef.current = chapter.id;
       if (pendingScrollParaRef.current === null) {
         try {
           const savedY = Number(localStorage.getItem(scrollKey) || 0);
           requestAnimationFrame(() => {
-            window.scrollTo({ top: savedY > 40 ? savedY : 0, behavior: 'instant' });
+            window.scrollTo({ top: savedY > 40 ? savedY : 0, left: 0, behavior: 'instant' });
           });
         } catch {
-          window.scrollTo({ top: 0, behavior: 'instant' });
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         }
       }
     }
@@ -213,7 +213,15 @@ export function PlainNovelReader({
       window.removeEventListener('scroll', onScroll);
       if (saveTimer) clearTimeout(saveTimer);
     };
-  }, [view, story?.id, chapter.id]);
+  }, [view, story?.id, chapter.id, hasParagraphs]);
+
+  const navigateToChapter = (idx, e) => {
+    if (e?.currentTarget) e.currentTarget.blur();
+    setSelectedLineIdx(null);
+    setScrollPct(0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    onNavigateChapter(idx);
+  };
 
   const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
   const prevChapter = chapterIdx > 0 ? chaptersList[chapterIdx - 1] : null;
@@ -331,7 +339,7 @@ export function PlainNovelReader({
                 <ChapterSelect
                   chapters={chaptersList}
                   valueIdx={chapterIdx}
-                  onChange={onNavigateChapter}
+                  onChange={(idx) => navigateToChapter(idx)}
                   roman
                   compactMobile
                 />
@@ -456,8 +464,8 @@ export function PlainNovelReader({
                     <div className="mt-4 space-y-2">
                       <button
                         type="button"
-                        onClick={() =>
-                          bookmarkedChapter ? jumpToBookmark() : onNavigateChapter(chapterIdx)
+                        onClick={(e) =>
+                          bookmarkedChapter ? jumpToBookmark() : navigateToChapter(chapterIdx, e)
                         }
                         className="ir-btn ir-btn--solid w-full"
                       >
@@ -475,7 +483,7 @@ export function PlainNovelReader({
                       {chapterIdx > 0 && (
                         <button
                           type="button"
-                          onClick={() => onNavigateChapter(0)}
+                          onClick={(e) => navigateToChapter(0, e)}
                           className="ir-btn ir-btn--ghost ir-btn--sm w-full"
                         >
                           From {unitSingular} I
@@ -531,7 +539,7 @@ export function PlainNovelReader({
                           <li key={ch.id}>
                             <button
                               type="button"
-                              onClick={() => onNavigateChapter(idx)}
+                              onClick={(e) => navigateToChapter(idx, e)}
                               className={`ir-chapter-row ${
                                 isCurrent ? 'ir-chapter-row--current' : ''
                               }`}
@@ -588,7 +596,7 @@ export function PlainNovelReader({
         ) : (
           /* CHAPTER READING PAGE */
           <div className="ir-wrap ir-reader">
-            <article className="ir-chapter">
+            <article key={chapter.id} className="ir-chapter">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
@@ -647,7 +655,7 @@ export function PlainNovelReader({
                   <ChapterSelect
                     chapters={chaptersList}
                     valueIdx={chapterIdx}
-                    onChange={onNavigateChapter}
+                    onChange={(idx) => navigateToChapter(idx)}
                     roman
                     fullWidth
                     ariaLabel="Switch chapter on mobile"
@@ -670,7 +678,7 @@ export function PlainNovelReader({
                     {prevChapter && (
                       <button
                         type="button"
-                        onClick={() => onNavigateChapter(chapterIdx - 1)}
+                        onClick={(e) => navigateToChapter(chapterIdx - 1, e)}
                         className="ir-section-link"
                       >
                         ← Prev ({toRoman(prevChapter.number)})
@@ -679,7 +687,7 @@ export function PlainNovelReader({
                     {nextChapter && (
                       <button
                         type="button"
-                        onClick={() => onNavigateChapter(chapterIdx + 1)}
+                        onClick={(e) => navigateToChapter(chapterIdx + 1, e)}
                         className="ir-section-link"
                         style={{ color: 'var(--gold)' }}
                       >
@@ -800,7 +808,7 @@ export function PlainNovelReader({
                 <button
                   type="button"
                   disabled={!prevChapter}
-                  onClick={() => prevChapter && onNavigateChapter(chapterIdx - 1)}
+                  onClick={(e) => prevChapter && navigateToChapter(chapterIdx - 1, e)}
                 >
                   <span className="ir-dir">← Previous</span>
                   <span className="ir-t">
@@ -813,7 +821,7 @@ export function PlainNovelReader({
                   type="button"
                   className="ir-next"
                   disabled={!nextChapter}
-                  onClick={() => nextChapter && onNavigateChapter(chapterIdx + 1)}
+                  onClick={(e) => nextChapter && navigateToChapter(chapterIdx + 1, e)}
                 >
                   <span className="ir-dir">Next →</span>
                   <span className="ir-t">
@@ -859,7 +867,7 @@ export function PlainNovelReader({
                     <button
                       type="button"
                       aria-current={idx === chapterIdx ? 'true' : undefined}
-                      onClick={() => onNavigateChapter(idx)}
+                      onClick={(e) => navigateToChapter(idx, e)}
                     >
                       <span className="ir-n">{ch.number}</span>
                       <span>

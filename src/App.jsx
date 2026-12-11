@@ -554,7 +554,7 @@ export default function App() {
   );
 
   const openStoryChapter = useCallback(
-    (storyObj, idx = 0) => {
+    (storyObj, idx = 0, { preserveScroll = false } = {}) => {
       const list = storyObj?.chapters || [];
       const target = list[idx] || list[0];
       if (!storyObj || !target) return;
@@ -569,6 +569,18 @@ export default function App() {
         hash: `#/${prefix}/ch/${chNum}`,
       };
       saveProgress(progress);
+      if (!preserveScroll) {
+        try {
+          localStorage.removeItem(`inkwell_scroll_${storyObj.id}_${target.id}`);
+        } catch {
+          // ignore
+        }
+        setXyzScrollRequest(null);
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
       navigateHash(progress.hash);
     },
     [navigateHash]
@@ -591,6 +603,9 @@ export default function App() {
         hash: `#/blueprints-for-tomorrow/ch/${Number(target.number)}`,
       };
       saveProgress(progress);
+      if (!nextLineIdx) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
       navigateHash(progress.hash);
     },
     [chapters, navigateHash]
@@ -778,7 +793,7 @@ export default function App() {
         targetId: options.openNotes ? 'chapter-engagement' : null,
         nonce: Date.now(),
       });
-      openStoryChapter(targetStory, targetIdx);
+      openStoryChapter(targetStory, targetIdx, { preserveScroll: true });
     },
     [chapters, isAdmin, adminCmsStories, cmsStories, openStoryCover, openStoryChapter, openBlueprintsChapter]
   );

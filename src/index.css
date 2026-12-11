@@ -1126,6 +1126,7 @@
   max-width: var(--measure);
   margin-inline: auto;
   width: 100%;
+  overflow-anchor: none;
 }
 
 .ir-chapter-head {

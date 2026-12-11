@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   BookPlus,
+  ChevronLeft,
+  ChevronRight,
   Download,
   Eye,
   FilePlus,
@@ -59,6 +61,7 @@ export function AdminCmsEditor({
   });
 
   const [editorMode, setEditorMode] = useState('write'); // 'write' | 'preview'
+  const [railFilter, setRailFilter] = useState('all'); // 'all' | 'draft'
   const [chapterLoading, setChapterLoading] = useState(false);
   const [chapterForm, setChapterForm] = useState({
     id: '',
@@ -80,6 +83,7 @@ export function AdminCmsEditor({
 
   const textareaRef = useRef(null);
   const coverInputRef = useRef(null);
+  const editorSectionRef = useRef(null);
 
   const loadChapterIntoForm = async (story, chMeta) => {
     if (!story) return;
@@ -185,6 +189,36 @@ export function AdminCmsEditor({
     () => catalog.find((s) => s.id === selectedStoryId) || null,
     [catalog, selectedStoryId]
   );
+
+  const storyChapters = useMemo(() => (activeStory ? activeStory.chapters || [] : []), [activeStory]);
+  const railDraftCount = useMemo(
+    () => storyChapters.filter((c) => c.status && c.status !== 'published').length,
+    [storyChapters]
+  );
+  const visibleRailChapters = useMemo(
+    () =>
+      railFilter === 'draft'
+        ? storyChapters.filter((c) => c.status && c.status !== 'published')
+        : storyChapters,
+    [storyChapters, railFilter]
+  );
+  const currentChapterIdx = useMemo(
+    () => storyChapters.findIndex((c) => c.id === selectedChapterId),
+    [storyChapters, selectedChapterId]
+  );
+  const prevStoryChapter = currentChapterIdx > 0 ? storyChapters[currentChapterIdx - 1] : null;
+  const nextStoryChapter =
+    currentChapterIdx >= 0 && currentChapterIdx < storyChapters.length - 1
+      ? storyChapters[currentChapterIdx + 1]
+      : null;
+
+  const jumpToEditorChapter = (targetCh) => {
+    if (!activeStory || !targetCh) return;
+    loadChapterIntoForm(activeStory, targetCh);
+    requestAnimationFrame(() => {
+      editorSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
 
   const parsedParagraphs = useMemo(
     () => plainTextToParagraphs(chapterForm.bodyText, { useDropCap: chapterForm.useDropCap }),
@@ -754,7 +788,7 @@ export function AdminCmsEditor({
               padding: '0.9rem',
             }}
           >
-            <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center justify-between gap-2 mb-2.5">
               <span className="ir-small-caps">
                 {pluralize(activeStory.chapters.length, unitLabel)}
               </span>
@@ -769,13 +803,42 @@ export function AdminCmsEditor({
               </button>
             </div>
 
+            {railDraftCount > 0 && (
+              <div className="flex items-center gap-1.5 mb-2.5">
+                <button
+                  type="button"
+                  onClick={() => setRailFilter('all')}
+                  className={`ir-btn ir-btn--sm flex-1 ${
+                    railFilter === 'all' ? 'ir-btn--solid' : 'ir-btn--ghost'
+                  }`}
+                  style={{ padding: '0.28rem 0.45rem' }}
+                >
+                  All ({storyChapters.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRailFilter('draft')}
+                  className={`ir-btn ir-btn--sm flex-1 ${
+                    railFilter === 'draft' ? 'ir-btn--solid' : 'ir-btn--ghost'
+                  }`}
+                  style={{
+                    padding: '0.28rem 0.45rem',
+                    borderColor: railFilter === 'draft' ? 'var(--oxblood)' : undefined,
+                    color: railFilter !== 'draft' ? 'var(--oxblood)' : undefined,
+                  }}
+                >
+                  Drafts ({railDraftCount})
+                </button>
+              </div>
+            )}
+
             <div className="space-y-1.5 max-h-[460px] overflow-y-auto ir-thin-scroll pr-1">
-              {activeStory.chapters.length === 0 ? (
+              {visibleRailChapters.length === 0 ? (
                 <p style={{ color: 'var(--ink-muted)', fontStyle: 'italic', margin: 0 }}>
-                  No {unitLabel.toLowerCase()}s yet.
+                  No {unitLabel.toLowerCase()}s here.
                 </p>
               ) : (
-                activeStory.chapters.map((ch) => {
+                visibleRailChapters.map((ch) => {
                   const isActive = selectedChapterId === ch.id;
                   return (
                     <button
@@ -819,6 +882,7 @@ export function AdminCmsEditor({
 
           {/* Writing & Live Preview Surface */}
           <section
+            ref={editorSectionRef}
             style={{
               border: '1px solid var(--rule)',
               background: 'var(--paper-raised)',
@@ -850,7 +914,42 @@ export function AdminCmsEditor({
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {currentChapterIdx >= 0 && (
+                  <div className="flex items-center gap-1.5 mr-1">
+                    <button
+                      type="button"
+                      disabled={!prevStoryChapter || chapterLoading}
+                      onClick={() => jumpToEditorChapter(prevStoryChapter)}
+                      className="ir-icon-btn ir-icon-btn--bordered"
+                      style={{ opacity: prevStoryChapter ? 1 : 0.4 }}
+                      title={
+                        prevStoryChapter
+                          ? `Previous: ${prevStoryChapter.title}`
+                          : 'No previous chapter'
+                      }
+                      aria-label="Previous chapter"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                      <span>Prev</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!nextStoryChapter || chapterLoading}
+                      onClick={() => jumpToEditorChapter(nextStoryChapter)}
+                      className="ir-icon-btn ir-icon-btn--bordered"
+                      style={{ opacity: nextStoryChapter ? 1 : 0.4 }}
+                      title={
+                        nextStoryChapter ? `Next: ${nextStoryChapter.title}` : 'No next chapter'
+                      }
+                      aria-label="Next chapter"
+                    >
+                      <span>Next</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+
                 <span className="ir-small-caps">
                   Status:{' '}
                   <strong
@@ -1067,6 +1166,38 @@ export function AdminCmsEditor({
                         {chapterForm.authorNote}
                       </p>
                     </aside>
+                  )}
+
+                  {currentChapterIdx >= 0 && (
+                    <nav className="ir-chapter-nav" aria-label="Preview chapter navigation">
+                      <button
+                        type="button"
+                        disabled={!prevStoryChapter || chapterLoading}
+                        onClick={() => jumpToEditorChapter(prevStoryChapter)}
+                      >
+                        <span className="ir-dir">← Previous</span>
+                        <span className="ir-t">
+                          {prevStoryChapter
+                            ? `${toRoman(Number(prevStoryChapter.chapterNumber || prevStoryChapter.number))} — ${prevStoryChapter.title}`
+                            : `Beginning of the ${isPoetry ? 'collection' : 'work'}`}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        className="ir-next"
+                        disabled={!nextStoryChapter || chapterLoading}
+                        onClick={() => jumpToEditorChapter(nextStoryChapter)}
+                      >
+                        <span className="ir-dir">
+                          Next{nextStoryChapter?.status && nextStoryChapter.status !== 'published' ? ' (Draft)' : ''} →
+                        </span>
+                        <span className="ir-t">
+                          {nextStoryChapter
+                            ? `${toRoman(Number(nextStoryChapter.chapterNumber || nextStoryChapter.number))} — ${nextStoryChapter.title}`
+                            : `End of current ${unitLabel.toLowerCase()}s`}
+                        </span>
+                      </button>
+                    </nav>
                   )}
                 </div>
               </div>

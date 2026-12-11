@@ -642,6 +642,25 @@ export function PlainNovelReader({
                     Admin Draft Preview · Hidden from public readers
                   </span>
                   <div className="flex flex-wrap items-center gap-3">
+                    {prevChapter && (
+                      <button
+                        type="button"
+                        onClick={() => onNavigateChapter(chapterIdx - 1)}
+                        className="ir-section-link"
+                      >
+                        ← Prev ({toRoman(prevChapter.number)})
+                      </button>
+                    )}
+                    {nextChapter && (
+                      <button
+                        type="button"
+                        onClick={() => onNavigateChapter(chapterIdx + 1)}
+                        className="ir-section-link"
+                        style={{ color: 'var(--gold)' }}
+                      >
+                        Next ({toRoman(nextChapter.number)}) →
+                      </button>
+                    )}
                     {onEditInStudio && (
                       <button
                         type="button"

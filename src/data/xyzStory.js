@@ -2421,7 +2421,7 @@ export const XYZ_NOVEL = {
       title: 'Two Suitcases',
       publishedAt: '10 Dec 2026',
       authorNote:
-        'Chapter 30 of Cold Filter Coffee is up. Thank you for reading.',
+        'A quick note before Chapter 31 goes up: you might notice the narration shifting slightly from here onward—quieter sentences, less explaining around the edges, and a cleaner rhythm in the dialogue. Same story and same people, just told in a way that fits the next stretch of chapters better. Thank you for staying with Dev and Swapna this far—it’s only for the best.',
       paragraphs: [
         {
           type: 'opening',

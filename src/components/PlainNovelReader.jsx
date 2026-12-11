@@ -570,6 +570,17 @@ export function PlainNovelReader({
                       The next {unitSingular.toLowerCase()} will be available shortly.
                     </p>
                   )}
+
+                  {story.id === 'xyz' && (
+                    <aside className="ir-author-note" style={{ marginTop: '1.5rem' }}>
+                      <span className="ir-small-caps" style={{ color: 'var(--gold)' }}>
+                        Note to Readers
+                      </span>
+                      <p style={{ margin: '0.45rem 0 0', color: 'var(--ink-soft)', fontSize: '0.98rem' }}>
+                        Starting from Chapter 31 onward, the narration and prose style shift a little—quieter lines, less explaining over what the scene already shows, and cleaner dialogue rhythm. It is still the exact same story, and the change is only for the best.
+                      </p>
+                    </aside>
+                  )}
                 </div>
               </div>
             </div>

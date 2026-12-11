@@ -62,7 +62,7 @@ const THEME_KEY = 'ir-theme';
 
 const ROTATING_QUOTES = [
   {
-    text: '“Zindagi sirf apne liye bachane ka naam nahi hai — kabhi-kabhi kisi ek ko poori tarah thaam lena hi sabse bada dharm hota hai.”',
+    text: '“Agar woh iske ghar jaati hai, toh woh sirf palegi nahi. Jeena seekhegi.”',
     story: 'Cold Filter Coffee',
     chapterLabel: 'Chapter XXVIII · The Trust Office',
     storyId: 'xyz',
@@ -97,7 +97,7 @@ const ROTATING_QUOTES = [
     chapterIdx: 14,
   },
   {
-    text: '“Thoda waqt lagega, thodi padhai aur papers poore karne honge… par main tumhe apne ghar le jaunga. Pakka.”',
+    text: '“Thoda waqt lagega. Thodi padhai, thode papers. Par main tumhe apne ghar le jaunga. Pakka.”',
     story: 'Cold Filter Coffee',
     chapterLabel: 'Chapter XXVIII · The Trust Office',
     storyId: 'xyz',
@@ -1220,7 +1220,7 @@ export default function App() {
                   <p className="ir-feature__text">{featuredStory.synopsis}</p>
 
                   <blockquote className="ir-feature__quote">
-                    “Swapna ke paas is duniya mein koi nahi hai—aur mere paas ek chhat, ek steady naukri, aur itni himmat hai ki main uska bhavishya bana sakoon.”
+                    “Swapna ke paas koi nahi hai. Mere paas ek chhat hai, ek steady naukri hai, aur itni himmat hai ki main uska bhavishya bana sakoon.”
                     <cite>Chapter Twenty-Nine — Monday Night</cite>
                   </blockquote>
 

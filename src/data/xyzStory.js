@@ -1979,55 +1979,57 @@ export const XYZ_NOVEL = {
       paragraphs: [
         {
           type: 'opening',
-          text: 'Five weeks after that afternoon in Adyar, on a cool Friday night in early January, Ananya sat at her study table in the quiet PG room with half a mug of coffee gone cold beside her laptop.',
+          text: 'Five weeks after Adyar, on a Friday in early January, Ananya sat at the study table in her PG room with half a mug of coffee gone cold beside the laptop.',
         },
         {
-          text: 'For the first few weeks back in Bengaluru, ordinary days had felt slightly tilted. At work she smiled through sprint standups, pushed her PRs, and laughed at office jokes—only to feel a small, familiar drop in her stomach whenever her phone lit up. By January, though, the sharp sting had mostly dulled down into quiet acceptance.',
+          text: 'The first weeks back in Bengaluru had been tilted. She smiled through sprint standups, pushed her PRs, laughed at the jokes by the water cooler, and then felt the small drop in her stomach every time her phone lit up. By January the drop had mostly gone.',
         },
         {
-          text: 'When Dev’s name flashed across her screen at 8:40 PM, Ananya blinked once, her fingers hovering over the desk for half a second before she tapped accept.',
+          text: 'The screen said Dev. She let it ring twice before she picked up.',
         },
         {
-          text: '“Hi, Dev,” she said, keeping her tone light even with that thin layer of stiffness neither of them could quite pretend away. “Kaafi din ho gaye. Sab theek hai na?”',
+          text: '“Hi, Dev.” Her voice came out lighter than she expected. “Kaafi din ho gaye. Sab theek hai na?”',
         },
         {
-          text: '“Haan, sab theek hai,” Dev said, sounding steady though just as careful on his end. “Sorry bina bataye call kiya—kaafi din se soch raha tha ek baar baat kar loon. Pichhle mahine jab hum Adyar mein mile the, tumne itni honesty se apni baat rakhi… aur mujhe laga shayad main us din thoda zyada seedha ya cold lag gaya hunga. Uske liye genuinely sorry.”',
+          text: '“Haan, sab theek.” A pause on his end, the careful kind. “Sorry bina bataye call kiya. Kaafi din se soch raha tha—ek baar baat kar loon. Us din Adyar mein tumne itni seedhi baat rakhi, aur mujhe laga main thoda zyada cold lag gaya hoga. Uske liye sorry.”',
         },
         {
-          text: 'Ananya let out a small, breathy laugh, half nervous and half relieved. “Arey, nahi yaar. Tumne toh bilkul clear bola tha. Sach bolun toh shuru ke do-teen hafte thoda ajeeb laga tha, par ab sab normal hai. Seriously, guilty feel karne ki koi zaroorat nahi hai.”',
+          text: 'Ananya laughed, short and a little unsteady. “Arey, nahi yaar. Tumne bilkul clear bola tha. Shuru ke do-teen hafte thode ajeeb lage, par ab sab normal hai. Guilty feel karne ki koi zaroorat nahi.”',
         },
         {
-          text: '“Good to hear,” Dev said, some of the stiffness leaving his voice. “Bas main nahi chahta tha ki us ek shaam ki wajah se humare beech ajeeb si chuppi aa jaaye. Tumne Dadaji ke waqt aur usse pehle bhi bohot saath diya hai. Agar tumhe theek lage… toh I’d really like it if we stay close friends for life. Jaise pehle baat karte the, bina kisi pressure ke.”',
+          text: '“Good.” Something in his voice let go. “Bas main nahi chahta tha ki us ek shaam ki wajah se humare beech chuppi aa jaaye. Tumne Dadaji ke waqt, aur usse pehle bhi, bohot saath diya hai. Agar tumhe theek lage—I’d like us to stay close friends for life. Jaise pehle baat karte the. Bina kisi pressure ke.”',
         },
         {
-          text: 'Ananya leaned back in her chair, smiling softly as the last bit of awkwardness cleared out of the room. “Deal. Close friends for life—par agar kabhi phir dimaag kharab hua toh sabse pehle main hi tumhe sunaungi, yaad rakhna.”',
+          text: 'She leaned back in the chair and wiped the ring of coffee off the table with her thumb. “Deal. Close friends for life. Par agar kabhi phir dimaag kharab hua, toh sabse pehle main hi tumhe sunaungi. Yaad rakhna.”',
         },
         {
-          text: '“Done,” Dev smiled faintly. “Dost toh usi ke liye hote hain.”',
+          text: '“Done.” She could hear the smile in it. “Dost toh usi ke liye hote hain.”',
         },
         {
-          text: 'They talked for another ten minutes about Rakesh and work before hanging up—easy, unforced, and clean.',
-        },
-        { type: 'break' },
-        {
-          text: 'Across town in her new studio flat, Swetha had no idea that call had ever happened.',
+          text: 'They talked another ten minutes—Rakesh, a deploy that had broken her Tuesday, a colleague’s wedding Dev was avoiding—and when they hung up, it was easy, unforced, and clean.',
         },
         {
-          text: 'Three weeks earlier, she had switched jobs to join a fast-moving fintech team in Bengaluru—telling herself it was for better pay, though mostly she just wanted new walls and a clean reset. Her first week had been a blur of onboarding docs and product walkthroughs, plus one brief detour when Rohan, a sharp-dressed product analyst from the next pod, asked her out for coffee on Thursday evening.',
+          text: 'Across town, in her new studio flat, Swetha had no idea the call had happened.',
         },
         {
-          text: '“Coffee? Sure, agar neeche wale cafe mein bees minute ke liye ho toh,” Swetha had said with a breezy smile—before turning down his hint at a weekend dinner the next day. “Sorry Rohan, I’m really not looking to date anyone right now. Kaam aur apna headspace sambhalna hi kaafi hai.”',
+          text: 'Three weeks earlier she had switched jobs to join a fast-moving fintech team in Bengaluru—telling herself it was for better pay, though mostly she just wanted new walls and a clean reset.',
         },
         {
-          text: 'Rohan had taken it politely enough, leaving her to walk back to her studio alone that night.',
+          text: 'The first week was onboarding docs and product walkthroughs, and on Thursday Rohan, a sharp-dressed product analyst from the next pod, asked her to coffee.',
         },
         {
-          text: 'Sitting out on her tiny balcony with a mug of green tea, Swetha watched taillights crawl down the outer ring road and let out a tired breath.',
+          text: '“Coffee? Sure. Bees minute, neeche wale cafe mein,” she said. When he tried for dinner on Saturday she turned him down with a smile that was almost kind. “Sorry, Rohan. I’m not looking to date anyone right now. Kaam aur apna headspace—kaafi hai.”',
+        },
+        {
+          text: 'He took it well. She walked back to the flat alone anyway.',
+        },
+        {
+          text: 'That night she sat on her tiny balcony with a mug of green tea and watched the ORR taillights crawl past.',
           thoughtTail:
-            'Main nayi company mein kyun aayi—sirf kisi shadow se bhaagne ke liye? Ananya aur Dev shayad aaram se apni life figure out kar rahe honge, aur main yahan kisi side character ki tarah door se bhaag rahi hoon.',
+            'Main nayi company mein kyun aayi? Sirf kisi shadow se bhaagne ke liye? Dev aur Ananya shayad apni life figure out kar rahe honge, aur main yahan kisi side character ki tarah door se bhaag rahi hoon.',
         },
         {
-          text: 'Still convinced Dev and Ananya were together, Swetha kept her calls with Dev brief and polite, let her chats with Ananya fade to occasional forwards, and threw herself into sprint deadlines.',
+          text: 'After that she kept her calls with Dev short. She let the chats with Ananya fade into the occasional forwarded reel. She threw herself into sprint deadlines.',
         },
       ],
     },
@@ -2041,29 +2043,32 @@ export const XYZ_NOVEL = {
       paragraphs: [
         {
           type: 'opening',
-          text: 'By late January, the silence inside Ananya’s PG floor had been replaced by evening noise—mostly thanks to two new girls who had moved into the neighboring rooms: Neha, a fast-talking marketing executive who rarely came home without extra street chaat, and Kavya, a quiet graphic designer who drew short comic strips on her iPad during power cuts.',
+          text: 'By late January the silence on Ananya’s PG floor had been replaced by noise. Two new girls had moved into the neighbouring rooms: Neha, a fast-talking marketing executive who rarely came home without extra street chaat, and Kavya, a graphic designer who drew short comic strips on her iPad during power cuts.',
         },
         {
-          text: '“Ananya, chhod na ab woh purana mood,” Neha said one evening, sliding a paper plate of sev-puri onto Ananya’s desk while Kavya leaned against the doorway with two mugs of chai. “Ek ladke ne clarity de di, toh achha hi hua na? Kam se kam time waste nahi kiya. Chal kal Saturday hai—MG Road chalte hain.”',
+          text: '“Ananya, chhod na ab woh purana mood.” Neha slid a plate of sev-puri onto the desk and sat on the bed without being asked. “Ek ladke ne clarity de di, toh achha hi hua. Kam se kam time waste nahi kiya. Kal Saturday hai—MG Road chalte hain.”',
         },
         {
-          text: 'Kavya smiled over her mug. “Haan, aur agar Dev ke saath normal dosti bachi hai toh aur kya chahiye? Kam se kam koi drama nahi hai.”',
+          text: 'Kavya leaned in the doorway with two mugs of chai. “Aur Dev ke saath normal dosti bachi hai toh aur kya chahiye? Koi drama nahi.”',
         },
         {
-          text: 'Ananya smiled back, glad for friends who didn’t walk on eggshells around her. When she texted Dev once in a while about a weird frontend bug or a meme, the old ease had quietly come back.',
+          text: 'Ananya took the chai. She was glad of friends who didn’t tiptoe. She still texted Dev sometimes—a frontend bug that made no sense, a meme he’d like—and the old ease had come back without either of them naming it.',
         },
         { type: 'break' },
         {
-          text: 'Down in Chennai, Dev’s own weeks had settled into a steady groove.',
+          text: 'In Chennai, Dev’s weeks had found a groove.',
         },
         {
-          text: 'Harish Mama had started his warehouse coordinator job in Ambattur. For the first time in years, he woke up to a six-thirty alarm, packed his own steel tiffin box, and came home tired in the evenings without smelling of brandy or picking fights. On Sunday mornings, he actually sat at the dining table asking Dev practical questions about inventory spreadsheets and shift rosters—while Dadi ji watched from the kitchen doorway with a quiet, softened expression that hadn’t belonged in that house for a very long time.',
+          text: 'Harish Mama had started as warehouse coordinator in Ambattur. For the first time in years he woke to a six-thirty alarm, packed his own steel tiffin, and came home tired without smelling of brandy or picking fights. On Sunday mornings he sat at the dining table asking Dev actual questions about inventory spreadsheets and shift rosters, and Dadi ji watched from the kitchen doorway, her face softened in a way it had not in years.',
         },
         {
-          text: 'After Sunday lunch, Dev’s afternoons usually led back to Sneha Nilayam.',
+          text: 'After lunch, Dev usually went to Sneha Nilayam.',
         },
         {
-          text: 'He didn’t rush things with Swapna. Most Sundays he spent an hour on the verandah steps or near the banyan-tree bench—bringing a cloth bag of bananas, apples, and picture books for the kids, talking calmly with Lakshmi Amma, and letting Swapna chatter at her own speed. Some days she drew crooked houses with colored pencils; other days she asked why grown-ups drank bitter coffee without sugar. Week by week, without making any big promises, Dev kept showing up.',
+          text: 'He didn’t hurry it with Swapna. An hour on the verandah steps, or on the banyan bench if she was out there with her milk cup: a cloth bag of bananas, apples, and picture books for the kids, a calm word with Lakshmi Amma, and Swapna talking at whatever speed she liked. Some Sundays she drew crooked houses in coloured pencil. Some Sundays she asked why grown-ups drank bitter coffee without sugar.',
+        },
+        {
+          text: 'Week by week he kept showing up, and made no big promises.',
         },
       ],
     },
@@ -2077,118 +2082,121 @@ export const XYZ_NOVEL = {
       paragraphs: [
         {
           type: 'opening',
-          text: 'By late February, Chennai’s brief cool mornings had thinned into warm, bright afternoons, the sea breeze carrying dust and dry neem leaves down toward Perungudi while the banyan tree beside the coffee bunk threw wide patches of shade across the road.',
+          text: 'By late February the cool mornings had thinned out. The sea breeze came up from the coast carrying dust and dry neem leaves, and the banyan tree beside the coffee bunk threw a wide, shifting shade across the road.',
         },
         {
-          text: 'Dev’s Sundays had quietly arranged themselves around two stops. Mornings belonged to the old colony house, where Harish Mama was now three weeks into his Ambattur warehouse job—coming home with scuffed shoes and genuine pride when he talked about dispatch logs—and Dadi ji sat by the balcony with her tea, making sure Dev ate a proper lunch before heading back.',
+          text: 'Dev’s Sundays had arranged themselves around two stops. Mornings at the old colony house, where Harish Mama was three weeks into the Ambattur job and had begun to talk about dispatch logs the way other men talk about cricket, and Dadi ji made sure Dev ate a full lunch before he left. Afternoons at Sneha Nilayam, with a canvas bag of fruit and notebooks, and a glance at the banyan bench on the way in, in case Swapna was out there with her milk cup.',
         },
         {
-          text: 'From there, by mid-afternoon, he usually found himself walking down the lane toward Sneha Nilayam with a canvas bag of fruit, notebooks, and coloring sets, glancing toward the banyan bench on the off chance Swapna was sitting there with her milk cup.',
+          text: 'This Sunday the courtyard inside the green gate was empty of its usual noise. Four or five of the younger children sat on a mat in the shade, tracing letters on slates. Lakshmi Amma was by the front door on her low wooden stool, holding a folded warm cloth against her right knee.',
         },
         {
-          text: 'This Sunday, though, the courtyard inside the green gate felt quieter than usual.',
+          text: '“Amma, ghutne mein phir dard?” Dev set his bag down by the pillar. “Kal balm aur hot-water bag le aata hoon.”',
         },
         {
-          text: 'When Dev pushed the gate open around 3:30 PM, four or five younger children sat on a woven mat in the shade tracing letters on slates, while Lakshmi Amma sat on a low wooden stool by the front door, pressing a folded warm cloth against her right knee.',
+          text: '“Bahut meherbani, beta.” She looked up, and the lines around her eyes moved into something like a smile. “Mausam badalta hai na, toh jod bolne lagte hain. Baitho—Swapna andar apni drawing poori kar rahi hai.”',
         },
         {
-          text: 'Dev walked over and set his cloth bag down by the pillar. “Amma, aaj phir ghutne mein dard zyada hai kya? Kal aate waqt ek achha balm aur hot-water bag le aaunga.”',
+          text: 'Dev sat on the edge of the cement step with his forearms on his knees. Lakshmi Amma adjusted her pallu, slowly, the way she did everything now, and something he hadn’t thought about in years came up without warning.',
         },
         {
-          text: 'Lakshmi Amma looked up, the lines around her eyes softening into a tired smile. “Bahut meherbani, Dev. Bas mausam badalta hai na, toh jod dukhne lagte hain. Baitho—Swapna andar apni drawing poori kar rahi hai.”',
+          text: '“Amma.” He was looking at the tiles. “Meri maa ka naam bhi Sree Lakshmi tha.”',
         },
         {
-          text: 'Dev sat on the edge of the cement step, resting his forearms on his knees. Watching Lakshmi Amma adjust her cotton pallu slowly around her shoulder, something he hadn’t thought about in years rose quietly to the surface.',
+          text: 'Her hand stopped on her knee.',
         },
         {
-          text: '“Amma,” Dev said softly, looking down at the courtyard tiles, “meri maa ka naam bhi Sree Lakshmi tha. Jab main chhota tha aur woh thi, toh woh bhi aise hi sabki chhoti-chhoti baaton ka khayal rakhti thi—kisne khana khaya, kisko thand lag rahi hai, kiska chehra utra hua hai. Aapko yahan sabko sambhalte dekh kar ajeeb si shanti milti hai.”',
+          text: '“Jab main chhota tha, woh bhi aise hi sabki chhoti-chhoti cheezon ka khayal rakhti thi. Kisne khana khaya, kisko thand lag rahi hai, kiska chehra utra hua hai. Aapko yahan sabko sambhalte dekh ke ajeeb si shanti milti hai.”',
         },
         {
-          text: 'Lakshmi Amma’s hand went still on her knee for two quiet seconds as she looked at him—at the calm, unvarnished honesty in the way he said it, without trying to sound noble.',
-        },
-        {
-          text: '“Sree Lakshmi… kitna pyara naam hai,” she murmured gently. “Phir toh tum jaante hoge ki bachche ko sirf roti aur chhat nahi chahiye hoti, beta. Ek aisa kona chahiye hota hai jahan woh bina dare kuch bhi bol sake. Swapna ke saath bhi wahi hai. Baatein uske paas bohot hain, par bharosa woh jaldi kisi pe nahi karti.”',
+          text: 'She looked at her knee for a moment. Then: “Sree Lakshmi. Kitna pyara naam.” She smoothed the cloth over her knee. “Phir toh tum jaante hoge—bachche ko roti aur chhat kaafi nahi hoti. Ek kona chahiye, jahan woh bina dare kuch bhi bol sake. Swapna ke saath bhi wahi hai. Baatein uske paas bohot hain. Bharosa woh jaldi kisi pe nahi karti.”',
         },
         { type: 'break' },
         {
-          text: 'Right then, the wooden front door creaked open and Swapna stepped out onto the verandah clutching a sheet of drawing paper with both hands. One pigtail sat slightly crooked, and a smear of blue crayon had landed right above her left eyebrow.',
+          text: 'The front door creaked and Swapna came out holding a sheet of drawing paper in both hands, one pigtail crooked, a smear of blue crayon above her left eyebrow.',
         },
         {
-          text: '“Dev!” she announced, marching straight over and holding the sheet out under his nose. “Dekho, maine yeh ghar banaya hai. Ismein ek bada aangan hai, ek jhoola hai, aur bahar ek ped bhi hai jiske neeche coffee milti hai.”',
+          text: '“Dev!” She marched over and held the sheet under his nose. “Dekho, maine ghar banaya. Bada aangan, jhoola, aur bahar ek ped jiske neeche coffee milti hai.”',
         },
         {
-          text: 'Dev took the paper by the corners and studied the lopsided green roof and the tiny stick figures standing near the gate. “Bahut badhiya banaya hai, Swapna. Par yeh chhota sa aadmi kaun hai jo haath hila raha hai?”',
+          text: 'Dev took it by the corners. A lopsided green roof, stick figures near the gate. “Bahut badhiya. Par yeh chhota sa aadmi kaun hai jo haath hila raha hai?”',
         },
         {
-          text: '“Woh aap ho,” Swapna said at once, climbing onto the step beside him and swinging her legs. “Kyunki aap hamesha late aate ho aur bolte ho traffic tha.”',
+          text: '“Woh aap ho.” She climbed onto the step beside him and swung her legs. “Kyunki aap hamesha late aate ho aur bolte ho traffic tha.”',
         },
         {
-          text: 'Dev let out a quiet laugh, catching Lakshmi Amma’s amused smile from the doorway.',
+          text: 'Dev laughed. Lakshmi Amma was smiling from the doorway.',
         },
         {
-          text: '“Waise, Amma,” Dev asked lightly as he handed the sheet back so Swapna could trace the tree trunk with a yellow pencil, “Swapna ka birthday kab aata hai? Agle hafte sabke liye cake ya mithai le aata hoon.”',
+          text: '“Waise, Amma”—he handed the sheet back so Swapna could colour the trunk yellow—“Swapna ka birthday kab aata hai? Agle hafte cake ya mithai le aata hoon.”',
         },
         {
-          text: 'Lakshmi Amma’s smile faded by half a shade. She looked down at her hands in her lap before meeting Dev’s eyes. “Beta… Swapna ki asli janam-tithi kisi ko nahi pata. Chaar saal pehle jab woh yahan aayi thi, tab police aur child-welfare ke paper mein ek andaze ki tareekh likh di gayi thi. Tab se kabhi alag se uska birthday nahi manaya—bas tyohaar pe thoda meetha ban jaata hai.”',
+          text: 'The smile went out of Lakshmi Amma’s face by degrees. She looked down at her hands.',
         },
         {
-          text: 'Dev went quiet.',
+          text: '“Beta, Swapna ki asli janam-tithi kisi ko nahi pata. Chaar saal pehle jab woh yahan aayi, police aur child-welfare ke papers mein ek andaze ki tareekh likh di gayi. Tab se alag se uska birthday nahi manaya. Tyohaar pe thoda meetha ban jaata hai, bas.”',
         },
         {
-          text: 'He looked down at Swapna, humming softly to herself as she colored the tree trunk brown—and thought of four months back, when Swetha and Rakesh had turned up unannounced at his flat with one crooked candle stuck into a chocolate truffle cake because he hadn’t celebrated his own birthday in four years. A six-year-old growing up without ever having one day meant just for her sat heavy in his chest.',
+          text: 'Dev said nothing.',
         },
         {
-          text: '“Aisa kaise chalega?” Dev said softly, looking back up at Lakshmi Amma. “Agle Sunday ko—agar aapko theek lage—hum uska birthday rakhte hain. Ek cake, naye kapde, aur yahan ke sab bachchon ke saath chhoti si party. Kam se kam ek din toh aisa hona chahiye jo sirf uska ho.”',
+          text: 'Swapna was humming to herself, pressing the yellow pencil into the paper. Four months ago Swetha and Rakesh had turned up at his flat with a chocolate truffle cake and one crooked candle, because he hadn’t celebrated his own birthday in four years, and he had spent the whole evening telling them it was unnecessary. Six years old. Never once a day that was only hers.',
         },
         {
-          text: 'Lakshmi Amma looked at him for a long moment before nodding slowly, her eyes bright. “Tum sach mein dil ke bohot saaf ho, Dev. Agar tum chahte ho, toh agle Sunday dopahar ko kar lete hain. Bachche khush ho jaayenge.”',
+          text: '“Agle Sunday,” he said. “Agar aapko theek lage—hum uska birthday rakhte hain. Cake, naye kapde, yahan ke sab bachchon ke saath. Kam se kam ek din toh aisa hona chahiye jo sirf uska ho.”',
         },
         {
-          text: '“Done,” Dev smiled, nudging Swapna’s shoulder gently. “Sun rahi ho, Swapna? Agle Sunday ko tumhara birthday hai. Kaunsa cake chahiye—chocolate ya vanilla?”',
+          text: 'Lakshmi Amma looked at him for a while. “Tum sach mein dil ke bohot saaf ho, Dev. Agar tum chahte ho, toh agle Sunday dopahar kar lete hain. Bachche khush ho jaayenge.”',
         },
         {
-          text: 'Swapna’s yellow pencil stopped mid-stroke. Her dark eyes went wide for a second before breaking into a gap-toothed grin. “Chocolate! Aur upar cream bhi zyada honi chahiye! Kya main naya frock pehen sakti hoon?”',
+          text: '“Sun rahi ho, Swapna?” Dev nudged her shoulder. “Agle Sunday tumhara birthday hai. Chocolate ya vanilla?”',
         },
         {
-          text: '“Bilkul,” Dev said softly, resting his palm lightly on the top of her head. “Naya frock bhi aayega.”',
-        },
-        { type: 'break' },
-        {
-          text: 'Over the next six days, Dev found himself thinking about Sunday afternoon far more than he expected.',
+          text: 'The pencil stopped. Her eyes went wide, then the gap-toothed grin. “Chocolate! Aur upar cream zyada! Kya main naya frock pehen sakti hoon?”',
         },
         {
-          text: 'During lunch breaks from Vanguard Cloud, he slipped into a neighborhood shop and picked out a soft sky-blue cotton frock with tiny white stars, a pair of buckled sandals, and twelve small gift pouches of sketchbooks and crayons so none of the other kids at Sneha Nilayam would sit empty-handed. Even when he called Rakesh on Wednesday night to check how things were going at the logistics office, he found himself smiling as he described Swapna’s crayon drawing.',
-        },
-        {
-          text: '“Bhai, tu toh poora guardian ban gaya hai wahan,” Rakesh laughed over the line. “Par sach bolun toh achha lag raha hai. Dadaji ke baad se tu bohot chup ho gaya tha—kam se kam wahan jaake tera mann toh lagta hai.”',
-        },
-        {
-          text: '“Haan, shayad,” Dev said quietly, leaning against his balcony railing under the night breeze. “Chhoti-chhoti cheezein hain, Rakesh. Par jab kisi bachche ki aankhon mein pehli baar itni khushi dikhti hai na… toh lagta hai sab kuch khatam nahi hua hai.”',
+          text: '“Bilkul. Naya frock bhi aayega.”',
         },
         { type: 'break' },
         {
-          text: 'By Sunday afternoon, Sneha Nilayam’s courtyard looked brighter than it had in months.',
+          text: 'For the next six days he thought about it more than he expected to.',
         },
         {
-          text: 'Lakshmi Amma and two helpers had tied colorful paper buntings between the verandah pillars, and on a clean plastic table sat a round chocolate truffle cake with six small candles pressed into the icing. Swapna stood right beside the table in her new sky-blue frock, smoothing the skirt flat with both hands every ten seconds while watching the green iron gate.',
+          text: 'During lunch breaks he went to a shop near the office and picked out a sky-blue cotton frock with small white stars, a pair of buckled sandals, and thirteen little pouches of sketchbooks and crayons, one for every child at Sneha Nilayam, so that nobody would have to sit and watch.',
         },
         {
-          text: 'When Dev walked in at 3:15 PM carrying the cloth gift bags and a box of hot samosas for the staff, the whole courtyard broke into noise.',
+          text: 'On Wednesday night he called Rakesh.',
         },
         {
-          text: '“Dev aaya! Dev aaya!” Swapna shouted, hopping once in her new sandals before running straight to him.',
+          text: '“Bhai, tu toh poora guardian ban gaya hai wahan.” Rakesh laughed, then stopped laughing. “Par sach bolun toh achha lag raha hai. Dadaji ke baad se tu bahut chup ho gaya tha. Kam se kam wahan jaake tera mann lagta hai.”',
         },
         {
-          text: '“Happy Birthday, Swapna,” Dev smiled, crouching down to her height as he handed over the small wrapped box. “Pehle aankh band karke wish maango—phir candles blow karna.”',
+          text: '“Haan, shayad.” Dev leaned against the balcony railing. “Chhoti-chhoti cheezein hain. Par jab kisi bachche ki aankhon mein pehli baar itni khushi dikhti hai, toh lagta hai sab kuch khatam nahi hua.”',
+        },
+        { type: 'break' },
+        {
+          text: 'Sunday. Somebody had strung paper buntings between the verandah pillars, and on a plastic table sat a round chocolate truffle cake with six candles pushed into the icing. Swapna stood beside it in the new frock, flattening the skirt with both hands again and again, watching the gate.',
         },
         {
-          text: 'Swapna squeezed her eyes shut so tight her nose wrinkled, held her breath for three seconds, and blew hard—knocking out four candles on the first try and giggling as she puffed out the last two. The other children clapped loudly while Lakshmi Amma sliced the cake and Dev handed out gift pouches down the row.',
+          text: 'Dev came in with the gift bags and a box of hot samosas for the staff, and the courtyard came apart into noise.',
         },
         {
-          text: 'Swapna took the very first slice, took a careful bite that left a smudge of chocolate icing right on the tip of her nose, and carried her paper plate over to the cement step beside Dev—leaning her small shoulder quietly against his arm while watching her friends run across the yard.',
+          text: '“Dev aaya! Dev aaya!” She hopped once in the new sandals and ran at him.',
         },
         {
-          text: 'Dev looked down at the smudge of icing on her nose and the quiet, unbothered way she leaned into him—and for the first time since Ramana Dadaji’s verandah fell silent, going back to an empty flat didn’t feel quite so permanent anymore.',
+          text: '“Happy birthday, Swapna.” He crouched to her height and gave her the small wrapped box. “Pehle aankh band karke wish maango, phir candles.”',
+        },
+        {
+          text: 'She screwed her eyes shut hard enough to wrinkle her nose, held her breath, and blew—four candles out, a pause, then the last two with a giggle. The other children clapped. Lakshmi Amma cut the cake and Dev went down the row with the pouches.',
+        },
+        {
+          text: 'Swapna took her slice to the cement step and sat beside him, chocolate icing on the tip of her nose, watching her friends run across the yard.',
+        },
+        {
+          text: 'She leaned her shoulder against his arm and stayed there.',
+        },
+        {
+          text: 'Dev looked down at her. Since Dadaji’s verandah had gone silent, going home had always meant going back to an empty flat. It still did. It just didn’t feel permanent any more.',
         },
       ],
     },
@@ -2202,141 +2210,136 @@ export const XYZ_NOVEL = {
       paragraphs: [
         {
           type: 'opening',
-          text: 'March arrived in Chennai with a sudden, dry heat that cracked the red soil in the Sneha Nilayam courtyard and left the neem leaves coated in dust by noon.',
+          text: 'March came in dry. The red soil in the Sneha Nilayam courtyard cracked into plates, and by noon the neem leaves were grey with dust.',
         },
         {
-          text: 'For Dev, the two weeks after Swapna’s birthday had been the calmest stretch of his adult life. He had settled into an easy rhythm: stopping for five minutes under the banyan tree on weekday evenings while Swapna showed him her cursive handwriting notebooks, checking on Dadi ji on Sunday mornings and listening to Harish Mama talk proudly about his warehouse shift schedules, and spending Sunday afternoons on the Sneha Nilayam verandah helping the kids fold paper boats or work through basic sums.',
+          text: 'For Dev, the two weeks after the birthday were the calmest he had had as an adult. He had a rhythm now. Five minutes under the banyan on weekday evenings, while Swapna showed him her cursive practice and told him which letters she had got wrong. Sunday mornings at the colony house, Dadi ji’s lunch and Harish Mama’s warehouse stories. Sunday afternoons on the verandah with the kids, folding paper boats, checking sums.',
         },
         {
-          text: 'Then came the third Sunday of March. Dev pushed open the green iron gate at 3:15 PM and knew before he took three steps that something was wrong.',
+          text: 'Then the third Sunday of March. He pushed the green gate open and knew before he was three steps in.',
         },
         {
-          text: 'The courtyard was dead quiet. No one was chasing a rubber ball, and no one was drawing hopscotch squares with chalk. Near the verandah steps, three of the younger kids—Pranav, Divya, and eight-year-old Arjun—sat huddled together on a woven mat, whispering and glancing toward the closed wooden door of the office.',
+          text: 'Nobody was chasing a ball. Nobody had drawn hopscotch on the concrete. Pranav, Divya and Arjun were huddled on a woven mat near the verandah steps, whispering, all three of them looking at the closed wooden door of the office.',
         },
         {
-          text: 'Dev set his cloth bag of bananas and biscuits down and walked over. “Kya hua, Pranav? Aaj sab itne chup kyun baithe ho? Swapna kahan hai?”',
+          text: 'Dev put his bag of bananas and biscuits down. “Kya hua? Aaj sab chup kyun hain? Swapna kahan hai?”',
         },
         {
-          text: 'Arjun, the eldest of the boys, looked up with tight, worried eyes. “Dev anna… andar koi bade sir aur madam aaye hain morning se. Lakshmi Amma ko bol rahe hain ki yeh ghar ab band hone waala hai—aur hum sabko alag-alag jagah bhej denge.”',
+          text: 'Arjun looked up. He was eight, and trying to arrange his face the way he had seen adults do it. “Dev anna… andar subah se koi bade sir aur madam aaye hain. Lakshmi Amma ko bol rahe hain ki yeh ghar band hone waala hai. Hum sabko alag-alag jagah bhej denge.”',
         },
         {
-          text: 'Dev’s brow furrowed. “Band hone waala hai? Kisne kaha?”',
+          text: '“Band hone waala? Kisne kaha?”',
         },
         {
-          text: '“Maine khidki ke paas se suna,” Divya whispered, twisting the hem of her frock. “Woh bol rahe the Amma ab budhi ho gayi hain, aur trust ke paas paisa nahi bacha. Woh Swapna ko Kanchipuram ke kisi bade hostel mein bhejne ki baat kar rahe the—aur mujhe aur Pranav ko doosri side.”',
+          text: '“Maine khidki ke paas se suna,” Divya said, twisting the hem of her frock. “Woh bol rahe the ki Amma ab budhi ho gayi hain aur trust ke paas paisa nahi bacha. Swapna ko Kanchipuram ke kisi bade hostel mein bhejne ki baat kar rahe the. Mujhe aur Pranav ko doosri taraf.”',
         },
         {
-          text: 'Just then, Swapna stepped out from behind the kitchen pillar. Her usual grin was gone; her lower lip trembled slightly, though she was trying hard to keep her chin up in front of the younger kids. The moment she saw Dev, she walked straight over and caught the edge of his sleeve.',
+          text: 'Swapna came out from behind the kitchen pillar.',
         },
         {
-          text: '“Dev… main Kanchipuram nahi jaana chahti,” she said quietly, her voice thick with a fear she was trying not to let spill over. “Wahan banyan tree bhi nahi hoga, aur aap bhi nahi aaoge. Aap un logon se baat karo na—please?”',
+          text: 'Her grin was gone. Her lower lip had a tremor in it that she was working hard to press flat, and her chin was up, because the younger ones were watching. She walked straight to Dev and caught the edge of his sleeve.',
         },
         {
-          text: 'Dev looked down at her small fingers curled around his cuff, then toward the closed office door. His jaw set.',
+          text: '“Dev… main Kanchipuram nahi jaana chahti.” Her voice came out thin. “Wahan banyan tree bhi nahi hoga. Aur aap bhi nahi aaoge. Aap un logon se baat karo na. Please.”',
         },
         {
-          text: '“Tum log yahin baitho,” Dev said softly, resting a hand on Swapna’s shoulder for a second. “Main abhi baat karke aata hoon.”',
-        },
-        { type: 'break' },
-        {
-          text: 'Dev knocked once and pushed the wooden door open.',
-        },
-        {
-          text: 'Inside the cramped office, Lakshmi Amma sat slumped in a cane chair, looking worn out. Beside a steel almirah stood a stern, middle-aged trustee in a crisp white shirt—Mr. Narayanan, managing secretary of the trust that owned the building—flipping through property tax and inspection files alongside a social welfare coordinator, Mrs. Rekha.',
-        },
-        {
-          text: '“Excuse me,” Dev said evenly, stepping in and pulling the door halfway shut behind him so the kids wouldn’t hear. “Amma, bahar bachche keh rahe hain ki Sneha Nilayam band ho raha hai aur unhe alag-alag facilities mein shift kiya ja raha hai. Kya yeh sach hai?”',
-        },
-        {
-          text: 'Mr. Narayanan frowned, adjusting his gold-rimmed spectacles as he looked Dev up and down—taking in his casual cotton shirt, rolled sleeves, and unfamiliar face. “Aur aap kaun hain? Yeh trust ka internal administrative matter hai.”',
-        },
-        {
-          text: '“Mera naam Dev hai. Main pichhle char mahine se har hafte yahan aa raha hoon, aur in bachchon aur Lakshmi Amma ko achhi tarah jaanta hoon,” Dev replied calmly, not budging an inch. “Agar aap is ghar ko band kar rahe hain, toh kam se kam yeh samajhne ka haq toh banta hai ki in terah bachchon ka kya hoga.”',
-        },
-        {
-          text: 'Lakshmi Amma let out a heavy sigh, pressing her palm against her aching knee. “Dev beta… trust ke funds pichhle ek saal se dry ho gaye hain. Building ki roof leak ho rahi hai, municipal compliance notices aa rahe hain, aur mere ghutnon ki wajah se main ab akeli terah bachchon ki zimmedari nahi utha sakti. Narayanan sir keh rahe hain ki agle mahine tak sab bachchon ko district-level state homes mein transfer karna hi padega.”',
-        },
-        {
-          text: '“Exactly,” Narayanan said briskly, tapping the file on the desk. “Hum koi bachchon ko sadak par nahi chhod rahe, Mr. Dev. Proper government-registered shelters mein shift kar rahe hain—ladkon ko alag, chhoti bachchiyon ko alag. Emotional attachment se building ka rent aur medical bills nahi bharte.”',
-        },
-        {
-          text: '“Aur un bachchon ke dimaag par jo asar padega, uska hisaab kaun rakhega?” Dev kept his voice level, though it cut cleanly across the small room. “Swapna aur Divya char saal se ek hi chhat ke neeche behenon ki tarah reh rahi hain. Aap unhe alag-alag zilon mein bhej kar sirf apni file close kar rahe hain!”',
-        },
-        {
-          text: 'Narayanan’s jaw tightened. “Dekhiye young man, bahar se aakar Sunday ko biscuit baant dena bohot aasaan hota hai! Jab roz ka rashan, bijli ka bill, aur inspection officers ke sawal jhelne padte hain, tab samajh aata hai ki system kaise chalta hai. Agar aapko itni hi fikar hai, toh kya aap poora trust chala lenge?”',
-        },
-        {
-          text: 'For two seconds, the only sound in the room was the ceiling fan clicking overhead. Lakshmi Amma looked away, her eyes wet.',
-        },
-        {
-          text: 'Dev stood still, his gaze drifting to the window overlooking the courtyard where Swapna was sitting on the steps, waiting.',
-          thoughtTail:
-            'Zindagi sirf apne liye bachane ka naam nahi hai, Dev—kabhi-kabhi kisi ek ko poori tarah thaam lena hi sabse bada dharm hota hai.',
-        },
-        {
-          text: 'He looked back at Narayanan and Mrs. Rekha.',
-        },
-        {
-          text: '“Poora trust shayad main akela nahi chala sakta, Mr. Narayanan,” Dev said clearly. “Par main Swapna ko legally adopt karna chahta hoon. Apne ghar, apne naam, aur apni poori zimmedari par.”',
+          text: 'Dev looked at her fingers on his cuff, then at the office door. “Tum log yahin baitho. Main abhi aata hoon.”',
         },
         { type: 'break' },
         {
-          text: 'Nobody spoke for three full seconds.',
+          text: 'He knocked once and pushed the door open.',
         },
         {
-          text: 'Lakshmi Amma’s head snapped up. Mrs. Rekha blinked behind her glasses and set her pen down on the ledger, while Narayanan stared at Dev as if he had lost his mind.',
+          text: 'The office was small and hot. Lakshmi Amma sat in the cane chair with her legs stretched out, looking worn out. A man in a crisp white shirt stood by the steel almirah with a file open against his forearm—Mr. Narayanan, the trust’s managing secretary—and a woman in a plain cotton saree sat at the desk with a ledger and a pen, Mrs. Rekha, from the district social welfare office.',
         },
         {
-          text: '“Aap… kya keh rahe hain?” Narayanan stammered, his surprise hardening quickly into skepticism. “Mr. Dev, aap jaante bhi hain aap kya bol rahe hain? Aapki umar kya hai? Sattayis? Aur aap unmarried hain! Indian adoption guidelines aur CARA norms ke tahat ek single, unmarried male ko ek female child adopt karne ki permission milna kitna mushkil hota hai, iska andaaza bhi hai aapko?”',
+          text: '“Excuse me.” Dev stepped in and pulled the door half shut behind him. “Amma, bahar bachche keh rahe hain ki Sneha Nilayam band ho raha hai aur unhe alag-alag jagah bheja jaayega. Sach hai?”',
         },
         {
-          text: '“Mujhe rules ka har ek clause pata hai, sir,” Dev answered steadily, stepping closer to the desk. “CARA regulations ke under single male applicants allowed hain—bas court aur Child Welfare Committee ko financial stability, clean background, safe home environment, aur family support dikhana hota hai. Main ek senior cloud architect hoon, apna flat hai, steady income hai, aur ghar par meri grandmother aur uncle hain. Main koi impulse decision nahi le raha.”',
+          text: 'Narayanan looked up and took him in—cotton shirt, rolled sleeves, no file, no authority. “Aap kaun hain? Yeh trust ka internal matter hai.”',
         },
         {
-          text: '“Nahi, bilkul nahi!” Narayanan shook his head sharply, slapping his palm onto the file. “Hum kisi bhi unmarried ladke ko apni custody ki bachchi nahi de sakte! Kal ko society aur welfare board humse sawal karega ki bina kisi woman-headed household ke ek chhe saal ki ladki ko ek akele mard ke haath mein kaise de diya! Agar koi baat bigad gayi toh humara trust barbaad ho jayega!”',
+          text: '“Mera naam Dev hai. Main pichhle chaar mahine se har hafte yahan aata hoon. Main in bachchon ko aur Lakshmi Amma ko jaanta hoon.” He kept his voice even. “Agar aap ghar band kar rahe hain, toh yeh jaanne ka haq toh banta hai ki terah bachchon ka kya hoga.”',
         },
         {
-          text: '“Aap meri niyat par bina jaane ungli utha rahe hain,” Dev said, his voice dropping lower, heavy with quiet dignity. “Pichhle char mahine se Lakshmi Amma aur yeh poora mohalla dekh raha hai ki main kaun hoon. Main koi charity photo khinchwane nahi aata yahan. Agar aap sirf apne darr ki wajah se ek bachchi ko ek stable ghar aur education se mehroom rakhna chahte hain, toh main seedha Child Welfare Committee aur Family Court mein formal petition file karunga.”',
+          text: 'Lakshmi Amma sighed and pressed her palm against her knee. “Dev beta, trust ke funds pichhle saal se khatam hain. Chhat leak hoti hai. Municipal notices aa rahe hain. Aur mere ghutne… main akeli terah bachchon ki zimmedari nahi utha sakti. Narayanan sir keh rahe hain agle mahine tak sabko district homes mein transfer karna padega.”',
         },
         {
-          text: 'Mrs. Rekha, who had been watching Dev’s posture and Lakshmi Amma’s reaction in silence, finally raised a hand. “Ek minute, Narayanan sir. Awaaz neeche rakhiye—bahar bachche sun rahe hain.”',
+          text: '“Hum bachchon ko sadak par nahi chhod rahe,” Narayanan said, tapping the file. “Government-registered shelters hain. Ladke alag, ladkiyan alag. Proper arrangement. Emotional attachment se building ka rent nahi bharta aur medical bills nahi bharte.”',
         },
         {
-          text: 'She turned toward Lakshmi Amma. “Lakshmi Amma, aap is ladke ko pichhle char mahine se dekh rahi hain. Aapki sachchi rai kya hai?”',
+          text: '“Unke dimaag par jo asar padega, uska hisaab kaun rakhega?” Dev said. “Swapna aur Divya chaar saal se ek chhat ke neeche behenon ki tarah reh rahi hain. Aap unhe alag-alag zilon mein bhej ke apni file close kar rahe hain.”',
         },
         {
-          text: 'Lakshmi Amma wiped the corner of her eye with the edge of her saree and looked straight at Dev. “Rekha madam… maine pichhle bees saal mein hazaron donors dekhe hain jo aate hain, meethai baantte hain, aur phir kabhi mudkar nahi dekhte. Dev unmein se nahi hai. Yeh ladka khud apna parivaar kho kar aaya hai—isne Swapna ko kabhi daya ki nazar se nahi dekha, hamesha ek bade bhai ya baap ki tarah izzat aur sabr diya hai. Agar Swapna iske ghar jaati hai, toh woh sirf palegi nahi… woh jeena seekhegi.”',
+          text: 'Narayanan’s jaw tightened. “Dekhiye. Bahar se aakar Sunday ko biscuit baant dena bahut aasaan hota hai. Roz ka rashan, bijli ka bill, inspection officer ke sawaal—jab woh jhelne padte hain tab samajh aata hai system kaise chalta hai.” He shut the file. “Agar itni hi fikar hai, toh kya aap poora trust chala lenge?”',
         },
         {
-          text: 'Narayanan frowned, crossing his arms and pacing two steps toward the window. “Lakshmi Amma, aap emotional ho rahi hain. Court mein affidavit, home study, police verification, aur CWC clearance—yeh sab mahino nahi, saalon tak chalta hai! Tab tak bachchi kahan rahegi?”',
+          text: 'The ceiling fan clicked. Lakshmi Amma turned her face toward the window.',
         },
         {
-          text: '“Tab tak woh yahin safe rahegi—aur main har legal requirement, har background check, har home-study inspection face karne ke liye taiyar hoon,” Dev said firmly, holding Narayanan’s gaze. “Mujhe aapse koi shortcut nahi chahiye, sir. Bas itna waada chahiye ki jab tak mera formal application aur CWC review process chal raha hai, aap Swapna ko kisi doosre shehar ke facility mein transfer nahi karenge.”',
+          text: 'Dev looked past Narayanan, through the dusty glass, to the courtyard where Swapna was sitting on the bottom step with her sandals off, waiting.',
         },
         {
-          text: 'Narayanan stared at him for a long, tense moment. He knew that if he blocked a documented adoption petition out of personal prejudice, Mrs. Rekha’s report to the Child Welfare Committee wouldn’t look good for the trust.',
-        },
-        {
-          text: 'Letting out a long, reluctant breath, Narayanan uncrossed his arms and nodded once toward Mrs. Rekha. “Theek hai. Lekin ek shart par—aap agle pandrah din ke andar proper legal counsel ke through CARA aur CWC mein formal documentation initiate karenge. Jab tak committee aur court ka decision nahi aata, Swapna yahan se kahin transfer nahi hogi. Par yaad rakhiyega, Mr. Dev—yeh raasta jitna aasaan dikh raha hai, utna hai nahi.”',
-        },
-        {
-          text: '“Mujhe aasaan raaste ki aadat bhi nahi hai,” Dev replied quietly.',
+          text: '“Poora trust main akela nahi chala sakta,” he said. “Par main Swapna ko adopt karna chahta hoon. Legally. Apne ghar, apne naam, apni zimmedari par.”',
         },
         { type: 'break' },
         {
-          text: 'When Dev stepped back out onto the sunlit verandah ten minutes later, the tightness between his shoulders had finally eased.',
+          text: 'Nobody said anything.',
         },
         {
-          text: 'Swapna was still sitting on the bottom step, swinging her sandals nervously. The moment she saw him, she jumped up. “Kya hua, Dev? Kya mujhe Kanchipuram jaana padega?”',
+          text: 'Lakshmi Amma’s head came up. Mrs. Rekha set her pen down on the ledger, slowly, and looked at Dev as if he had said something in a language she was still translating. Narayanan stared.',
         },
         {
-          text: 'Dev crouched down in front of her, resting both hands lightly on her small shoulders with a steady smile.',
+          text: '“Aap… kya keh rahe hain?” His surprise turned to contempt. “Mr. Dev, aapko pata hai aap kya bol rahe hain? Aapki umar kya hai—sattais? Aur unmarried? CARA guidelines ke tahat ek single unmarried male ko ek female child adopt karne ki permission milna kitna mushkil hai, andaaza hai?”',
         },
         {
-          text: '“Nahi, Swapna,” Dev said softly. “Tum kahin nahi jaaogi. Thoda waqt lagega, thodi padhai aur papers poore karne honge… par main tumhe apne ghar le jaunga. Pakka.”',
+          text: '“Mujhe clauses pata hain, sir.” Dev stepped closer to the desk. “Court aur Child Welfare Committee ko financial stability chahiye, clean background, safe home, family support. Main senior cloud architect hoon. Apna flat hai, steady income hai, ghar par meri grandmother aur mera mama hain. Yeh impulse decision nahi hai.”',
         },
         {
-          text: 'Swapna didn’t understand courtrooms, affidavits, or CARA regulations—but looking into Dev’s eyes, she nodded once and threw both arms around his neck in a tight hug right there in the middle of the courtyard.',
+          text: '“Nahi. Bilkul nahi.” Narayanan put his palm flat on the file. “Hum kisi unmarried ladke ko apni custody ki bachchi nahi de sakte. Kal society poochhegi, welfare board poochhega—bina woman-headed household ke chhe saal ki ladki ek akele mard ke haath mein kaise di? Kuch bhi galat ho gaya toh trust khatam.”',
+        },
+        {
+          text: '“Aap meri niyat par bina jaane ungli utha rahe hain.” Dev’s voice had gone lower, which was worse than shouting. “Chaar mahine se Lakshmi Amma aur yeh poora mohalla dekh raha hai ki main kaun hoon. Main charity photo khinchwane nahi aata yahan. Aur agar aap sirf apne darr ki wajah se ek bachchi ko ek stable ghar se mehroom rakhenge, toh main Child Welfare Committee aur Family Court mein formal petition file karunga.”',
+        },
+        {
+          text: 'Mrs. Rekha raised a hand. “Ek minute, Narayanan sir. Awaaz neeche. Bahar bachche sun rahe hain.”',
+        },
+        {
+          text: 'She turned in her chair. “Lakshmi Amma, aap is ladke ko chaar mahine se dekh rahi hain. Aapki rai kya hai? Sachchi.”',
+        },
+        {
+          text: 'Lakshmi Amma wiped the corner of her eye with the edge of her saree. Then she looked directly at Dev, and her voice was steady.',
+        },
+        {
+          text: '“Rekha madam, maine bees saal mein hazaar donors dekhe hain. Woh aate hain, meethai baantte hain, photo khinchwate hain, aur phir kabhi mudkar nahi dekhte. Dev unmein se nahi hai.” She paused. “Yeh ladka khud apna parivaar kho kar aaya hai. Isne Swapna ko kabhi daya ki nazar se nahi dekha. Agar woh iske ghar jaati hai, toh woh sirf palegi nahi. Jeena seekhegi.”',
+        },
+        {
+          text: 'Narayanan crossed his arms and walked two steps toward the window. “Aap emotional ho rahi hain. Court mein affidavit, home study, police verification, CWC clearance—yeh saalon chalta hai, mahino mein nahi. Tab tak bachchi kahan rahegi?”',
+        },
+        {
+          text: '“Tab tak woh yahin rahegi. Safe.” Dev held his gaze. “Aur main har requirement face karunga. Har background check, har home-study visit. Mujhe aapse shortcut nahi chahiye, sir. Bas ek waada chahiye—jab tak mera application aur CWC review chal raha hai, aap Swapna ko kisi doosre shehar ke facility mein transfer nahi karenge.”',
+        },
+        {
+          text: 'Narayanan looked at him for a long moment. He knew how a documented adoption petition blocked out of personal prejudice would read in Mrs. Rekha’s report.',
+        },
+        {
+          text: 'He let out a breath and nodded, once, at Mrs. Rekha. “Theek hai. Ek shart par. Agle pandrah din ke andar proper legal counsel ke through CARA aur CWC mein formal documentation initiate karenge. Jab tak committee ka decision nahi aata, Swapna yahan se transfer nahi hogi.” He picked up his file. “Par yaad rakhiyega, Mr. Dev. Yeh raasta jitna aasaan dikh raha hai, utna hai nahi.”',
+        },
+        {
+          text: '“Mujhe aasaan raaste ki aadat bhi nahi hai,” Dev said.',
+        },
+        { type: 'break' },
+        {
+          text: 'Ten minutes later he came out onto the verandah. The tightness between his shoulders had loosened.',
+        },
+        {
+          text: 'Swapna was still on the bottom step, swinging her sandals by the straps. She saw him and stood up so fast she nearly fell. “Kya hua? Kya mujhe Kanchipuram jaana padega?”',
+        },
+        {
+          text: 'Dev crouched in front of her and put his hands on her shoulders. “Nahi. Tum kahin nahi jaaogi.” He said it slowly. “Thoda waqt lagega. Thodi padhai, thode papers. Par main tumhe apne ghar le jaunga. Pakka.”',
+        },
+        {
+          text: 'She didn’t understand courtrooms or affidavits or CARA. She nodded once, and then her arms were around his neck, and she was heavy and warm and smelled of crayons, and the whole courtyard was watching.',
         },
       ],
     },
@@ -2350,68 +2353,65 @@ export const XYZ_NOVEL = {
       paragraphs: [
         {
           type: 'opening',
-          text: 'Monday evening in the old colony house usually smelled of roasted cumin, simmering rasam, and the damp coolness rising off the watered pots in the courtyard. When Dev walked through the front door at 7:40 PM with a folder of printed checklists tucked under his arm alongside his usual cloth bag of fruit, the living room felt strangely still.',
+          text: 'Monday evenings at the colony house smelled of roasted cumin and rasam, and of the wet courtyard pots cooling the air. Dev came in with a folder of printed checklists under one arm and the usual cloth bag of fruit, and the living room was too still.',
         },
         {
-          text: 'Harish Mama had gotten back from his Ambattur warehouse shift barely half an hour earlier. He was sitting at the dining table in a clean cotton vest, rolling his shoulders while nursing a glass of buttermilk. Over by the balcony doorway, Dadi ji sat with a steel plate on her lap, stringing fresh jasmine buds onto a thin cotton thread.',
+          text: 'Harish Mama had got back from Ambattur half an hour earlier. He was at the dining table in his cotton vest, rolling one shoulder and nursing a glass of buttermilk. Dadi ji sat by the balcony doorway with a steel plate on her lap, stringing jasmine buds onto cotton thread.',
         },
         {
-          text: '“Aaj Monday ko kaise aa gaye, Dev?” Dadi ji asked gently, setting the plate aside and pushing her spectacles up her nose. “Office mein sab theek hai na? Tabiyat toh kharab nahi hai?”',
+          text: '“Aaj Monday ko kaise aa gaye, Dev?” She set the plate aside and pushed her spectacles up. “Office mein sab theek hai na? Tabiyat kharab nahi hai?”',
         },
         {
-          text: '“Sab bilkul theek hai, Dadi ji,” Dev said, setting the fruit bag on the sideboard and pulling out a wooden chair across from Harish Mama. He rested his hands on the table for a moment, glancing from his grandmother to his uncle. “Main aaj ek zaroori baat aap dono ko batane aaya hoon—isliye nahi ki permission maang raha hoon, balki isliye ki aap mere parivaar hain, aur aapko sabse pehle pata hona chahiye.”',
+          text: '“Sab theek hai, Dadi ji.” He put the fruit on the sideboard and pulled out the chair across from Harish Mama. “Main aaj ek baat batane aaya hoon. Permission maangne nahi—aap mere parivaar hain, aapko sabse pehle pata hona chahiye.”',
         },
         {
-          text: 'Harish set his glass down, his brow creasing. “Kya baat hai? Koi transfer ya onsite project mila hai kya?”',
+          text: 'Harish set his glass down. “Kya baat hai? Transfer mila? Onsite?”',
         },
         {
-          text: '“Nahi, Mama,” Dev said evenly. “Perungudi mein mere flat ke paas ek chhota sa children’s home hai—Sneha Nilayam. Pichhle char mahine se main wahan Sundays ko jaata raha hoon. Wahan ek chhe saal ki bachchi hai, Swapna. Trust ke funds khatam hone ki wajah se agle mahine woh log sabhi bachchon ko alag-alag state hostels mein bhejne waale hain.”',
+          text: '“Nahi.” Dev put both hands on the table. “Perungudi mein mere flat ke paas ek children’s home hai. Sneha Nilayam. Pichhle chaar mahine se main wahan Sundays ko jaata raha hoon. Wahan ek chhe saal ki bachchi hai. Swapna. Trust ke funds khatam ho gaye hain, aur agle mahine woh log sabhi bachchon ko alag-alag state homes mein bhej rahe hain.”',
         },
         {
-          text: 'Dev took a slow breath and met Dadi ji’s eyes. “Maine faisla kiya hai ki main Swapna ko legally adopt karunga.”',
+          text: 'He looked at Dadi ji. “Maine faisla kiya hai ki main usse legally adopt karunga.”',
         },
         {
-          text: 'For five full seconds, the only sound in the room was the wall clock ticking above the sideboard.',
+          text: 'The wall clock ticked above the sideboard. Dadi ji’s fingers had stopped on the jasmine thread. Harish Mama stared at him.',
         },
         {
-          text: 'Dadi ji’s fingers froze on the jasmine thread. Harish Mama stared across the table as if he wasn’t sure he had heard right.',
+          text: '“Adopt?” Dadi ji said. Not bitter. Just startled. “Dev, tum hosh mein ho? Tumhari umar sattais hai. Tumhari shaadi nahi hui, tumhari apni zindagi shuru bhi nahi hui—aur tum ek chhe saal ki ladki ko god lene ki baat kar rahe ho?”',
         },
         {
-          text: '“Adopt?” Dadi ji repeated, her voice rising—not with her old bitterness, just sudden, startled disbelief. “Dev, tum hosh mein toh ho? Tumhari umar abhi sattayis saal hai! Abhi tumhari khud ki shaadi nahi hui, apni zindagi abhi shuru hi hui hai—aur tum ek chhe saal ki ladki ko god lene ki baat kar rahe ho?!”',
+          text: '“Wahi toh main bhi kehne waala tha.” Harish leaned forward. “Dev, yeh khilauna nahi hai. Do din ki madad nahi hai. Kal jab tumhari shaadi hogi, kaun si ladki aur uska parivaar pehle se ek adopted bachchi ko accept karega? Aur society? Akela ladka, bina biwi ke, ek ladki ghar laa raha hai. Log ungli uthayenge, bhai.”',
         },
         {
-          text: '“Wahi toh main bhi kehne waala tha,” Harish jumped in, leaning forward with real worry creasing his forehead. “Dev, yeh koi khilauna ya do din ki madad nahi hai. Kal ko jab tumhari shaadi hogi, toh kaun si ladki aur uska parivaar ek pehle se adopted bachchi ko accept karega? Aur upar se society mein log kya-kya baatein banayenge—ek akela ladka, bina biwi ke, ek ladki ko ghar laa raha hai! Log seedha ungli uthayenge, bhai!”',
+          text: 'Dev let both of them finish. When he spoke, his voice was steady. “Mujhe har sawaal ka andaaza hai, Mama. Shaadi ki baat—maine soch liya hai. Agar meri zindagi mein kabhi koi aayega, woh wahi insaan hoga jo Swapna ko apna maan sake. Agar koi nahi aata, toh bhi mujhe afsos nahi hoga.”',
         },
         {
-          text: 'Dev let both of them finish without cutting in. When he spoke, his voice was quiet and steady.',
+          text: 'He turned the folder a quarter turn, then back. “Dadaji ke jaane ke baad main samajh gaya ki paise jama karke ek khali flat mein baithne se kisi ka bhala nahi hota. Swapna ke paas koi nahi hai. Mere paas ek chhat hai, ek steady naukri hai, aur itni himmat hai ki main uska bhavishya bana sakoon.”',
         },
         {
-          text: '“Mujhe har ek sawaal ka andaaza hai, Mama,” Dev said calmly. “Aur shaadi ki baat rahi—toh maine pehle hi soch liya hai ki agar meri zindagi mein kabhi koi aayega, toh woh wahi insaan hoga jo Swapna ko poori tarah apna maan sake. Agar koi nahi aata, tab bhi mujhe koi afsos nahi hai. Pichhle kuch mahino mein maine bohot kareeb se dekha hai ki zindagi kitni chhoti hoti hai. Dadaji ke jaane ke baad mujhe samajh aaya ki sirf paise jama karke aur ek khali flat mein baith kar main kisi ka bhala nahi kar raha. Swapna ke paas is duniya mein koi nahi hai—aur mere paas ek chhat, ek steady naukri, aur itni himmat hai ki main uska bhavishya bana sakoon.”',
+          text: 'Dadi ji looked down at her lap.',
         },
         {
-          text: 'Dadi ji looked down at her lap, letting his words settle. For years, she had watched Dev swallow slights without answering back, clear debts nobody thanked him for, and shoulder bills twice his age. Sitting across from her now, he wasn’t asking anyone to feel sorry for him—he had simply made up his mind.',
+          text: 'She had watched him for years swallow slights without answering and clear debts nobody thanked him for. He carried bills that belonged to other people. He was not asking her to feel sorry for him. He had already decided, and he was telling them because he wanted them inside it, not outside.',
         },
         {
-          text: 'Harish Mama looked at his nephew for a long moment, then exhaled heavily and rubbed the back of his neck. Instead of arguing further, he glanced over at Dadi ji.',
+          text: 'Harish Mama rubbed the back of his neck and looked over at his mother. “Amma… sach bolun toh is ladke ne aaj tak koi faisla bina soche nahi liya. Jab main apne pairon par khada nahi tha, isne hum sabko sambhala. Agar aaj yeh ek anaath bachchi ko zindagi dena chahta hai, toh hum kaun hote hain rasta rokne waale? Society toh tab bhi bolti thi jab main bekaar baitha tha. Unke dar se hum achha kaam thodi chhodenge.”',
         },
         {
-          text: '“Amma… sach bolun toh Dev ne aaj tak koi bhi faisla bina soche-samjhe nahi liya hai,” Harish said quietly. “Jab main khud apne pairon par khada nahi tha, tab bhi is ladke ne hum sabko sambhala. Agar aaj yeh ek anaath bachchi ko zindagi dena chahta hai, toh hum kaun hote hain iska rasta rokne waale? Society toh tab bhi bolti thi jab main bekaar baitha tha—unke dar se hum achha kaam toh nahi chhod sakte.”',
+          text: 'Dadi ji looked up. She reached across the corner of the table and put her hand over Dev’s wrist.',
         },
         {
-          text: 'Dadi ji looked up slowly, her eyes shining behind her spectacles. She reached across the corner of the table and rested her hand briefly over Dev’s wrist.',
-        },
-        {
-          text: '“Ek baar us bachchi ko yahan leke aana, Dev,” Dadi ji murmured softly. “Aur jab bhi court ya committee waale parivaar ke baare mein poochein, toh hum dono tumhare saath khade milenge.”',
+          text: '“Ek baar us bachchi ko yahan leke aana,” she said. “Aur jab court ya committee waale parivaar ke baare mein poochhein, toh hum dono tumhare saath khade milenge.”',
         },
         { type: 'break' },
         {
-          text: 'Later that night, back in his OMR flat, Dev called Rakesh.',
+          text: 'Later that night, in his OMR flat, Dev called Rakesh. He had barely started explaining what happened at Sneha Nilayam when Rakesh cut across him.',
         },
         {
-          text: 'Before Dev had even finished explaining what happened at Sneha Nilayam, Rakesh cut him off with a loud, fierce promise. “Bhai, tu ek kadam aage badha hai toh peeche mat hatna! Main kal hi manager se leave apply karke Friday raat tak Chennai aa raha hoon. Paperwork, home-study prep, lawyer dhoondhna—sab milke karenge. Tu akela nahi hai, samjha?”',
+          text: '“Bhai, ek kadam aage badha hai toh peeche mat hatna.” Something clattered in the background—a chair, probably. “Main kal manager se leave apply karta hoon. Friday raat tak Chennai. Lawyer, paperwork, home-study prep—sab milke karenge. Tu akela nahi hai.”',
         },
         {
-          text: 'True to his word, by Saturday morning Rakesh was sitting on Dev’s living-room sofa with three yellow legal pads, a fresh pot of filter coffee, and a list of family-law contacts—ready to chase down every single form beside him.',
+          text: 'By Saturday morning Rakesh was on Dev’s sofa with three yellow legal pads, a fresh pot of filter coffee, and a list of family-law contacts.',
         },
       ],
     },
@@ -2425,73 +2425,83 @@ export const XYZ_NOVEL = {
       paragraphs: [
         {
           type: 'opening',
-          text: 'In Bengaluru, the late-March afternoon sun slanted through the glass windows of Swetha’s fintech office, throwing long bars of light across her desk as she stared at an unread message on her phone.',
+          text: 'In Bengaluru the late-March sun came through the glass windows of Swetha’s fintech office in long bars and lay across her desk, and she sat looking at a message she had already read four times.',
         },
         {
-          text: 'It was from Rakesh, dropped twenty minutes earlier into their old college group chat—the one Swetha had barely opened in months: “Guys, keep Dev in your prayers for the next few months. He’s initiated formal legal proceedings to adopt a six-year-old girl from an orphanage near his flat in Chennai. Massive step, massive paperwork ahead.”',
+          text: 'It was from Rakesh, in the old college group she barely opened any more. “Guys, keep Dev in your prayers for the next few months. He’s initiated formal legal proceedings to adopt a six-year-old girl from an orphanage near his flat in Chennai. Massive step, massive paperwork ahead.”',
         },
         {
-          text: 'Swetha read those three lines four times before her fingers went cold against the edge of her desk.',
+          text: 'Adopt. A six-year-old. Alone.',
         },
         {
-          text: 'Adopt? A six-year-old girl? Alone?',
-          thoughtTail:
-            'Agar Dev aur Ananya saath hain—agar woh dono November ke baad se ek relationship mein hain—toh Dev akela adoption kyun start karega? Rakesh ne Ananya ka naam tak kyun nahi liya?',
+          text: 'If Dev and Ananya had been together since November—as she had assumed—then why was he doing this by himself? Why hadn’t Rakesh mentioned Ananya at all?',
         },
         {
-          text: 'At 6:45 PM, without going back to her studio flat first, Swetha flagged down an auto straight to Ananya’s old PG lane in Koramangala. Her heart thudded uncomfortably against her ribs as she climbed the stairs and knocked on Ananya’s door.',
+          text: 'She flagged an auto to Koramangala without going back to her flat first. She held the seat’s cracked vinyl with both hands the whole way.',
         },
         {
-          text: 'Ananya opened it in a cotton kurti, holding a mug of chai, and froze for half a second when she saw who it was. “Swetha? Tu… achanak yahan?”',
+          text: 'Ananya opened the door in a cotton kurti with a mug of chai in her hand, and her face did something complicated and then settled. “Swetha? Tu… achanak yahan?”',
         },
         {
-          text: '“Ananya, ek minute andar aa sakti hoon?” Swetha asked, her voice tight.',
+          text: '“Ek minute andar aa sakti hoon?”',
         },
         {
-          text: 'Inside, Ananya shut the door and turned around, sensing right away that something was wrong. Before she could even pull out a chair, Swetha blurted it out.',
+          text: 'Inside, Ananya shut the door and turned around. She had always been quick about people; she could tell from the doorway that this was not a social call. She was still pulling out a chair when Swetha said it.',
         },
         {
-          text: '“Maine abhi Rakesh ka message dekha,” Swetha said quickly, her voice shaking a little. “Dev ek chhe saal ki bachchi ko adopt kar raha hai? Ananya… tum dono ke beech kya chal raha hai? Jab tum us shaadi ke baad Chennai se waapas aayi thi, mujhe laga tum dono ne relationship shuru kar liya hai, isliye main khud beech se hat gayi thi taaki tumhe space mile—par ab Dev akela adoption kyun kar raha hai?”',
+          text: '“Maine abhi Rakesh ka message dekha. Dev ek chhe saal ki bachchi ko adopt kar raha hai.” She heard her own voice going too fast. “Ananya, tum dono ke beech kya chal raha hai? Jab tum us shaadi ke baad Chennai se waapas aayi thi, mujhe laga tum dono saath ho. Isliye main khud hat gayi—tumhe space dene ke liye. Par ab woh akela adoption kyun kar raha hai?”',
         },
         {
-          text: 'Ananya stood completely still for two seconds as four months of missing pieces snapped into place. Swetha’s sudden move out of the PG, the clipped replies, the job switch—everything suddenly made painful sense.',
+          text: 'Ananya stood very still.',
         },
         {
-          text: 'Ananya let out a dry, quiet breath and shook her head. “Swetha… Dev aur mere beech kabhi koi relationship shuru hi nahi hua.”',
+          text: 'Four months rearranged themselves. There was Swetha’s sudden move out of the PG, and the short replies. The new job in a new city, explained as a pay rise and never mentioned again.',
         },
         {
-          text: 'Swetha’s breath caught. “Kya?”',
+          text: '“Swetha.” Ananya sat down on the edge of the bed. “Dev aur mere beech kabhi kuch shuru nahi hua.”',
         },
         {
-          text: '“Us din Adyar mein maine Dev ko apni feelings bata di thi,” Ananya said calmly, sitting down on the edge of her bed with no bitterness left in her voice. “Aur Dev ne bohot izzat aur honesty se mana kar diya. Usne kaha uska dil abhi kisi relationship ke liye taiyar nahi hai, aur woh mere saath jhoota waada nahi kar sakta. Main us din thodi toot zaroor gayi thi, isliye chup thi—aur phir jab tu bina kuch pooche usi raat PG chhod kar chali gayi, toh main bilkul akeli pad gayi thi. Ek mahine baad Dev ne khud call karke sorry bola aur hum ab bas achhe dost hain.”',
+          text: '“Kya?”',
         },
         {
-          text: 'Swetha sat down on the desk chair without being asked. She had not simply guessed wrong. She had walked out on her closest friend in the worst month of her life because she could not stand to ask a straight question, and she had pulled away from Dev right when he was carrying the heaviest weight of his life.',
+          text: '“Us din Adyar mein maine usse apni feelings bata di thi.” She said it evenly, no bitterness left in it. “Usne mana kar diya. Bohot izzat se. Bola uska dil abhi kisi relationship ke liye taiyar nahi hai aur woh mujhse jhoota waada nahi kar sakta.” She turned the mug in her hands. “Main us din tooti thi. Isliye chup thi. Aur phir usi raat tu bina kuch poochhe PG chhod ke chali gayi, aur main bilkul akeli reh gayi. Ek mahine baad Dev ne khud call kiya, sorry bola, aur ab hum dost hain. Bas.”',
         },
         {
-          text: '“I’m so sorry, Ananya,” Swetha whispered, her voice cracking. “Main itni badi bewakoof thi… maine ek baar bhi tujhse seedha poochha nahi, bas apne dimaag mein kahani banakar bhag gayi. Mujhe maaf kar de, please.”',
+          text: 'Swetha sat down on the desk chair without being asked.',
         },
         {
-          text: 'Ananya came over and pulled her into a hug, patting her back gently until Swetha’s breathing steadied. “Chhod ab, Swetha. Jo ho gaya so ho gaya. Par ab Dev ko sach mein kisi aise insaan ki zaroorat hai jo uske saath khada rahe. Yeh single-male adoption case bilkul aasaan nahi hone waala.”',
+          text: 'She had not simply guessed wrong. She had walked out on her closest friend in the worst month of her life because she could not stand to ask a straight question, and she had done it while Dev was carrying his grandfather’s death and a flat that had nobody in it.',
         },
         {
-          text: 'Swetha wiped her face with the back of her hand and stood up.',
+          text: '“I’m sorry.” Her voice broke in the middle of it. “Ananya, main kitni badi bewakoof thi. Maine ek baar bhi tujhse seedha nahi poochha. Bas apne dimaag mein kahani bana li aur bhaag gayi. Mujhe maaf kar de. Please.”',
+        },
+        {
+          text: 'Ananya got up and put her arms around her, and patted her back the way you do with someone who is crying too hard to be talked to, and waited.',
+        },
+        {
+          text: '“Chhod ab.” She stepped back. “Jo ho gaya so ho gaya. Par sun—ab Dev ko sach mein kisi aise insaan ki zaroorat hai jo uske saath khada rahe. Single male, unmarried, adopting a girl. Yeh case aasaan nahi hai.”',
+        },
+        {
+          text: 'Swetha wiped her face with the back of her hand. “Pata hai.”',
         },
         { type: 'break' },
         {
-          text: 'Three days later, Swetha walked into her manager’s cabin in Bengaluru and placed her resignation letter on the desk—giving up her joining bonus and buying out her notice period without looking back.',
+          text: 'Three days later she put her resignation on her manager’s desk and gave up the joining bonus without asking anyone’s advice. Buying out the notice period cost her most of what she had saved since November.',
         },
         {
-          text: 'By the following Tuesday morning, she stepped off the early train at Chennai Central with two large suitcases and took an auto straight toward OMR. When Dev opened his apartment door at 8:30 AM and stared blankly at Swetha standing in the hallway beside her luggage, she didn’t wait for him to ask.',
+          text: 'On Tuesday morning she stepped off the early train at Chennai Central with two large suitcases, took an auto to OMR, and climbed the stairs to Dev’s floor before she had time to rehearse anything.',
         },
         {
-          text: '“Pehle meri baat sun lo,” Swetha said quickly, holding tightly onto the handle of her bag. “Mujhe pata hai pichhle kuch mahino mein maine bina wajah doori bana li thi, aur uske liye main dil se sorry hoon, Dev. Par ab main kahin nahi jaa rahi—maine job chhod di hai aur Chennai shift ho gayi hoon. Tum akela yeh court aur adoption ki ladaai nahi ladoge.”',
+          text: 'He opened the door and stood there, holding a towel, saying nothing.',
         },
         {
-          text: 'Dev stared at her in quiet shock for a long moment before letting out a slow, grateful breath.',
+          text: '“Pehle meri baat sun le.” She had both hands on the bag handle. “Mujhe pata hai pichhle kuch mahino mein maine bina wajah doori bana li. Uske liye main dil se sorry hoon. Par ab main kahin nahi jaa rahi. Maine job chhod di hai. Chennai shift ho gayi hoon. Tum akela yeh court aur adoption ki ladaai nahi ladoge.”',
         },
         {
-          text: 'Swetha still felt small inside—convinced she had lost every right to speak about her own feelings after running away for months. Even so, as she rolled her suitcase into the hallway, one thing was clear: whatever fight lay ahead for Dev and Swapna, she wasn’t going anywhere.',
+          text: 'Dev looked at her for a long moment. Then he let out a slow, grateful breath, stepped back, and held the door.',
+        },
+        {
+          text: 'She still felt small inside. Some part of her was fairly sure she had lost the right to have opinions about her own life, let alone his. But she rolled the first suitcase into the hallway, and then the second. Whatever fight lay ahead for Dev and Swapna, she was not going anywhere.',
         },
       ],
     },

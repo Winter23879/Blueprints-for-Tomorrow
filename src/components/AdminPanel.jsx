@@ -405,7 +405,7 @@ export function AdminPanel({
                 onClick={onOpenAccount}
                 className="ir-icon-btn ir-icon-btn--bordered"
               >
-                <span className="max-w-[90px] truncate">
+                <span className="max-w-[56px] sm:max-w-[90px] truncate">
                   {user?.user_metadata?.pen_name || user?.email?.split('@')[0]}
                 </span>
               </button>
@@ -1180,7 +1180,7 @@ export function AdminPanel({
                                 }}
                                 className="flex flex-wrap items-center justify-between gap-3"
                               >
-                                <span style={{ color: 'var(--ink)', fontSize: '1rem' }}>
+                                <span className="break-all" style={{ color: 'var(--ink)', fontSize: '1rem' }}>
                                   {sub.email}
                                 </span>
                                 <span className="ir-small-caps">

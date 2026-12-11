@@ -8,6 +8,8 @@ export function ChapterSelect({
   onChange,
   roman = true,
   darkHud = false,
+  fullWidth = false,
+  compactMobile = false,
   ariaLabel = 'Jump to Chapter',
 }) {
   const [open, setOpen] = useState(false);
@@ -35,19 +37,23 @@ export function ChapterSelect({
   const labelFor = (ch) =>
     roman ? `${toRoman(ch.number)} · ${ch.title}` : `Ch ${ch.number}: ${ch.title}`;
 
+  const triggerClass = darkHud
+    ? 'inline-flex items-center gap-1.5 bg-transparent text-xs font-semibold text-[#ece3d1] focus:outline-none cursor-pointer max-w-[115px] sm:max-w-[210px]'
+    : fullWidth
+    ? 'ir-select w-full flex items-center justify-between gap-2'
+    : `ir-select inline-flex items-center justify-between gap-2 ${
+        compactMobile ? 'max-w-[88px] sm:max-w-[220px]' : 'max-w-[115px] sm:max-w-[220px]'
+      }`;
+
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className={fullWidth ? 'relative w-full' : 'relative'}>
       <button
         type="button"
         aria-label={ariaLabel}
         aria-expanded={open}
         aria-haspopup="listbox"
         onClick={() => setOpen((o) => !o)}
-        className={
-          darkHud
-            ? 'inline-flex items-center gap-1.5 bg-transparent text-xs font-semibold text-[#ece3d1] focus:outline-none cursor-pointer max-w-[115px] sm:max-w-[210px]'
-            : 'ir-select inline-flex items-center justify-between gap-2 max-w-[115px] sm:max-w-[220px]'
-        }
+        className={triggerClass}
       >
         <span className="truncate">{labelFor(current)}</span>
         <ChevronDown
@@ -63,7 +69,7 @@ export function ChapterSelect({
         <ul
           role="listbox"
           aria-label={ariaLabel}
-          className="ir-chapter-menu ir-thin-scroll"
+          className={`ir-chapter-menu ir-thin-scroll ${fullWidth ? 'w-full min-w-0 max-w-full' : ''}`}
           data-theme={darkHud ? 'night' : undefined}
         >
           {chapters.map((ch, idx) => {

@@ -52,6 +52,7 @@
     font-family: var(--serif);
     background-color: var(--paper);
     color: var(--ink);
+    overflow-x: clip;
   }
 
   body {
@@ -423,8 +424,13 @@
 
 .ir-hero__grid > *,
 .ir-feature > *,
-.ir-library > * {
+.ir-library > *,
+.ir-reader > * {
   min-width: 0;
+}
+
+.ir-chapter-mobile-jump {
+  display: none;
 }
 
 .ir-hero h1 {
@@ -1167,6 +1173,7 @@
   font-size: var(--read-size);
   line-height: 1.78;
   color: var(--ink-soft);
+  overflow-wrap: break-word;
 }
 
 .ir-prose p {
@@ -1691,8 +1698,8 @@
 
 @media (max-width: 980px) {
   .ir-hero__grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
   }
   .ir-hero__visual {
     order: -1;
@@ -1702,7 +1709,7 @@
     width: min(19rem, 70vw);
   }
   .ir-feature {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ir-writers-meta {
     border-left: 0;
@@ -1720,13 +1727,17 @@
     max-width: 24rem;
   }
   .ir-reader {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ir-rail {
     display: none;
   }
+  .ir-chapter-mobile-jump {
+    display: block;
+    margin-bottom: 1.75rem;
+  }
   .ir-footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1748,7 +1759,10 @@
     display: none;
   }
   .ir-chapter-nav {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ir-chapter-nav .ir-t {
+    overflow-wrap: anywhere;
   }
   .ir-chapter-nav button.ir-next {
     text-align: left;
@@ -1757,7 +1771,7 @@
     flex-direction: column;
   }
   .ir-footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ir-section-head {
     flex-direction: column;
@@ -1768,36 +1782,47 @@
 
 @media (max-width: 480px) {
   .ir-header-inner {
-    gap: 0.45rem;
+    gap: 0.35rem;
     height: 3.75rem;
   }
   .ir-brand {
     min-width: 0;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
   .ir-brand__mark {
-    width: 1.55rem;
-    height: 1.55rem;
+    width: 1.5rem;
+    height: 1.5rem;
   }
   .ir-brand__name {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
   }
   .ir-reader-header .ir-brand__name {
     display: none;
   }
+  .ir-reader-header .ir-sep {
+    display: none;
+  }
   .ir-header-tools {
-    gap: 0.25rem;
+    gap: 0.22rem;
     flex-shrink: 0;
   }
   .ir-icon-btn {
-    height: 2.05rem;
-    min-width: 1.95rem;
-    padding: 0 0.42rem;
-    font-size: 0.58rem;
-    letter-spacing: 0.08em;
+    height: 2rem;
+    min-width: 1.85rem;
+    padding: 0 0.38rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
+  .ir-reader-header .ir-icon-btn {
+    min-width: 1.72rem;
+    padding: 0 0.34rem;
   }
   .ir-sep {
     margin: 0 0.1rem;
+  }
+  .ir-section-link {
+    white-space: normal;
+    text-align: left;
   }
   .ir-quote-band {
     padding: 3.5rem 0;
@@ -1805,6 +1830,13 @@
   }
   .ir-quote-band blockquote {
     font-size: clamp(1.3rem, 4.4vw, 1.65rem);
+    overflow-wrap: break-word;
+  }
+  .ir-hero h1,
+  .ir-section-head h2,
+  .ir-chapter-head h1,
+  .ir-feature__quote {
+    overflow-wrap: break-word;
   }
   .ir-cover-frame {
     width: min(17rem, 78vw);

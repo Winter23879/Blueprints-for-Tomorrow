@@ -333,6 +333,7 @@ export function PlainNovelReader({
                   valueIdx={chapterIdx}
                   onChange={onNavigateChapter}
                   roman
+                  compactMobile
                 />
               </>
             )}
@@ -401,7 +402,7 @@ export function PlainNovelReader({
                 title={`Signed in as ${penName} (manage Reader Pass)`}
                 className="ir-icon-btn ir-icon-btn--bordered"
               >
-                <span className="max-w-[60px] sm:max-w-[75px] truncate">{penName}</span>
+                <span className="max-w-[52px] sm:max-w-[75px] truncate">{penName}</span>
               </button>
             ) : (
               <button
@@ -577,7 +578,7 @@ export function PlainNovelReader({
           /* CHAPTER READING PAGE */
           <div className="ir-wrap ir-reader">
             <article className="ir-chapter">
-              <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={onNavigateCover}
@@ -629,6 +630,19 @@ export function PlainNovelReader({
                   </button>
                 </div>
               </div>
+
+              {chaptersList.length > 1 && (
+                <div className="ir-chapter-mobile-jump">
+                  <ChapterSelect
+                    chapters={chaptersList}
+                    valueIdx={chapterIdx}
+                    onChange={onNavigateChapter}
+                    roman
+                    fullWidth
+                    ariaLabel="Switch chapter on mobile"
+                  />
+                </div>
+              )}
 
               {isDraftChapter && isAdmin && (
                 <div

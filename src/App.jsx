@@ -717,7 +717,11 @@ export default function App() {
   const lastSfxKeyRef = useRef('');
   useEffect(() => {
     if (activeStory !== 'blueprints' || !started || mode !== 'player' || !currentLine) return;
-    soundEngine.playBgm(resolvedMoodId);
+    if (chapter.id === 'ch1') {
+      soundEngine.stopAll();
+    } else {
+      soundEngine.playBgm(resolvedMoodId);
+    }
     const sfxKey = `${chapter.id}-${currentLine.id}`;
     if (currentLine.sfx && lastSfxKeyRef.current !== sfxKey) {
       lastSfxKeyRef.current = sfxKey;

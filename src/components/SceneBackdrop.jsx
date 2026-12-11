@@ -1,6 +1,14 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 
-const AI_SCENE_BACKGROUNDS = {};
+const AI_SCENE_BACKGROUNDS = {
+  bedroom: '/assets/backgrounds/bedroom-dawn.jpg',
+  kitchen: '/assets/backgrounds/kitchen.jpg',
+  studio: '/assets/backgrounds/studio.jpg',
+  cafeteria: '/assets/backgrounds/cafeteria.jpg',
+  icu: '/assets/backgrounds/icu.jpg',
+  hospital_corridor: '/assets/backgrounds/hospital-corridor.jpg',
+  highway_rain: '/assets/backgrounds/highway-rain.jpg',
+};
 
 const SCENE_LIGHTING = {
   bedroom: {
@@ -23,9 +31,18 @@ const SCENE_LIGHTING = {
     beam: 'radial-gradient(ellipse at 72% 26%, rgba(56, 189, 248, 0.14), transparent 62%)',
     dustColor: '#bae6fd',
   },
+  hospital_corridor: {
+    beam: 'radial-gradient(ellipse at 50% 20%, rgba(186, 230, 253, 0.18), transparent 62%)',
+    dustColor: '#e0f2fe',
+  },
+  highway_rain: {
+    beam: 'radial-gradient(ellipse at 50% 30%, rgba(148, 163, 184, 0.14), transparent 62%)',
+    dustColor: '#cbd5e1',
+  },
 };
 
 export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImageUrl = '' }) {
+  const [failedSrc, setFailedSrc] = useState('');
   const rainDrops = useMemo(
     () =>
       Array.from({ length: 40 }, (_, i) => ({
@@ -53,6 +70,7 @@ export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImag
 
   const bgImageSrc = customImageUrl || AI_SCENE_BACKGROUNDS[bgId] || '';
   const lighting = SCENE_LIGHTING[bgId] || SCENE_LIGHTING.bedroom;
+  const imgFailed = failedSrc === bgImageSrc && Boolean(bgImageSrc);
 
   if (bgId === 'farewell_night') {
     return (
@@ -68,9 +86,15 @@ export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImag
 
   return (
     <div className="absolute inset-0 overflow-hidden transition-all duration-700">
-      <div className="h-full w-full scale-[1.03] blur-[1.6px] brightness-[0.84] contrast-[1.04]">
-      {bgImageSrc ? (
-        <img src={bgImageSrc} alt={bgId} className="h-full w-full object-cover" />
+      <div className="h-full w-full scale-[1.03] blur-[0.6px] brightness-[0.82] contrast-[1.06] saturate-[0.92]">
+      {bgImageSrc && !imgFailed ? (
+        <img
+          src={bgImageSrc}
+          alt={bgId}
+          className="h-full w-full object-cover"
+          onError={() => setFailedSrc(bgImageSrc)}
+          draggable={false}
+        />
       ) : (
         <>
       {bgId === 'bedroom' && (
@@ -287,6 +311,59 @@ export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImag
         </svg>
       )}
 
+      {bgId === 'hospital_corridor' && (
+        <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
+          <defs>
+            <linearGradient id="corridor-wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#d7e3ea" />
+              <stop offset="100%" stopColor="#9fb1bc" />
+            </linearGradient>
+            <linearGradient id="corridor-floor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#b7c5cd" />
+              <stop offset="100%" stopColor="#7f8f99" />
+            </linearGradient>
+          </defs>
+          <rect width="1280" height="720" fill="url(#corridor-wall)" />
+          <rect x="0" y="470" width="1280" height="250" fill="url(#corridor-floor)" />
+          <rect x="0" y="462" width="1280" height="10" fill="#e8eff3" opacity="0.8" />
+          {/* perspective corridor lines */}
+          <line x1="640" y1="140" x2="0" y2="470" stroke="#c7d5dd" strokeWidth="2" />
+          <line x1="640" y1="140" x2="1280" y2="470" stroke="#c7d5dd" strokeWidth="2" />
+          <line x1="640" y1="140" x2="640" y2="470" stroke="#dbe7ee" strokeWidth="1.5" />
+          {/* fluorescent lights */}
+          {[180, 430, 680, 930, 1080].map((x, i) => (
+            <g key={x}>
+              <rect x={x - 70} y={72 + i * 6} width="140" height="18" rx="4" fill="#f8fafc" opacity="0.92" />
+              <rect x={x - 62} y={76 + i * 6} width="124" height="10" rx="3" fill="#dff4ff" opacity="0.9" />
+            </g>
+          ))}
+          {/* ICU sign */}
+          <rect x="860" y="220" width="150" height="54" rx="6" fill="#edf7fb" stroke="#7dd3fc" strokeWidth="2" />
+          <text x="935" y="254" textAnchor="middle" fontSize="24" fontFamily="monospace" fill="#0f766e">ICU</text>
+          {/* waiting chairs */}
+          {[120, 250, 380, 760, 890, 1020].map((x) => (
+            <g key={x}>
+              <rect x={x} y="430" width="92" height="18" rx="6" fill="#5f7f93" />
+              <rect x={x + 4} y="448" width="10" height="58" rx="3" fill="#64748b" />
+              <rect x={x + 78} y="448" width="10" height="58" rx="3" fill="#64748b" />
+              <rect x={x + 8} y="392" width="76" height="42" rx="8" fill="#7b93a3" />
+            </g>
+          ))}
+          {/* taped chair */}
+          <rect x="372" y="430" width="42" height="10" rx="2" fill="#d6c7a1" opacity="0.9" />
+          <rect x="386" y="423" width="10" height="24" rx="2" fill="#d6c7a1" opacity="0.85" />
+          {/* reception desk */}
+          <rect x="520" y="350" width="240" height="120" rx="8" fill="#8ea3b0" />
+          <rect x="535" y="365" width="210" height="42" rx="4" fill="#c8d8e1" />
+          <rect x="700" y="320" width="36" height="42" rx="3" fill="#334155" />
+          <rect x="704" y="324" width="28" height="24" rx="2" fill="#93c5fd" opacity="0.8" />
+          {/* wall marks / notices */}
+          <rect x="180" y="250" width="70" height="90" rx="3" fill="#f8fafc" opacity="0.75" />
+          <rect x="190" y="260" width="50" height="8" rx="2" fill="#94a3b8" opacity="0.6" />
+          <rect x="190" y="276" width="40" height="8" rx="2" fill="#94a3b8" opacity="0.45" />
+        </svg>
+      )}
+
       {bgId === 'icu' && (
         <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
           <defs>
@@ -388,6 +465,9 @@ export function SceneBackdrop({ bgId = 'bedroom', weather = 'cloudy', customImag
 
       {/* Atmospheric depth fog & vignette */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070d] via-[#080c14]/25 to-[#060910]/55" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.45)_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/55 to-transparent" />
     </div>
   );
 }

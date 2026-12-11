@@ -10,7 +10,9 @@ import {
   Highlighter,
   History,
   Link2,
+  Maximize,
   MessageSquare,
+  Minimize,
   Moon,
   Pause,
   Play,
@@ -266,6 +268,9 @@ export default function App() {
   const [newsletterMsg, setNewsletterMsg] = useState('');
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [quoteFading, setQuoteFading] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [chapterCardDismissedId, setChapterCardDismissedId] = useState('');
+  const playerShellRef = useRef(null);
 
   const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
   const isAdmin = isAdminUser(user);
@@ -414,6 +419,54 @@ export default function App() {
   const toggleTheme = useCallback(() => {
     setThemeKey((t) => (t === 'paper' ? 'night' : 'paper'));
   }, []);
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      const active = Boolean(document.fullscreenElement);
+      setIsFullscreen(active);
+      if (!active && screen.orientation?.unlock) {
+        try {
+          screen.orientation.unlock();
+        } catch {
+          // ignore
+        }
+      }
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) {
+        const el = playerShellRef.current || document.documentElement;
+        if (el.requestFullscreen) await el.requestFullscreen();
+        if (screen.orientation?.lock) {
+          try {
+            await screen.orientation.lock('landscape');
+          } catch {
+            // iOS Safari and some browsers do not support orientation lock.
+          }
+        }
+      } else if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // ignore fullscreen errors
+    }
+  }, []);
+
+  // Chapter title card on chapter entry
+  useEffect(() => {
+    if (route.screen !== 'blueprints') return undefined;
+    const t = window.setTimeout(() => setChapterCardDismissedId(chapter.id), 2200);
+    return () => window.clearTimeout(t);
+  }, [route.screen, chapter.id]);
+
+  const chapterCard =
+    route.screen === 'blueprints' && chapterCardDismissedId !== chapter.id
+      ? { number: chapter.number, title: chapter.title, subtitle: chapter.subtitle }
+      : null;
 
   // Dynamic document title for tabs, browser history & sharing
   useEffect(() => {
@@ -1744,6 +1797,7 @@ export default function App() {
   // BLUEPRINTS FOR TOMORROW — VISUAL NOVEL PLAYER
   return (
     <div
+      ref={playerShellRef}
       onClick={advance}
       className="relative h-[100dvh] w-screen overflow-hidden select-none touch-manipulation bg-[#14120f] cursor-pointer"
     >
@@ -1761,6 +1815,24 @@ export default function App() {
       ))}
 
       <PhoneOverlay overlay={currentLine?.phoneOverlay} />
+
+      {chapterCard && (
+        <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center bg-black/55 backdrop-blur-[2px] animate-pulse">
+          <div className="border border-[#c9a86a]/35 bg-[#14120f]/72 px-8 py-7 sm:px-14 sm:py-10 text-center shadow-[0_20px_80px_rgba(0,0,0,0.55)]">
+            <p className="font-mono text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[#c9a86a]/85">
+              Chapter {chapterCard.number}
+            </p>
+            <h2 className="mt-3 font-serif text-3xl sm:text-5xl text-[#ece3d1]">
+              {chapterCard.title}
+            </h2>
+            {chapterCard.subtitle && (
+              <p className="mt-3 font-story text-sm sm:text-base text-[#c9bfab]/85">
+                {chapterCard.subtitle}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
 
       <header
         onClick={(e) => e.stopPropagation()}
@@ -1886,6 +1958,20 @@ export default function App() {
               <VolumeX className="w-4 h-4 text-[#b06060]" />
             ) : (
               <Volume2 className="w-4 h-4 text-[#c9a86a]" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen (landscape on mobile)'}
+            className="inline-flex items-center justify-center border border-white/20 bg-black/50 p-1.5 text-[#ece3d1] hover:border-[#c9a86a] backdrop-blur-md cursor-pointer"
+          >
+            {isFullscreen ? (
+              <Minimize className="w-4 h-4 text-[#c9a86a]" />
+            ) : (
+              <Maximize className="w-4 h-4 text-[#c9a86a]" />
             )}
           </button>
 

@@ -28,26 +28,38 @@ export function PhoneOverlay({ overlay }) {
       <div className="mx-auto mb-2 h-1.5 w-14 rounded-full bg-slate-700" />
       <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2.5 px-1">
         <span className="text-xs font-semibold text-white">{overlay.groupName}</span>
-        <span className="font-mono text-[10px] text-emerald-400">12:42 PM</span>
+        <span className="font-mono text-[10px] text-emerald-400">{overlay.time || '12:42 PM'}</span>
       </div>
 
-      {/* Shaky Sedan Photo Thumbnail */}
-      <div className="mb-2 rounded-xl border border-white/10 bg-slate-900 p-1.5 sm:p-2">
-        <svg viewBox="0 0 240 85" className="w-full h-11 sm:h-16 rounded bg-slate-800">
-          <rect width="240" height="85" fill="#334155" />
-          <rect x="0" y="58" width="240" height="27" fill="#1e293b" />
-          {/* Curb */}
-          <rect x="0" y="54" width="240" height="5" fill="#94a3b8" />
-          {/* Silver Sedan */}
-          <path d="M40 52 L55 32 L135 30 L175 44 L195 48 L195 58 L35 58 Z" fill="#cbd5e1" />
-          <circle cx="70" cy="58" r="10" fill="#0f172a" />
-          <circle cx="162" cy="58" r="10" fill="#0f172a" />
-          <text x="12" y="16" className="font-mono text-[8px]" fill="#e2e8f0">
-            IMG_4047.JPG (shaky angle)
-          </text>
-        </svg>
-        <p className="mt-1 text-[10px] text-slate-400 leading-tight">{overlay.photoCaption}</p>
-      </div>
+      {/* Photo Thumbnail */}
+      {(overlay.photoCaption || overlay.photoLabel) && (
+        <div className="mb-2 rounded-xl border border-white/10 bg-slate-900 p-1.5 sm:p-2">
+          <svg viewBox="0 0 240 90" className="w-full h-11 sm:h-16 rounded bg-slate-800">
+            <defs>
+              <linearGradient id="phone-photo-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#64748b" />
+                <stop offset="100%" stopColor="#334155" />
+              </linearGradient>
+            </defs>
+            <rect width="240" height="90" fill="url(#phone-photo-sky)" />
+            <rect x="0" y="60" width="240" height="30" fill="#1e293b" />
+            <rect x="0" y="56" width="240" height="5" fill="#94a3b8" opacity="0.8" />
+            <path d="M44 54 L60 34 L138 32 L176 46 L196 50 L196 60 L38 60 Z" fill="#cbd5e1" opacity="0.92" />
+            <rect x="72" y="38" width="30" height="14" rx="2" fill="#93c5fd" opacity="0.35" />
+            <circle cx="74" cy="60" r="10" fill="#0f172a" />
+            <circle cx="164" cy="60" r="10" fill="#0f172a" />
+            <circle cx="74" cy="60" r="4" fill="#64748b" />
+            <circle cx="164" cy="60" r="4" fill="#64748b" />
+            <rect x="8" y="8" width="108" height="14" rx="3" fill="#0f172a" opacity="0.45" />
+            <text x="12" y="18" className="font-mono text-[8px]" fill="#e2e8f0">
+              {overlay.photoLabel || 'IMG_4047.JPG'}
+            </text>
+          </svg>
+          {overlay.photoCaption && (
+            <p className="mt-1 text-[10px] text-slate-400 leading-tight">{overlay.photoCaption}</p>
+          )}
+        </div>
+      )}
 
       {/* Chat Messages */}
       <div className="space-y-1 sm:space-y-1.5">

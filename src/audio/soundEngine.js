@@ -1,6 +1,19 @@
 // Adaptive Soundtrack & SFX Engine
 // Combines a louder, Dynamics-Compressed 7-Mood Web Audio Synthesizer
 // with per-mood Custom Audio Track (.mp3 / .wav / .ogg) crossfading.
+// Supports optional YouTube mood tracks (user-configured; falls back to synth).
+
+const YOUTUBE_MOODS = {
+  // Paste YouTube video IDs per mood. Leave '' to use built-in synth/custom file.
+  dawn_quiet: 'mPZkdNFkNps',        // rain ambience
+  playful_morning: 'ljIQo1OHkTI',   // light acoustic morning
+  warm_family: 'aeY9tY9vKgs',       // warm piano
+  studio_tension: '1nBatlpsVj0',    // tense ambient
+  studio_relief: 'lTRiuFIWV54',     // lofi chill
+  bittersweet_empathy: 'aWIE0PX1uXk', // emotional piano
+  sunlit_joy: '7NOSDKb0HlU',        // upbeat chill
+  icu_heartbreak: '2OEL4P1Rz04',    // sad ambient piano
+};
 
 const TRACKS = {
   dawn_quiet: {
@@ -164,6 +177,13 @@ class SoundEngine {
     this.activeAudioEl = null;
     this.fadeInterval = null;
     this.listeners = new Set();
+
+    // YouTube player (optional mood source)
+    this.youtubePlayer = null;
+    this.youtubeReady = false;
+    this.youtubeReadyPromise = null;
+    this.youtubeWantedVideoId = null;
+    this.youtubeActive = false;
   }
 
   subscribe(fn) {
@@ -226,6 +246,13 @@ class SoundEngine {
     if (this.activeAudioEl) {
       this.activeAudioEl.volume = this.muted ? 0 : Math.min(1, this.volume * 0.85);
     }
+    if (this.youtubePlayer && this.youtubeReady) {
+      try {
+        this.youtubePlayer.setVolume(this.muted ? 0 : Math.round(Math.min(100, this.volume * 70)));
+      } catch {
+        // ignore
+      }
+    }
     this.notify();
   }
 
@@ -240,6 +267,17 @@ class SoundEngine {
     }
     if (this.activeAudioEl) {
       this.activeAudioEl.volume = m ? 0 : Math.min(1, this.volume * 0.85);
+    }
+    if (this.youtubePlayer && this.youtubeReady) {
+      try {
+        if (m) this.youtubePlayer.mute?.();
+        else {
+          this.youtubePlayer.unMute?.();
+          this.youtubePlayer.setVolume(Math.round(Math.min(100, this.volume * 70)));
+        }
+      } catch {
+        // ignore
+      }
     }
     this.notify();
   }
@@ -381,6 +419,137 @@ class SoundEngine {
     }
   }
 
+  ensureYoutubePlayer() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return Promise.resolve(null);
+    if (this.youtubePlayer && this.youtubeReady) return Promise.resolve(this.youtubePlayer);
+    if (this.youtubeReadyPromise) return this.youtubeReadyPromise;
+
+    this.youtubeReadyPromise = new Promise((resolve) => {
+      const mountId = 'vn-yt-mood-player';
+      let mount = document.getElementById(mountId);
+      if (!mount) {
+        mount = document.createElement('div');
+        mount.id = mountId;
+        mount.style.position = 'fixed';
+        mount.style.width = '1px';
+        mount.style.height = '1px';
+        mount.style.opacity = '0';
+        mount.style.pointerEvents = 'none';
+        mount.style.left = '-9999px';
+        mount.style.bottom = '0';
+        document.body.appendChild(mount);
+      }
+
+      const createPlayer = () => {
+        if (!window.YT || !window.YT.Player) return;
+        this.youtubePlayer = new window.YT.Player(mountId, {
+          width: '1',
+          height: '1',
+          videoId: this.youtubeWantedVideoId || '',
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            modestbranding: 1,
+            rel: 0,
+            playsinline: 1,
+            loop: 1,
+            playlist: this.youtubeWantedVideoId || '',
+          },
+          events: {
+            onReady: () => {
+              this.youtubeReady = true;
+              try {
+                this.youtubePlayer.setVolume(this.muted ? 0 : Math.round(Math.min(100, this.volume * 70)));
+              } catch {
+                // ignore
+              }
+              resolve(this.youtubePlayer);
+            },
+            onError: () => {
+              // If YouTube fails, fall back to synth for current mood.
+              this.youtubeActive = false;
+              if (this.currentBgm) {
+                this.startSynthForTrack(this.currentBgm);
+                this.notify();
+              }
+              resolve(this.youtubePlayer);
+            },
+          },
+        });
+      };
+
+      if (window.YT && window.YT.Player) {
+        createPlayer();
+        return;
+      }
+
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prev === 'function') prev();
+        createPlayer();
+      };
+
+      const existing = document.querySelector('script[data-yt-iframe-api="true"]');
+      if (!existing) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        tag.dataset.ytIframeApi = 'true';
+        document.head.appendChild(tag);
+      }
+    });
+
+    return this.youtubeReadyPromise;
+  }
+
+  playYoutubeMood(videoId, rainLevel = 0) {
+    this.fadeOutCustomAudio();
+    this.stopSynthLoops();
+    if (rainLevel > 0) {
+      this.startRainBed(rainLevel * 0.35);
+    } else {
+      this.stopRainBed();
+    }
+    this.youtubeWantedVideoId = videoId;
+    this.youtubeActive = true;
+
+    this.ensureYoutubePlayer().then((player) => {
+      if (!player || !this.youtubeActive) return;
+      try {
+        player.setVolume(this.muted ? 0 : Math.round(Math.min(100, this.volume * 70)));
+        if (typeof player.loadVideoById === 'function') {
+          player.loadVideoById({ videoId, startSeconds: 0 });
+        } else if (typeof player.cueVideoById === 'function') {
+          player.cueVideoById(videoId);
+          player.playVideo?.();
+        }
+        // Loop hint for single-video playback.
+        if (typeof player.setLoop === 'function') player.setLoop(true);
+      } catch {
+        this.youtubeActive = false;
+        if (this.currentBgm) this.startSynthForTrack(this.currentBgm);
+      }
+    });
+  }
+
+  stopYoutubeMood() {
+    this.youtubeActive = false;
+    this.youtubeWantedVideoId = null;
+    if (this.youtubePlayer) {
+      try {
+        if (typeof this.youtubePlayer.pauseVideo === 'function') {
+          this.youtubePlayer.pauseVideo();
+        } else if (typeof this.youtubePlayer.stopVideo === 'function') {
+          this.youtubePlayer.stopVideo();
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }
+
   fadeOutCustomAudio() {
     if (this.fadeInterval) {
       clearInterval(this.fadeInterval);
@@ -406,6 +575,7 @@ class SoundEngine {
   playCustomAudio(trackObj, rainLevel = 0) {
     this.fadeOutCustomAudio();
     this.stopSynthLoops();
+    this.stopYoutubeMood();
     if (rainLevel > 0) {
       this.startRainBed(rainLevel * 0.45);
     } else {
@@ -461,6 +631,7 @@ class SoundEngine {
 
   startSynthForTrack(resolvedId) {
     this.stopSynthLoops();
+    this.stopYoutubeMood();
     const track = TRACKS[resolvedId] || TRACKS.playful_morning;
     this.step = 0;
 
@@ -510,16 +681,22 @@ class SoundEngine {
 
   playBgm(trackId) {
     const resolvedId = LEGACY_MAP[trackId] || (TRACKS[trackId] ? trackId : 'playful_morning');
-    if (this.currentBgm === resolvedId && (this.loopTimer || this.activeAudioEl)) {
+    if (this.currentBgm === resolvedId && (this.loopTimer || this.activeAudioEl || this.youtubeActive)) {
       return;
     }
     this.currentBgm = resolvedId;
 
     const custom = this.customTracks[resolvedId];
+    const ytId = YOUTUBE_MOODS[resolvedId];
+    const track = TRACKS[resolvedId];
+
     if (custom) {
-      const track = TRACKS[resolvedId];
+      this.stopYoutubeMood();
       this.playCustomAudio(custom, track?.rain ? track.rainLevel : 0);
+    } else if (ytId) {
+      this.playYoutubeMood(ytId, track?.rain ? track.rainLevel : 0);
     } else {
+      this.stopYoutubeMood();
       this.fadeOutCustomAudio();
       this.startSynthForTrack(resolvedId);
     }
@@ -529,6 +706,7 @@ class SoundEngine {
   stopAll() {
     this.stopSynthLoops();
     this.fadeOutCustomAudio();
+    this.stopYoutubeMood();
     this.stopRainBed();
     this.currentBgm = null;
     this.notify();
